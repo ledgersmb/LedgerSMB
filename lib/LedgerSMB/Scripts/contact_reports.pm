@@ -13,6 +13,7 @@ This module provides contact reports and purchase/sales history for LedgerSMB.
 
 =cut
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::Contact::EmployeeSearch;
 use LedgerSMB::Report::Contact::Search;
 use LedgerSMB::Report::Contact::History;
@@ -29,7 +30,7 @@ Runs the employee search report and displays it
 
 =cut
 
-sub employee_search {
+sub employee_search :ENTRYPOINT {
     my ($request) = @_;
 
     return $request->render_report(
@@ -47,7 +48,7 @@ Runs the search report and displays it
 
 =cut
 
-sub search {
+sub search :ENTRYPOINT {
     my ($request) = @_;
 
     return $request->render_report(
@@ -65,7 +66,7 @@ Runs the purchase history report and displays it
 
 =cut
 
-sub history {
+sub history :ENTRYPOINT {
     my ($request) = @_;
 
     return $request->render_report(

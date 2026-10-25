@@ -22,6 +22,7 @@ use Log::Any qw($log);
 use Workflow::Context;
 
 use LedgerSMB::DBObject::Reconciliation;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::File;
 use LedgerSMB::Magic qw( FC_RECONCILIATION );
 use LedgerSMB::PGNumber;
@@ -41,7 +42,7 @@ must be set:
 
 =cut
 
-sub display_report {
+sub display_report :ENTRYPOINT {
     my ($request) = @_;
 
     my $recon_data = {
@@ -60,7 +61,7 @@ and re-renders the reconciliation screen.
 
 =cut
 
-sub update_recon_set {
+sub update_recon_set :ENTRYPOINT {
     my ($request) = shift;
     my $recon = LedgerSMB::DBObject::Reconciliation->new(%$request);
     $recon->{their_total} = $request->parse_amount(
@@ -77,7 +78,7 @@ Checks off all reconciliation items and updates recon set
 
 =cut
 
-sub select_all_recons {
+sub select_all_recons :ENTRYPOINT {
     my ($request) = @_;
     my $i = 1;
     while (my $id = $request->{"id_$i"}){
@@ -101,7 +102,7 @@ must be set:
 
 =cut
 
-sub reject {
+sub reject :ENTRYPOINT {
     my ($request) = @_;
 
     my $wf = $request->{_wire}->get('workflows')
@@ -117,7 +118,7 @@ Submits the recon set to be approved.
 
 =cut
 
-sub submit_recon_set {
+sub submit_recon_set :ENTRYPOINT {
     my ($request) = shift;
     my $wf = $request->{_wire}->get('workflows')
         ->fetch_workflow( 'reconciliation', $request->{workflow_id} );
@@ -141,7 +142,7 @@ Saves the reconciliation set for later use.
 
 =cut
 
-sub save_recon_set {
+sub save_recon_set :ENTRYPOINT {
     my ($request) = @_;
     my $recon = LedgerSMB::DBObject::Reconciliation->new(%$request);
     if ($request->close_form){
@@ -161,7 +162,7 @@ Displays the search results
 
 =cut
 
-sub get_results {
+sub get_results :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Reconciliation::Summary->new(
@@ -194,7 +195,7 @@ Search criteria accepted are
 
 =cut
 
-sub search {
+sub search :ENTRYPOINT {
     my ($request) = @_;
 
     my $recon = LedgerSMB::DBObject::Reconciliation->new();
@@ -310,7 +311,7 @@ must be set:
 
 =cut
 
-sub new_report {
+sub new_report :ENTRYPOINT {
     my ($request) = @_;
 
     my $recon = LedgerSMB::DBObject::Reconciliation->new();
@@ -344,7 +345,7 @@ Optionally the following request key may be set:
 
 =cut
 
-sub start_report {
+sub start_report :ENTRYPOINT {
     my ($request) = @_;
 
     # Trap user error: dates accidentally entered in the amount field
@@ -389,7 +390,7 @@ delete any non-approved reports.
 
 =cut
 
-sub delete_report {
+sub delete_report :ENTRYPOINT {
     my ($request) = @_;
 
     my $wf = $request->{_wire}->get('workflows')
@@ -411,7 +412,7 @@ the uncorrected entries.
 
 =cut
 
-sub approve {
+sub approve :ENTRYPOINT {
     my ($request) = @_;
     if (!$request->close_form){
         return get_results($request);
@@ -441,8 +442,7 @@ from the acc_trans table.
 =cut
 
 
-sub pending {
-
+sub pending :ENTRYPOINT {
     my ($request) = @_;
 
     my $recon = LedgerSMB::DBObject::Reconciliation->new(%$request);

@@ -20,6 +20,8 @@ use warnings;
 
 our $VERSION = 1.0;
 
+use LedgerSMB::EntryPoint;
+
 =item logout
 
 Logs the user out.  Handling of HTTP browser credentials is browser-specific.
@@ -28,7 +30,7 @@ Firefox, Opera, and Internet Explorer are all supported.  Not sure about Chrome
 
 =cut
 
-sub logout {
+sub logout :ENTRYPOINT {
     my ($request) = @_;
     $request->{callback}   = '';
 

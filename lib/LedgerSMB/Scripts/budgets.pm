@@ -14,6 +14,7 @@ Budget workflow scripts.
 use v5.36.1;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Budget;
 use LedgerSMB::Business_Unit;
 use LedgerSMB::Business_Unit_Class;
@@ -37,7 +38,7 @@ defaults however.
 
 =cut
 
-sub new_budget {
+sub new_budget :ENTRYPOINT {
     my ($request) = @_;
     $request->{rowcount} ||= 0;
     my $budget = LedgerSMB::Budget->new($request);
@@ -144,7 +145,7 @@ Updates the screen.  Part of initial entry workflow only.
 
 =cut
 
-sub update {
+sub update :ENTRYPOINT {
     my ($request) = @_;
     $request->{display_rows} = [];
     for (1 .. $request->{rowcount}){
@@ -165,7 +166,7 @@ Reuuires id to be set.  Displays a budget for review.
 
 =cut
 
-sub view_budget {
+sub view_budget :ENTRYPOINT {
     my ($request) = @_;
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget = $budget->get($request->{id});
@@ -194,7 +195,7 @@ LedgerSMB::Budget properties required.  Lines represented by
 
 =cut
 
-sub save {
+sub save :ENTRYPOINT {
     my ($request) = @_;
     my $budget = LedgerSMB::Budget->from_input($request);
     $budget->save();
@@ -206,7 +207,7 @@ Requires id.  Approves the budget.
 
 =cut
 
-sub approve {
+sub approve :ENTRYPOINT {
     my ($request) = @_;
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget->approve;
@@ -218,7 +219,7 @@ Requires id.  Rejects unapproved budget and deletes it.
 
 =cut
 
-sub reject {
+sub reject :ENTRYPOINT {
     my ($request) = @_;
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget->reject;
@@ -230,7 +231,7 @@ Requires id, Marks budget obsolete.
 
 =cut
 
-sub obsolete {
+sub obsolete :ENTRYPOINT {
     my ($request) = @_;
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget->obsolete;
@@ -242,7 +243,7 @@ Requires id, subject, and note.  Adds a note to the budget.
 
 =cut
 
-sub add_note {
+sub add_note :ENTRYPOINT {
     my ($request) = @_;
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget->save_note($request->{subject}, $request->{note});

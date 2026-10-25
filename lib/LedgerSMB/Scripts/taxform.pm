@@ -24,6 +24,7 @@ use warnings;
 
 use HTTP::Status qw( HTTP_OK );
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Form;
 use LedgerSMB::Report::Taxform::Summary;
 use LedgerSMB::Report::Taxform::Details;
@@ -43,7 +44,7 @@ Display the filter screen.
 
 =cut
 
-sub report {
+sub report :ENTRYPOINT {
     use LedgerSMB::Scripts::reports;
     my ($request) = @_;
     $request->{report_name} = 'taxforms';
@@ -73,7 +74,7 @@ sub _taxform_screen
     return $template->render($request, 'taxform/add_taxform', $request);
 }
 
-sub add_taxform {
+sub add_taxform :ENTRYPOINT {
     return _taxform_screen(@_);
 }
 
@@ -83,7 +84,7 @@ This retrieves and edits a tax form.  Requires that id be set.
 
 =cut
 
-sub edit {
+sub edit :ENTRYPOINT {
     my ($request) = @_;
     my ($tf) =
         $request->call_procedure(
@@ -119,7 +120,7 @@ package.
 
 =cut
 
-sub generate_report {
+sub generate_report :ENTRYPOINT {
     my ($request) = @_;
     die $request->{_locale}->text('No tax form selected')
         unless $request->{tax_form_id};
@@ -173,8 +174,7 @@ Saves a tax form, returns to edit screen.
 =cut
 
 
-sub save
-{
+sub save :ENTRYPOINT {
     my ($request) = @_;
 
     $request->call_procedure(
@@ -196,7 +196,7 @@ Prints the tax forms, using the 1099 templates.
 
 =cut
 
-sub print {
+sub print :ENTRYPOINT {
     my ($request) = @_;
     my ($taxform) = $request->call_procedure(
         funcname => 'tax_form__get',
@@ -256,7 +256,7 @@ Lists all tax forms.
 
 =cut
 
-sub list_all {
+sub list_all :ENTRYPOINT {
     my $request= shift;
     return $request->render_report(
         LedgerSMB::Report::Taxform::List->new(

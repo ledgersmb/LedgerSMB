@@ -23,6 +23,7 @@ use Carp;
 use LedgerSMB::App_Module;
 use LedgerSMB::Business_Unit;
 use LedgerSMB::Business_Unit_Class;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::PGDate;
 use LedgerSMB::Report::Listings::Business_Unit;
 use LedgerSMB::Setting::Sequence;
@@ -37,7 +38,7 @@ All functions take a single $request object as their sole argument
 
 =cut
 
-sub list_classes {
+sub list_classes :ENTRYPOINT {
     my ($request) = @_;
     my $bu_class = LedgerSMB::Business_Unit_Class->new(%$request);
     my $lsmb_modules = LedgerSMB::App_Module->new(%$request);
@@ -54,7 +55,7 @@ Adds a new business unit.  $request->{class_id} must be set.
 
 =cut
 
-sub add {
+sub add :ENTRYPOINT {
     my ($request) = @_;
     if (!$request->{class_id}){
         $request->{class_id} = $request->{id};
@@ -79,7 +80,7 @@ Edits an existing business unit.  $request->{id} must be set.
 
 =cut
 
-sub edit {
+sub edit :ENTRYPOINT {
     my ($request) = @_;
     $request->{control_code} = '';
     $request->{class_id} = 0 unless $request->{class_id};
@@ -126,7 +127,7 @@ If set, excludes those which are not associated with customers/vendors.
 
 =cut
 
-sub list {
+sub list :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::Business_Unit->new(
@@ -144,7 +145,7 @@ $request->{id} must be set.
 
 =cut
 
-sub delete {
+sub delete :ENTRYPOINT {
     my ($request) = @_;
     my $unit = LedgerSMB::Business_Unit->new(%$request);
     $unit->delete;
@@ -159,7 +160,7 @@ $request->{id} must be set.
 
 =cut
 
-sub delete_class {
+sub delete_class :ENTRYPOINT {
     my ($request) = @_;
     my $bu_class = LedgerSMB::Business_Unit_Class->new(%$request);
     $bu_class->delete;
@@ -173,7 +174,7 @@ Saves a new unit and returns to the add entry screen
 
 =cut
 
-sub save_new {
+sub save_new :ENTRYPOINT {
     my ($request) = @_;
     my $unit = _save($request);
     $request->{message} = $request->{_locale}->text('Added id [_1]', $unit->id);
@@ -187,7 +188,7 @@ LedgerSMB::Business_Unit must be set for $request.
 
 =cut
 
-sub save {
+sub save :ENTRYPOINT {
     my ($request) = @_;
     my $unit = _save($request);
     $request->{message} = $request->{_locale}->text('Saved id [_1]', $unit->id);
@@ -223,7 +224,7 @@ LedgerSMB::Business_Unit_Class must be set for $request.
 
 =cut
 
-sub save_class {
+sub save_class :ENTRYPOINT {
     my ($request) = @_;
     my $lsmb_modules = LedgerSMB::App_Module->new(%$request);
     my @modules = $lsmb_modules->list;

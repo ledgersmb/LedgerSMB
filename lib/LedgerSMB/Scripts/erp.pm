@@ -18,6 +18,7 @@ This script contains the request handlers for returning the SPA.
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 
 =item __default
 
@@ -25,7 +26,7 @@ Displays the root document.
 
 =cut
 
-sub __default {
+sub __default :ENTRYPOINT {
     my ($request) = @_;
 
     $request->{title} = "LedgerSMB $request->{version} -- ".

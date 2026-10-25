@@ -22,6 +22,7 @@ This module doesn't specify any methods.
 
 use JSON::PP;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::AA;
 use LedgerSMB::Batch;
 use LedgerSMB::Company::Configuration;
@@ -609,7 +610,7 @@ sub _parse_file {
 This displays the begin data entry screen.
 =cut
 
-sub begin_import {
+sub begin_import :ENTRYPOINT {
     my ($request) = @_;
     my $template_file =
         ($template_file{$request->{type}}) ?
@@ -632,7 +633,7 @@ data in $request and processes it according to the dispatch tables.
 
 my $json = JSON::PP->new;
 
-sub run_import {
+sub run_import :ENTRYPOINT {
     my ($request) = @_;
 
     try {

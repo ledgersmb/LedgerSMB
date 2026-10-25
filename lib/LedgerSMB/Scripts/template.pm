@@ -24,7 +24,7 @@ To edit:
 use strict;
 use warnings;
 
-use LedgerSMB;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::Listings::Templates;
 use LedgerSMB::Template::DB;
 
@@ -40,7 +40,7 @@ Lists the templates.
 
 =cut
 
-sub list {
+sub list :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::Templates->new(
@@ -55,7 +55,7 @@ Displays a template for review
 
 =cut
 
-sub display {
+sub display :ENTRYPOINT {
     my ($request) = @_;
 
     return $request->{_wire}->get('ui')
@@ -78,7 +78,7 @@ Saves the template.
 
 =cut
 
-sub save {
+sub save :ENTRYPOINT {
     my ($request) = @_;
     my $content = $request->{template};
 
@@ -100,7 +100,7 @@ will be accepted.
 
 =cut
 
-sub upload {
+sub upload :ENTRYPOINT {
     my ($request) = @_;
 
     my $upload = $request->{_uploads}->{template_file}

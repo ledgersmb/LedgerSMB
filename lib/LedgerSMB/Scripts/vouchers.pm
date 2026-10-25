@@ -21,6 +21,7 @@ between batches and vouchers...
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Batch;
 use LedgerSMB::Magic qw(BC_AR BC_SALES_INVOICE BC_VENDOR_INVOICE);
 use LedgerSMB::Report::Unapproved::Batch_Overview;
@@ -54,7 +55,7 @@ current user.
 
 =cut
 
-sub create_batch {
+sub create_batch :ENTRYPOINT {
     my ($request) = @_;
     $request->open_form;
     $request->{hidden} = [
@@ -105,7 +106,7 @@ If a new batch is successfully created, C<batch_id> is added to the request.
 
 =cut
 
-sub create_vouchers {
+sub create_vouchers :ENTRYPOINT {
     my ($request) = shift @_;
 
     unless ($request->close_form) {
@@ -166,7 +167,7 @@ C<receipt>, C<payment>, C<payment_reversal>, C<receipt_reversal>.
 
 =cut
 
-sub add_vouchers {
+sub add_vouchers :ENTRYPOINT {
     my ($request) = shift @_;
 
     our $vouchers_dispatch =
@@ -245,7 +246,7 @@ of these parameters.
 
 =cut
 
-sub list_batches {
+sub list_batches :ENTRYPOINT {
     my ($request) = @_;
     $request->open_form;
     return $request->render_report(
@@ -263,7 +264,7 @@ Displays all vouchers from the batch by type, and includes amount.
 
 =cut
 
-sub get_batch {
+sub get_batch :ENTRYPOINT {
     my ($request)  = @_;
     my $setting =  $request->setting;
     $request->open_form;
@@ -286,7 +287,7 @@ Approves the single batch on the details screen.  Batch_id must be set.
 
 =cut
 
-sub single_batch_approve {
+sub single_batch_approve :ENTRYPOINT {
     my ($request) = @_;
     delete $request->{language}; # only applicable for printing of batches
     if ($request->close_form){
@@ -305,7 +306,7 @@ Deletes the single batch on the details screen.  Batch_id must be set.
 
 =cut
 
-sub single_batch_delete {
+sub single_batch_delete :ENTRYPOINT {
     my ($request) = @_;
     delete $request->{language}; # only applicable for printing of batches
     if ($request->close_form){
@@ -323,7 +324,7 @@ Unlocks the single batch on the details screen.  Batch_id must be set.
 
 =cut
 
-sub single_batch_unlock {
+sub single_batch_unlock :ENTRYPOINT {
     my ($request) = @_;
     delete $request->{language}; # only applicable for printing of batches
     if ($request->close_form){
@@ -343,7 +344,7 @@ Deletes selected vouchers.
 
 =cut
 
-sub batch_vouchers_delete {
+sub batch_vouchers_delete :ENTRYPOINT {
     my ($request) = @_;
     delete $request->{language}; # only applicable for printing of batches
     if ($request->close_form){
@@ -365,7 +366,7 @@ Approves all selected batches.
 
 =cut
 
-sub batch_approve {
+sub batch_approve :ENTRYPOINT {
     my ($request) = @_;
     delete $request->{language}; # only applicable for printing of batches
     if (!$request->close_form){
@@ -389,7 +390,7 @@ Unlocks selected batches
 
 =cut
 
-sub batch_unlock {
+sub batch_unlock :ENTRYPOINT {
     my ($request) = @_;
     delete $request->{language}; # only applicable for printing of batches
     my $batch = LedgerSMB::Batch->new(%$request);
@@ -412,7 +413,7 @@ Deletes selected batches
 
 =cut
 
-sub batch_delete {
+sub batch_delete :ENTRYPOINT {
     my ($request)  = @_;
     delete $request->{language}; # only applicable for printing of batches
     if (!$request->close_form){
@@ -439,7 +440,7 @@ Adds overpayment reversal vouchers to a batch
 
 =cut
 
-sub reverse_overpayment {
+sub reverse_overpayment :ENTRYPOINT {
     my ($request) = @_;
     delete $request->{language}; # remove language; setting meant for printing
     my $batch = LedgerSMB::Batch->new(%$request);
@@ -508,7 +509,7 @@ and gl transactions are not printed.
 
 =cut
 
-sub print_batch {
+sub print_batch :ENTRYPOINT {
     my ($request) = @_;
     my $report = LedgerSMB::Report::Unapproved::Batch_Detail->new(
         %$request,

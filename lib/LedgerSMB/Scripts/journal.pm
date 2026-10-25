@@ -12,6 +12,7 @@ list of matching accounts in a ul/li pair
 
 =cut
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::GL;
 use LedgerSMB::Report::COA;
 use LedgerSMB::Report::Contact::Purchase;
@@ -28,7 +29,7 @@ Returns and displays the chart of accounts
 
 =cut
 
-sub chart_of_accounts {
+sub chart_of_accounts :ENTRYPOINT {
     my ($request) = @_;
 
     return $request->render_report(
@@ -47,7 +48,7 @@ Forwards request processing to LedgerSMB::Scripts::account.
 
 =cut
 
-sub new_account {
+sub new_account :ENTRYPOINT {
     # The CoA report buttons submit here, but functionality is in 'account'
     return LedgerSMB::Scripts::account::new_account(@_);
 }
@@ -58,7 +59,7 @@ Forwards request processing to LedgerSMB::Scripts::account.
 
 =cut
 
-sub new_heading {
+sub new_heading :ENTRYPOINT {
     # The CoA report buttons submit here, but functionality is in 'account'
     return LedgerSMB::Scripts::account::new_heading(@_);
 }
@@ -74,7 +75,7 @@ occurs to here.
 
 =cut
 
-sub delete_account {
+sub delete_account :ENTRYPOINT {
     my ($request) = @_;
 
     if ($request->{charttype} eq 'A') {
@@ -99,7 +100,7 @@ Runs a search and displays results.
 
 =cut
 
-sub search {
+sub search :ENTRYPOINT {
     my ($request) = @_;
     delete $request->{category} if ($request->{category} eq 'X');
     $request->{business_units} = [];
@@ -147,7 +148,7 @@ Runs a search of AR or AP transactions and displays results.
 
 =cut
 
-sub search_purchases {
+sub search_purchases :ENTRYPOINT {
     my ($request) = @_;
 
     $request->{business_units} = [];

@@ -13,6 +13,7 @@ Budget search and reporting entry points.
 
 =cut
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::Budget::Search;
 use LedgerSMB::Report::Budget::Variance;
 use strict;
@@ -29,7 +30,7 @@ more.
 
 =cut
 
-sub search {
+sub search :ENTRYPOINT {
     my ($request) = @_;
     LedgerSMB::Report::Budget::Search->prepare_criteria($request);
     return $request->render_report(
@@ -48,7 +49,7 @@ vs amounts used.
 
 =cut
 
-sub variance_report {
+sub variance_report :ENTRYPOINT {
     my ($request) = @_;
     my $id = $request->{id};
     return $request->render_report(

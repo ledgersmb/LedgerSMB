@@ -14,6 +14,7 @@ LedgerSMB::Scripts::trial_balance - Trial Balance logic for LedgerSMB
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::Trial_Balance;
 
 
@@ -35,7 +36,7 @@ Runs the trial balance. All criteria are applicable except id and desc.
 
 =cut
 
-sub run {
+sub run :ENTRYPOINT {
     my ($request) = @_;
     my @sl_columns = qw(account_number account_desc starting_balance debits
                         credits ending_balance);

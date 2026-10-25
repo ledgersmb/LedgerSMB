@@ -20,6 +20,7 @@ This module provides the workflow scripts for managing currencies and fx rates.
 =cut
 
 use LedgerSMB::Currency;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Exchangerate;
 use LedgerSMB::Exchangerate_Type;
 
@@ -35,7 +36,7 @@ Displays a list of configured currencies.  No inputs required or used.
 
 =cut
 
-sub list_currencies {
+sub list_currencies :ENTRYPOINT {
     my ($request) = @_;
     my @currencies = LedgerSMB::Currency->list(1); # check if currency is used
     my $default_curr = $request->setting->get('curr');
@@ -89,7 +90,7 @@ Creates a currency - or if it exists, updates the description.
 
 =cut
 
-sub save_currency {
+sub save_currency :ENTRYPOINT {
     my ($request) = @_;
 
     my $currency = LedgerSMB::Currency->new(
@@ -114,7 +115,7 @@ Requires the following request parameters:
 
 =cut
 
-sub delete_currency {
+sub delete_currency :ENTRYPOINT {
     my ($request) = @_;
 
     my $currency = LedgerSMB::Currency->new(
@@ -131,7 +132,7 @@ Displays a list of configured exchangerate types.  No inputs required or used.
 
 =cut
 
-sub list_exchangerate_types {
+sub list_exchangerate_types :ENTRYPOINT {
     my ($request) = @_;
     my @exchangerate_types = LedgerSMB::Exchangerate_Type->list();
     my $columns = [
@@ -180,7 +181,7 @@ Creates a currency - or if it exists, updates the description.
 
 =cut
 
-sub save_exchangerate_type {
+sub save_exchangerate_type :ENTRYPOINT {
     my ($request) = @_;
 
     my $ratetype = LedgerSMB::Exchangerate_Type->new(%$request);
@@ -196,7 +197,7 @@ still referenced in the system.
 
 =cut
 
-sub delete_exchangerate_type {
+sub delete_exchangerate_type :ENTRYPOINT {
     my ($request) = @_;
 
     my $ratetype = LedgerSMB::Exchangerate_Type->new(
@@ -213,7 +214,7 @@ Displays a list of configured exchangerate types.  No inputs required or used.
 
 =cut
 
-sub list_exchangerates {
+sub list_exchangerates :ENTRYPOINT {
     my ($request) = @_;
     my @exchangerates = LedgerSMB::Exchangerate->list();
 
@@ -231,7 +232,7 @@ sub list_exchangerates {
 #
 # used by &list_exchangerates and &upload_exchangerates
 
-sub _list_exchangerates {
+sub _list_exchangerates :ENTRYPOINT {
     my ($request, $exchangerates) = @_;
     my @exchangerate_types = LedgerSMB::Exchangerate_Type->list();
     my @currencies = LedgerSMB::Currency->list();
@@ -310,7 +311,7 @@ Requires the following request parameters:
 
 =cut
 
-sub save_exchangerate {
+sub save_exchangerate :ENTRYPOINT {
     my ($request) = @_;
     my $rate = LedgerSMB::Exchangerate->new(
         $request->%{ qw( curr rate_type ) },
@@ -336,7 +337,7 @@ Requires the following request parameters:
 
 =cut
 
-sub delete_exchangerate {
+sub delete_exchangerate :ENTRYPOINT {
     my ($request) = @_;
 
     my $ratetype = LedgerSMB::Exchangerate->new(
@@ -359,7 +360,7 @@ my @csv_upload_fields = (
     'curr', 'rate_type', 'valid_from', 'rate'
     );
 
-sub upload_exchangerates {
+sub upload_exchangerates :ENTRYPOINT {
     my ($request) = @_;
 
     my $csv = Text::CSV->new()

@@ -27,6 +27,7 @@ use warnings;
 use DBD::Pg qw(:pg_types);
 use HTTP::Status qw( HTTP_OK HTTP_SEE_OTHER );
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::File;
 use LedgerSMB::File::Transaction;
 use LedgerSMB::File::Order;
@@ -52,7 +53,7 @@ our $fileclassmap = {
    FC_RECONCILIATION() => 'LedgerSMB::File::Reconciliation',
 };
 
-sub get {
+sub get :ENTRYPOINT {
     my ($request) = @_;
     my $file = LedgerSMB::File->new(%$request);
     $file->id($request->{id});
@@ -102,7 +103,7 @@ my $internal_files_map =
 
 =cut
 
-sub delete_internal_files {
+sub delete_internal_files :ENTRYPOINT {
     my ($request) = @_;
 
     my $params = $internal_files_map->({ %$request });
@@ -123,7 +124,7 @@ sub delete_internal_files {
 
 =cut
 
-sub list_internal_files {
+sub list_internal_files :ENTRYPOINT {
     my ($request) = @_;
     my $file = LedgerSMB::File->new(%$request);
     my @files = $file->list(
@@ -161,7 +162,7 @@ Show the attachment or upload screen.
 
 =cut
 
-sub show_attachment_screen {
+sub show_attachment_screen :ENTRYPOINT {
     my ($request) = @_;
     my @flds = split/\s/, $request->{additional};
     my $template = $request->{_wire}->get('ui');
@@ -174,7 +175,7 @@ Attaches a file to an object
 
 =cut
 
-sub attach_file {
+sub attach_file :ENTRYPOINT {
     my ($request) = @_;
     my $file = $fileclassmap->{$request->{file_class}}->new(%$request);
 

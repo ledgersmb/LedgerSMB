@@ -20,6 +20,7 @@ use HTTP::Status qw( HTTP_OK HTTP_SEE_OTHER );
 use Workflow::Context;
 
 use LedgerSMB::Business_Unit;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Entity;
 use LedgerSMB::Entity::Company;
 use LedgerSMB::Entity::Contact;
@@ -47,7 +48,7 @@ Runs the report and displays it
 
 =cut
 
-sub run_report{
+sub run_report :ENTRYPOINT {
     my ($request) = @_;
 
     $request->{business_units} = [];
@@ -214,7 +215,7 @@ sub-workflows and renders an overview page.
 
 =cut
 
-sub cancel {
+sub cancel :ENTRYPOINT {
     my ($request) = @_;
     my $wf = $request->{_wire}->get('workflows')->fetch_workflow(
         'Aging statement batch' => $request->{workflow_id}
@@ -241,7 +242,7 @@ Marks the batch processing completed and renders an overview page.
 
 =cut
 
-sub mark_complete {
+sub mark_complete :ENTRYPOINT {
     my ($request) = @_;
     my $wf = $request->{_wire}->get('workflows')->fetch_workflow(
         'Aging statement batch' => $request->{workflow_id}
@@ -258,7 +259,7 @@ aging statements.
 
 =cut
 
-sub render_statement_batch {
+sub render_statement_batch :ENTRYPOINT {
     my ($request) = @_;
     my $wf = $request->{_wire}->get('workflows')->fetch_workflow(
         'Aging statement batch' => $request->{workflow_id}
@@ -274,7 +275,7 @@ email.
 
 =cut
 
-sub generate_statement {
+sub generate_statement :ENTRYPOINT {
     my ($request) = @_;
 
     my $rtype = $request->{report_type}; # in case we need it later

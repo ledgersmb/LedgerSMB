@@ -32,6 +32,7 @@ use DateTime::Format::Duration::ISO8601;
 use File::Spec;
 use Locale::CLDR;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Locale;
 use LedgerSMB::User;
 
@@ -112,7 +113,7 @@ sub _language_options {
         ];
 }
 
-sub preference_screen {
+sub preference_screen :ENTRYPOINT {
     my ($request) = @_;
     my ($prefs)         = $request->call_procedure(
         funcname => 'user__get_preferences',
@@ -155,7 +156,7 @@ screen.
 
 =cut
 
-sub save_preferences {
+sub save_preferences :ENTRYPOINT {
     my ($request) = @_;
     $request->{action} = 'save_preferences';
     $request->{_user}->{language} = $request->{language};
@@ -173,7 +174,7 @@ preferences screen
 
 =cut
 
-sub change_password {
+sub change_password :ENTRYPOINT {
     my ($request) = @_;
     if ($request->{confirm_password}){
         LedgerSMB::User->change_my_password($request);

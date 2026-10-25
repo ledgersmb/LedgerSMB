@@ -23,6 +23,7 @@ This module does not specify any methods.
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::I18N;
 use LedgerSMB::Setting::Sequence;
 
@@ -169,7 +170,7 @@ Shows the defaults screen
 
 =cut
 
-sub defaults_screen {
+sub defaults_screen :ENTRYPOINT {
     my ($request) = @_;
 
     my @curr = map { { curr => $_ } } $request->setting->get_currencies();
@@ -329,7 +330,7 @@ No inputs expected or used
 
 =cut
 
-sub sequence_screen {
+sub sequence_screen :ENTRYPOINT {
     my ($request) = @_;
     @{$request->{sequence_list}} = LedgerSMB::Setting::Sequence->list();
     my @default_settings = &_default_settings($request);
@@ -355,7 +356,7 @@ Saves settings from the defaults screen
 
 =cut
 
-sub save_defaults {
+sub save_defaults :ENTRYPOINT {
     my ($request) = @_;
     if (!$request->is_allowed_role(
         {allowed_roles => ['system_settings_change'] })
@@ -382,7 +383,7 @@ Saves the items in the sequence screen
 
 =cut
 
-sub save_sequences {
+sub save_sequences :ENTRYPOINT {
     my ($request) = @_;
     for my $count (1 .. $request->{count}){
         if ($request->{"save_$count"} and $request->{"label_$count"}){

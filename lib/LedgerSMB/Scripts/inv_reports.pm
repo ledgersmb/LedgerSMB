@@ -30,11 +30,12 @@ Searches for inventory adjustment reports
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::Inventory::Search_Adj;
 use LedgerSMB::Report::Inventory::Adj_Details;
 use LedgerSMB::Scripts::reports;
 
-sub search_adj{
+sub search_adj :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Inventory::Search_Adj->new(
@@ -51,7 +52,7 @@ Shows adjustment details
 
 =cut
 
-sub adj_detail {
+sub adj_detail :ENTRYPOINT {
     my ($request) = @_;
     $request->{hiddens} = { id => $request->{id}};
     return $request->render_report(
@@ -67,7 +68,7 @@ Approves the inventory report and enters invoices against them.
 
 =cut
 
-sub approve {
+sub approve :ENTRYPOINT {
     my ($request) = @_;
     my $rpt = LedgerSMB::Report::Inventory::Adj_Details->new(%$request);
     $rpt->approve;
@@ -81,7 +82,7 @@ Deletes the inventory report
 
 =cut
 
-sub delete {
+sub delete :ENTRYPOINT {
     my ($request) = @_;
     my $rpt = LedgerSMB::Report::Inventory::Adj_Details->new(%$request);
     $rpt->delete;

@@ -19,6 +19,7 @@ shipping or receiving, merging several orders into one, or the like.
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Scripts::reports;
 use LedgerSMB::Report::Orders;
 use LedgerSMB::Magic qw( OEC_PURCHASE_ORDER OEC_SALES_ORDER OEC_QUOTATION OEC_RFQ );
@@ -52,7 +53,7 @@ Search type can be one of
 
 =cut
 
-sub get_criteria {
+sub get_criteria :ENTRYPOINT {
     my ($request) = @_;
     my $locale = $request->{_locale};
     $request->{entity_class} = $request->{oe_class_id} % 2 + 1;
@@ -96,7 +97,7 @@ sub get_criteria {
 
 =cut
 
-sub search {
+sub search :ENTRYPOINT {
     my $request = shift @_;
     if ($request->{search_type} ne 'search'){
        $request->{open} =1;
@@ -143,7 +144,7 @@ quotations and rfq's but this is not currently allowed.
 
 =cut
 
-sub combine {
+sub combine :ENTRYPOINT {
     my ($request) = @_;
     my @ids;
     for (1 .. $request->{rowcount_}){
@@ -161,7 +162,7 @@ callback.
 
 =cut
 
-sub generate {
+sub generate :ENTRYPOINT {
     my ($request) = @_;
 
     return dispatch('oe.pl', 'generate_purchase_orders',

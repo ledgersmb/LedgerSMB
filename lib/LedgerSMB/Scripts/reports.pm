@@ -19,6 +19,7 @@ use warnings;
 use LedgerSMB::DBObject::Payment; # To move this off after rewriting payments
 use LedgerSMB::Business_Unit;
 use LedgerSMB::Business_Unit_Class;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::I18N;
 use LedgerSMB::Report::Balance_Sheet;
 use LedgerSMB::Report::Listings::Business_Type;
@@ -57,7 +58,7 @@ Other variables that are set will be passed through to the underlying template.
 
 =cut
 
-sub start_report {
+sub start_report :ENTRYPOINT {
     my ($request) = @_;
     my $locale = $request->{_locale};
     if ($request->{module_name}){
@@ -119,7 +120,7 @@ Lists the business types.  No inputs expected or used.
 
 =cut
 
-sub list_business_types {
+sub list_business_types :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::Business_Type->new(
@@ -134,7 +135,7 @@ List the gifi entries.  No inputs expected or used.
 
 =cut
 
-sub list_gifi {
+sub list_gifi :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::GIFI->new(
@@ -149,7 +150,7 @@ List the warehouse entries.  No inputs expected or used.
 
 =cut
 
-sub list_warehouse {
+sub list_warehouse :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::Warehouse->new(
@@ -164,7 +165,7 @@ List language entries.  No inputs expected or used.
 
 =cut
 
-sub list_language {
+sub list_language :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::Language->new(
@@ -179,7 +180,7 @@ Lists sic codes
 
 =cut
 
-sub list_sic {
+sub list_sic :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::SIC->new(%$request)
@@ -192,7 +193,7 @@ Generates a balance sheet
 
 =cut
 
-sub generate_balance_sheet {
+sub generate_balance_sheet :ENTRYPOINT {
     my ($request) = @_;
     my $rpt = LedgerSMB::Report::Balance_Sheet->new(
         %$request,
@@ -219,7 +220,7 @@ Searches overpayments based on inputs.
 
 =cut
 
-sub search_overpayments {
+sub search_overpayments :ENTRYPOINT {
     my ($request) = @_;
     $request->{hiddens}->{$_} = $request->{$_}
         for qw(batch_id currency exchangerate
@@ -241,7 +242,7 @@ Reverses overpayments selected from the search overpayments screen.
 
 =cut
 
-sub reverse_overpayment {
+sub reverse_overpayment :ENTRYPOINT {
     my ($request) = @_;
     my $payment = LedgerSMB::DBObject::Payment->new(%$request);
     for my $rc (1 .. $request->{rowcount_}){

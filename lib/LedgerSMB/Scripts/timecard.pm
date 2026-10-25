@@ -28,6 +28,7 @@ use HTTP::Status qw( HTTP_OK );
 
 use LedgerSMB::Business_Unit_Class;
 use LedgerSMB::Business_Unit;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Magic qw( MIN_PER_HOUR SEC_PER_HOUR SUNDAY SATURDAY );
 use LedgerSMB::PGDate;
 use LedgerSMB::PGNumber;
@@ -57,7 +58,7 @@ This begins the timecard workflow.  The following may be set as a default:
 
 =cut
 
-sub new {
+sub new :ENTRYPOINT {
     my ($request) = @_;
     @{$request->{bu_class_list}} = LedgerSMB::Business_Unit_Class->list();
     return $request->{_wire}->get('ui')
@@ -101,7 +102,7 @@ This displays a screen for entry of timecards, either single day or week.
 
 =cut
 
-sub timecard_screen {
+sub timecard_screen :ENTRYPOINT {
     my ($request) = @_;
     if (1 == $request->{num_days}){
         $request->{transdate} = $request->{date_from};
@@ -131,7 +132,7 @@ sub timecard_screen {
 
 =cut
 
-sub save {
+sub save :ENTRYPOINT {
     my ($request) = @_;
     $request->{parts_id} =  LedgerSMB::Timecard->get_part_id(
            $request->{partnumber}
@@ -176,7 +177,7 @@ Saves a week of timecards.
 
 =cut
 
-sub save_week {
+sub save_week :ENTRYPOINT {
     my $request = shift @_;
     for my $row(1 .. $request->{rowcount}){
         for my $dow (SUNDAY  .. SATURDAY){
@@ -209,7 +210,7 @@ sub save_week {
 
 =cut
 
-sub print {
+sub print :ENTRYPOINT {
     my ($request) = @_;
     $request->{parts_id} =  LedgerSMB::Timecard->get_part_id(
            $request->{partnumber}
@@ -261,7 +262,7 @@ This generates a report of timecards.
 
 =cut
 
-sub timecard_report{
+sub timecard_report :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Timecards->new(
@@ -276,7 +277,7 @@ This routine generates an order based on timecards
 
 =cut
 
-sub generate_order {
+sub generate_order :ENTRYPOINT {
     my ($request) = @_;
     # TODO after beta 1
     return;
@@ -288,7 +289,7 @@ This routine retrieves a timecard and sends it to the display.
 
 =cut
 
-sub get {
+sub get :ENTRYPOINT {
     my ($request) = @_;
     my $tcard = LedgerSMB::Timecard->get($request->{id});
     $tcard->{transdate} = LedgerSMB::PGDate->from_db(

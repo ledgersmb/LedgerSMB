@@ -23,6 +23,7 @@ or
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::Invoices::Transactions;
 use LedgerSMB::Report::Invoices::Outstanding;
 use LedgerSMB::Scripts::reports;
@@ -42,7 +43,7 @@ which sets up various data structures for the report screens.
 
 =cut
 
-sub start_report {
+sub start_report :ENTRYPOINT {
     my ($request) = @_;
     my $link;
     if ($request->{entity_class} == 1){
@@ -69,7 +70,7 @@ LedgerSMB::Report::Invoices::Outstanding for expected properties.
 
 =cut
 
-sub invoices_outstanding {
+sub invoices_outstanding :ENTRYPOINT {
     my ($request) = @_;
     # the line below is needed because we are using trinary boolean logic
     # which does not work well with Moose
@@ -90,7 +91,7 @@ LedgerSMB::Report::Invoices::Transactions for expected properties.
 
 =cut
 
-sub invoice_search {
+sub invoice_search :ENTRYPOINT {
 
     my ($request) = @_;
     $request->{is_approved} //= 'Y'; # backwards-compatibility to 1.4
