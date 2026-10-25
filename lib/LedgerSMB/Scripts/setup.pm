@@ -48,6 +48,7 @@ use LedgerSMB::Database;
 use LedgerSMB::Database::Config;
 use LedgerSMB::Database::ConsistencyChecks;
 use LedgerSMB::Entity::Person::Employee;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::I18N;
 use LedgerSMB::Magic qw( EC_EMPLOYEE HTTP_454 PERL_TIME_EPOCH );
 use LedgerSMB::PGDate;
@@ -71,7 +72,7 @@ login.pl.
 
 =cut
 
-sub authenticate($request) {
+sub authenticate :ENTRYPOINT ($request) {
     my $creds = $request->{_req}->env->{'lsmb.auth'}->get_credentials;
 
     return [ HTTP_UNAUTHORIZED,
@@ -86,7 +87,7 @@ sub authenticate($request) {
 }
 
 
-sub __default($request) {
+sub __default :ENTRYPOINT ($request) {
     my $template = $request->{_wire}->get('ui');
     return $template->render($request, 'setup/credentials', $request);
 }
@@ -261,7 +262,7 @@ sub _sanity_checks() {
 }
 
 
-sub login($request) {
+sub login :ENTRYPOINT ($request) {
     if (!$request->{database}){
         return list_databases($request);
     }
@@ -348,7 +349,7 @@ Lists all databases as hyperlinks to continue operations.
 
 =cut
 
-sub list_databases($request) {
+sub list_databases :ENTRYPOINT ($request) {
     my ($reauth, $database) = _get_database($request);
     return $reauth if $reauth;
 
@@ -370,7 +371,7 @@ Lists all users in the selected database
 
 =cut
 
-sub list_users($request) {
+sub list_users :ENTRYPOINT ($request) {
     my ($reauth) = _init_db($request);
     return $reauth if $reauth;
 
@@ -391,7 +392,7 @@ Copies db to the name of $request->{new_name}
 
 =cut
 
-sub copy_db($request) {
+sub copy_db :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -411,7 +412,7 @@ Backs up a full db
 
 =cut
 
-sub backup_db($request) {
+sub backup_db :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -425,7 +426,7 @@ Backs up roles only (for all db's)
 
 =cut
 
-sub backup_roles($request) {
+sub backup_roles :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -451,7 +452,7 @@ Runs the backup.  If backup_type is set to email, emails it.
 
 =cut
 
-sub run_backup($request) {
+sub run_backup :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -537,7 +538,7 @@ sub run_backup($request) {
 
 =cut
 
-sub consistency($request) {
+sub consistency :ENTRYPOINT ($request) {
     my ($reauth, $database) = _get_database($request);
     return $reauth if $reauth;
 
@@ -575,7 +576,7 @@ sub consistency($request) {
 
 =cut
 
-sub revert_migration($request) {
+sub revert_migration :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -608,7 +609,7 @@ the user.
 
 =cut
 
-sub template_screen($request, $entrypoint) {
+sub template_screen :ENTRYPOINT ($request, $entrypoint) {
     $request->{template_dirs} =
         [ map { +{ text => $_, value => $_ } }
           sort keys %{ LedgerSMB::Database::Config->new(
@@ -648,7 +649,7 @@ sub _save_templates($request, $entrypoint) {
     return;
 }
 
-sub load_templates($request) {
+sub load_templates :ENTRYPOINT ($request) {
 
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
@@ -866,7 +867,7 @@ sub _post_ls13_migration($request) {
 }
 
 
-sub _select_templates($request) {
+sub _select_templates :ENTRYPOINT ($request) {
     my ($reauth, $database) = _init_db($request);
     return $reauth if $reauth;
 
@@ -891,7 +892,7 @@ sub _load_templates($request) {
 
 
 
-sub upgrade($request) {
+sub upgrade :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -1062,7 +1063,7 @@ script.
 
 =cut
 
-sub fix_tests($request) {
+sub fix_tests :ENTRYPOINT ($request) {
 
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
@@ -1119,7 +1120,7 @@ sub fix_tests($request) {
 
 =cut
 
-sub create_db($request) {
+sub create_db :ENTRYPOINT ($request) {
 
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
@@ -1163,7 +1164,7 @@ coa_lc not set:  Select the coa location code
 
 =cut
 
-sub select_coa($request) {
+sub select_coa :ENTRYPOINT ($request) {
     my $hdr = $request->{_req}->header( 'Accept-Language' );
     my $lang = $request->{_wire}->get( 'default_locale' )->from_header( $hdr );
     my $coa_data = LedgerSMB::Database::Config
@@ -1246,7 +1247,7 @@ button facilitates that scenario.
 
 =cut
 
-sub skip_coa($request) {
+sub skip_coa :ENTRYPOINT ($request) {
 
     return _dispatch_upgrade_workflow($request, '_select_coa')
 }
@@ -1435,7 +1436,7 @@ sub _load_menu($request) {
 
 =cut
 
-sub _create_initial_user($request) {
+sub _create_initial_user :ENTRYPOINT ($request) {
     return _render_new_user($request, '_create_initial_user')
         unless $request->{username};
 
@@ -1443,7 +1444,7 @@ sub _create_initial_user($request) {
             or _dispatch_upgrade_workflow($request, '_create_initial_user'));
 }
 
-sub add_user($request) {
+sub add_user :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -1456,7 +1457,7 @@ sub add_user($request) {
 
 =cut
 
-sub edit_user_roles($request) {
+sub edit_user_roles :ENTRYPOINT ($request) {
 
     my $reauth;
     ($reauth) = _init_db($request)
@@ -1498,7 +1499,7 @@ sub edit_user_roles($request) {
 
 =cut
 
-sub save_user_roles($request) {
+sub save_user_roles :ENTRYPOINT ($request) {
 
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
@@ -1540,7 +1541,7 @@ sub save_user_roles($request) {
 
 =cut
 
-sub reset_password($request) {
+sub reset_password :ENTRYPOINT ($request) {
 
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
@@ -1564,7 +1565,7 @@ sub reset_password($request) {
 Cancels work.  Returns to login screen.
 
 =cut
-sub cancel(@args) {
+sub cancel :ENTRYPOINT (@args) {
     return __default(@args);
 }
 
@@ -1574,7 +1575,7 @@ Force work.  Forgets unmatching tests, applies a curing statement and move on.
 
 =cut
 
-sub force($request) {
+sub force :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -1630,7 +1631,7 @@ sub _rebuild_modules($request, $entrypoint, $database) {
     return;
 }
 
-sub rebuild_modules($request) {
+sub rebuild_modules :ENTRYPOINT ($request) {
 
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
@@ -1652,7 +1653,7 @@ sub rebuild_modules($request) {
 
 =cut
 
-sub rebuild_modules_backup($request) {
+sub rebuild_modules_backup :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -1695,7 +1696,7 @@ sub _reload_menu($request, $database) {
 }
 
 
-sub reload_menu($request) {
+sub reload_menu :ENTRYPOINT ($request) {
 
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
@@ -1743,7 +1744,7 @@ sub _complete($request, $database = undef) {
     return $template->render($request, 'setup/complete', $request);
 }
 
-sub complete($request) {
+sub complete :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -1757,7 +1758,7 @@ Asks the various modules for system and version info, showing the result
 
 =cut
 
-sub system_info($request) {
+sub system_info :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }
@@ -1785,7 +1786,7 @@ Lists all database schema patches that have been applied.
 
 =cut
 
-sub db_patches_log($request) {
+sub db_patches_log :ENTRYPOINT ($request) {
     if (my $csrf = $request->verify_csrf) {
         return $csrf;
     }

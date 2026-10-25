@@ -20,7 +20,7 @@ This module is the UI controller for the customer, vendor, etc functions; it
 use File::Spec;
 use HTTP::Status qw( HTTP_FOUND );
 
-use LedgerSMB;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Entity::Company;
 use LedgerSMB::Entity::Person;
 use LedgerSMB::Entity::Credit_Account;
@@ -67,7 +67,7 @@ for (@pluginmods){
 
 =cut
 
-sub delete_entity($request) {
+sub delete_entity :ENTRYPOINT ($request) {
     my $entity =
            LedgerSMB::Entity::Company->get_by_cc($request->{control_code});
     $entity ||=  LedgerSMB::Entity::Person->get_by_cc($request->{control_code});
@@ -86,7 +86,7 @@ control code
 
 =cut
 
-sub get_by_cc($request) {
+sub get_by_cc :ENTRYPOINT ($request) {
     if ($request->{entity_class} == EC_EMPLOYEE){
         my $emp = LedgerSMB::Entity::Person::Employee->get_by_cc(
                             $request->{control_code}
@@ -118,7 +118,7 @@ of the company information.
 
 =cut
 
-sub get($request) {
+sub get :ENTRYPOINT ($request) {
     if ($request->{entity_class} && $request->{entity_class} == EC_EMPLOYEE){
         my $emp = LedgerSMB::Entity::Person::Employee->get(
                           $request->{entity_id}
@@ -405,7 +405,7 @@ Saves a company and moves on to the next screen
 
 =cut
 
-sub save_employee($request) {
+sub save_employee :ENTRYPOINT ($request) {
     unless ($request->{control_code}){
         my ($ref) = $request->call_procedure(
                              funcname => 'setting_increment',
@@ -437,7 +437,7 @@ Generates a control code and hands off execution to other routines
 
 =cut
 
-sub generate_control_code($request) {
+sub generate_control_code :ENTRYPOINT ($request) {
     my ($ref) = $request->call_procedure(
                              funcname => 'setting_increment',
                              args     => ['entity_control']
@@ -523,7 +523,7 @@ Dispatches to the Add (AR or AP as appropriate) transaction screen.
 
 =cut
 
-sub add_transaction($request) {
+sub add_transaction :ENTRYPOINT ($request) {
     return dispatch_legacy($request);
 }
 
@@ -533,7 +533,7 @@ Dispatches to the (sales or vendor, as appropriate) invoice screen.
 
 =cut
 
-sub add_invoice($request) {
+sub add_invoice :ENTRYPOINT ($request) {
     return dispatch_legacy($request);
 }
 
@@ -543,7 +543,7 @@ Dispatches to the sales/purchase order screen.
 
 =cut
 
-sub add_order($request) {
+sub add_order :ENTRYPOINT ($request) {
     return dispatch_legacy($request);
 }
 
@@ -553,7 +553,7 @@ Dispatches to the quotation/rfq screen
 
 =cut
 
-sub rfq($request) {
+sub rfq :ENTRYPOINT ($request) {
     return dispatch_legacy($request);
 }
 
@@ -563,7 +563,7 @@ This method creates a blank screen for entering a company's information.
 
 =cut
 
-sub add($request) {
+sub add :ENTRYPOINT ($request) {
     $request->{target_div} //= 'company_div';
     return _main_screen($request, $request, {});
 }
@@ -574,7 +574,7 @@ Saves a company and moves on to the next screen
 
 =cut
 
-sub save_company($request) {
+sub save_company :ENTRYPOINT ($request) {
     unless ($request->{control_code}){
         my ($ref) = $request->call_procedure(
                              funcname => 'setting_increment',
@@ -597,7 +597,7 @@ Saves a person and moves on to the next screen
 
 =cut
 
-sub save_person($request) {
+sub save_person :ENTRYPOINT ($request) {
     if ($request->{entity_class} == EC_EMPLOYEE ){
         $request->{dob} = $request->{birthdate} if $request->{birthdate};
        return save_employee($request);
@@ -626,7 +626,7 @@ has sufficient access rights.
 
 =cut
 
-sub delete_credit($request) {
+sub delete_credit :ENTRYPOINT ($request) {
 
     my $credit = LedgerSMB::Entity::Credit_Account->get_by_id( $request->{credit_id} );
     if ($credit) {
@@ -641,7 +641,7 @@ This inserts or updates a credit account of the sort listed here.
 
 =cut
 
-sub save_credit($request) {
+sub save_credit :ENTRYPOINT ($request) {
     $request->{target_div} = 'credit_div';
     my $company;
 
@@ -689,7 +689,7 @@ This inserts a new credit account.
 =cut
 
 
-sub save_credit_new($request) {
+sub save_credit_new :ENTRYPOINT ($request) {
     delete $request->{id};
     return save_credit($request);
 }
@@ -701,7 +701,7 @@ Reload the drop-downs linked to the Class drop-down (customer/vendor)
 =cut
 
 
-sub update_credit($request) {
+sub update_credit :ENTRYPOINT ($request) {
     $request->{target_div} = 'credit_div';
     return get($request);
 }
@@ -712,7 +712,7 @@ Adds a location to the company as defined in the inherited object
 
 =cut
 
-sub save_location($request) {
+sub save_location :ENTRYPOINT ($request) {
 
     my $credit_id = $request->{credit_id};
     if ($request->{attach_to} == 1){
@@ -740,7 +740,7 @@ overwriting existing locations.
 
 =cut
 
-sub save_new_location($request) {
+sub save_new_location :ENTRYPOINT ($request) {
     delete $request->{location_id};
     return save_location($request);
 }
@@ -751,7 +751,7 @@ This is a synonym of get() which is preferred to use for editing operations.
 
 =cut
 
-sub edit($request, @args) {
+sub edit :ENTRYPOINT ($request, @args) {
     $request->{action} = 'edit';
     return get($request, @args);
 }
@@ -762,7 +762,7 @@ Deletes the specified location
 
 =cut
 
-sub delete_location($request) {
+sub delete_location :ENTRYPOINT ($request) {
 
     my $credit_id=$request->{credit_id};
 
@@ -783,7 +783,7 @@ Saves the specified contact info
 
 =cut
 
-sub save_contact($request) {
+sub save_contact :ENTRYPOINT ($request) {
     my $credit_id = $request->{credit_id};
     if ($request->{attach_to} == 1){
        delete $request->{credit_id};
@@ -804,7 +804,7 @@ Saves the specified contact info as an additional item
 
 =cut
 
-sub save_contact_new($request) {
+sub save_contact_new :ENTRYPOINT ($request) {
     delete $request->{contact_id};
     delete $request->{old_contact};
 
@@ -818,7 +818,7 @@ credit id over in this case.
 
 =cut
 
-sub delete_contact($request) {
+sub delete_contact :ENTRYPOINT ($request) {
     LedgerSMB::Entity::Contact::delete($request);
     $request->{target_div} = 'contact_info_div';
     return get($request);
@@ -835,7 +835,7 @@ Required request variables:
 
 =cut
 
-sub delete_bank_account($request) {
+sub delete_bank_account :ENTRYPOINT ($request) {
     LedgerSMB::Entity::Bank->delete(
         $request->{id},
         $request->{entity_id}
@@ -850,7 +850,7 @@ Adds a bank account to a company and, if defined, an entity credit account.
 
 =cut
 
-sub save_bank_account($request) {
+sub save_bank_account :ENTRYPOINT ($request) {
     my $bank = LedgerSMB::Entity::Bank->new(%$request);
     $bank->save;
     $request->{target_div} = 'bank_act_div';
@@ -864,7 +864,7 @@ subject.
 
 =cut
 
-sub save_notes($request) {
+sub save_notes :ENTRYPOINT ($request) {
     my $note = LedgerSMB::Entity::Note->new(%$request);
     $note->save;
     return get($request);
@@ -876,7 +876,7 @@ This returns and displays the pricelist.  The id field is required.
 
 =cut
 
-sub get_pricelist($request) {
+sub get_pricelist :ENTRYPOINT ($request) {
     my $credit = LedgerSMB::Entity::Credit_Account->get_by_id(
        $request->{credit_id}
     );
@@ -898,7 +898,7 @@ and the description is a full text search.
 
 =cut
 
-sub save_pricelist($request) {
+sub save_pricelist :ENTRYPOINT ($request) {
     my $count = $request->{rowcount_pricematrix};
     my @lines;
 
@@ -956,7 +956,7 @@ sub save_pricelist($request) {
 
 =cut
 
-sub delete_pricelist($request) {
+sub delete_pricelist :ENTRYPOINT ($request) {
     $request->call_procedure(
         funcname => 'pricelist__delete',
         args     => [ $request->{entry_id}, $request->{credit_id} ]);
@@ -971,7 +971,7 @@ This turns the employee into a user.
 
 =cut
 
-sub create_user($request) {
+sub create_user :ENTRYPOINT ($request) {
     $request->{target_div} = 'user_div';
     if ($request->close_form){
         my $user;
@@ -1000,7 +1000,7 @@ This removes the user from the company.
 
 =cut
 
-sub delete_user($request) {
+sub delete_user :ENTRYPOINT ($request) {
     $request->{target_div} = 'user_div';
     if ($request->close_form) {
         my $user = $request->conn->users->get_by_name( $request->{username} );
@@ -1020,7 +1020,7 @@ This resets the user's password
 
 =cut
 
-sub reset_password($request) {
+sub reset_password :ENTRYPOINT ($request) {
     if ($request->close_form){
         my $user = $request->conn->users->get_by_name( $request->{username } );
         $user->reset_password( $request->{reset_password} );
@@ -1034,7 +1034,7 @@ Saves the user's permissions
 
 =cut
 
-sub save_roles($request) {
+sub save_roles :ENTRYPOINT ($request) {
     $request->close_form or die 'Form submission is invalid';
 
     my $app = $request->conn;

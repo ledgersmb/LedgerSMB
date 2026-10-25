@@ -32,6 +32,7 @@ use Plack::Request;
 use Plack::Util;
 use Plack::Util::Accessor qw( script script_name module max_post_size );
 
+use LedgerSMB::EntryPoint qw(get_entrypoint);
 use LedgerSMB::PSGI::Util;
 
 =head1 METHODS
@@ -81,7 +82,7 @@ sub call {
     my $action_name = $req->parameters->get('__action')
         // $req->parameters->get('action') // '__default';
     my $module = $self->module;
-    my $action = $module->can($action_name);
+    my $action = get_entrypoint( $module . '::' . $action_name );
     return  LedgerSMB::PSGI::Util::internal_server_error(
         "Action Not Defined: $action_name"
         )

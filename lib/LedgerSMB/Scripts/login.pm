@@ -23,6 +23,7 @@ use HTTP::Status qw( HTTP_OK );
 use JSON::MaybeXS;
 use URI::Escape;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::PSGI::Util;
 
 our $VERSION = 1.0;
@@ -33,7 +34,7 @@ Displays the login screen.
 
 =cut
 
-sub __default {
+sub __default :ENTRYPOINT {
     my ($request) = @_;
 
     $request->{_req}->env->{'lsmb.session.expire'} = 1;
@@ -59,7 +60,7 @@ my $json = JSON::MaybeXS->new( pretty => 1,
                                convert_blessed => 1,
                                allow_bignum => 1);
 
-sub authenticate {
+sub authenticate :ENTRYPOINT {
     my ($request) = @_;
 
     if ($request->{_req}->content_length > 4096) {

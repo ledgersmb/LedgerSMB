@@ -55,6 +55,7 @@ use List::Util qw/any sum/;
 use LedgerSMB::Batch;
 use LedgerSMB::Business_Unit;
 use LedgerSMB::DBObject::Payment;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Magic qw( MAX_DAYS_IN_MONTH  BRU_DEPARTMENT  EC_VENDOR );
 use LedgerSMB::Num2text;
 use LedgerSMB::PGDate;
@@ -92,7 +93,7 @@ must be defined:
 
 =cut
 
-sub payments {
+sub payments :ENTRYPOINT {
     my ($request) = @_;
     my $payment_data = {
         dbh => $request->{dbh},
@@ -125,7 +126,7 @@ find payments to add to a reversing batch:
 
 =cut
 
-sub get_search_criteria {
+sub get_search_criteria :ENTRYPOINT {
     my ($request) = @_;
 
     my $payment_data = {
@@ -167,7 +168,7 @@ my $bulk_post_map = input_map(
     [ qr/^(?<fld>multiple)$/ => '%<fld>' ],
     );
 
-sub pre_bulk_post_report {
+sub pre_bulk_post_report :ENTRYPOINT {
     my ($request) = @_;
     my $cols = [
         {
@@ -318,7 +319,7 @@ inputs currently expected include
 =cut
 
 
-sub get_search_results {
+sub get_search_results :ENTRYPOINT {
     my ($request) = @_;
 
     $request->{hiddens} = {
@@ -346,7 +347,7 @@ This reverses payments selected in the search results.
 
 =cut
 
-sub reverse_payments {
+sub reverse_payments :ENTRYPOINT {
     my ($request) = @_;
 
     my $date_reversed = $request->parse_date(
@@ -385,7 +386,7 @@ successful.
 
 =cut
 
-sub post_payments_bulk {
+sub post_payments_bulk :ENTRYPOINT {
     my ($request) = @_;
     if ($request->close_form){
         my $payment =  LedgerSMB::DBObject::Payment->new(
@@ -429,7 +430,7 @@ is not merged in, meaning that $request->{multiple} must be set to a true value.
 
 =cut
 
-sub print {
+sub print :ENTRYPOINT {
     my ($request) = @_;
     my $locale  = $request->{_locale};
     my $payment = LedgerSMB::DBObject::Payment->new(%$request);
@@ -553,7 +554,7 @@ Displays the bulk payment screen with current data
 
 =cut
 
-sub update_payments {
+sub update_payments :ENTRYPOINT {
     my ($request) = @_;
     $request->{action} = 'update_payments';
     return display_payments(@_);
@@ -590,7 +591,7 @@ database query:
 
 =cut
 
-sub display_payments {
+sub display_payments :ENTRYPOINT {
     my ($request) = @_;
     $request->open_form();
 
@@ -721,7 +722,7 @@ TT2 system.
 
 =cut
 
-sub payment {
+sub payment :ENTRYPOINT {
     my ($request)    = @_;
     #my $locale       = $request->{_locale};
     my $dbPayment = LedgerSMB::DBObject::Payment->new(%$request);
@@ -792,7 +793,7 @@ one to handle the payment against
 
 =cut
 
-sub payment1_5 {
+sub payment1_5 :ENTRYPOINT {
     my ($request)    = @_;
     #my $locale       = $request->{_locale};#avoid duplicating variables as much as possible?
     my  $dbPayment = LedgerSMB::DBObject::Payment->new(%$request);
@@ -854,7 +855,7 @@ method is in the handling of the "invoice checkboxes".
 
 =cut
 
-sub update_payment2 {
+sub update_payment2 :ENTRYPOINT {
     my ($request) = @_;
 
     return payment2($request, update => 1);
@@ -868,7 +869,7 @@ payment module.
 
 =cut
 
-sub payment2 {
+sub payment2 :ENTRYPOINT {
     my ($request, %args) = @_;
     my $locale       = $request->{_locale};
     my $Payment = LedgerSMB::DBObject::Payment->new(%$request);
@@ -1272,7 +1273,7 @@ and its used for all the mechanics of storing a payment.
 
 =cut
 
-sub post_payment {
+sub post_payment :ENTRYPOINT {
     my ($request) = @_;
     my $locale       = $request->{_locale};
     my $Payment = LedgerSMB::DBObject::Payment->new(%$request);
@@ -1478,7 +1479,7 @@ receive the $Payment object with all this information.
 
 =cut
 
-sub print_payment {
+sub print_payment :ENTRYPOINT {
     my ($request, $Payment) = @_;
     my $locale    = $Payment->{_locale};
     $Payment->gather_printable_info();
@@ -1539,7 +1540,7 @@ to these functions
 
 =cut
 
-sub post_and_print_payment {
+sub post_and_print_payment :ENTRYPOINT {
     my ($request) = @_;
     $request->{continue_to_calling_sub} = 1;
     $request->{payment_id} = &post_payment($request);
@@ -1557,7 +1558,7 @@ from one customer to other customers.
 
 =cut
 
-sub use_overpayment {
+sub use_overpayment :ENTRYPOINT {
     my ($request) = @_;
     my $locale    = $request->{_locale};
     my $Payment   = LedgerSMB::DBObject::Payment->new(%$request);
@@ -1611,7 +1612,7 @@ overpayment should be used
 =cut
 
 
-sub use_overpayment2 {
+sub use_overpayment2 :ENTRYPOINT {
     my ($request) = @_;
     my $locale    = $request->{_locale};
     my $Payment   = LedgerSMB::DBObject::Payment->new(%$request);
@@ -1935,7 +1936,7 @@ by customer/vendor id
 =cut
 
 
-sub post_overpayment {
+sub post_overpayment :ENTRYPOINT {
     my ($request) = @_;
     my $locale    = $request->{_locale};
     my %entity_list;

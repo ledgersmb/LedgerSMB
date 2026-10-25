@@ -24,7 +24,7 @@ maintainable.
 
 use Log::Any;
 
-use LedgerSMB;
+use LedgerSMB::EntryPoint;
 
 
 =item new_account
@@ -33,7 +33,7 @@ Displays a screen to create a new account.
 
 =cut
 
-sub new_account($request) {
+sub new_account :ENTRYPOINT ($request) {
     return _display_account_screen($request, { charttype => 'A' });
 }
 
@@ -43,7 +43,7 @@ Displays a screen to create a new Chart of Accounts heading.
 
 =cut
 
-sub new_heading($request) {
+sub new_heading :ENTRYPOINT ($request) {
     return _display_account_screen($request, { charttype => 'H' });
 }
 
@@ -55,7 +55,7 @@ Requires the id and charttype variables in the request to be set.
 
 =cut
 
-sub edit($request) {
+sub edit :ENTRYPOINT ($request) {
     my $func = 'account_get';
     my $trans_func = 'account__list_translations';
 
@@ -123,7 +123,7 @@ sub _generate_links($request) {
      return \@links;
 }
 
-sub save($request) {
+sub save :ENTRYPOINT ($request) {
 
     if ( defined $request->{parent} and $request->{parent} == -1 ) {
         $request->{parent} = undef;
@@ -187,7 +187,7 @@ Saves selected translations
 
 =cut
 
-sub update_translations($request) {
+sub update_translations :ENTRYPOINT ($request) {
     my $trans_save_func = 'account__save_translation';
     my $trans_del_func = 'account__delete_translation';
     if ($request->{charttype} and $request->{charttype} eq 'H') {
@@ -226,13 +226,13 @@ Saves as a new account.  Deletes the id field and then calls save()
 
 =cut
 
-sub save_as_new($request) {
+sub save_as_new :ENTRYPOINT ($request) {
     $request->{id} = undef;
     return save($request);
 }
 
 
-sub _display_account_screen($request, $account) {
+sub _display_account_screen :ENTRYPOINT ($request, $account) {
     @{$account->{all_headings}} =
         $request->call_procedure(funcname => 'account_heading__list');
     $account->{custom_link_descriptions} = [
@@ -268,7 +268,7 @@ Shows the yearend screen.  No expected inputs.
 
 =cut
 
-sub yearend_info($request) {
+sub yearend_info :ENTRYPOINT ($request) {
     my $template = $request->{_wire}->get('ui');
     my $dbh = $request->{dbh};
     my @closing_dates = $dbh->selectall_array(
@@ -313,7 +313,7 @@ in_retention_acc_id: Account id to post retained earnings into
 
 =cut
 
-sub post_yearend($request) {
+sub post_yearend :ENTRYPOINT ($request) {
     $request->call_procedure(
         funcname => 'eoy_close_books',
         args     => [
@@ -335,7 +335,7 @@ period_close_date: Date up to (inclusive) which to close the books
 
 =cut
 
-sub close_period($request) {
+sub close_period :ENTRYPOINT ($request) {
     $request->call_procedure(
         funcname => 'eoy_create_checkpoint',
         args     => [ $request->{period_close_date} ]);
@@ -350,7 +350,7 @@ This reopens books as of $request->{reopen_date}
 
 =cut
 
-sub reopen_books($request) {
+sub reopen_books :ENTRYPOINT ($request) {
     $request->call_procedure(
         funcname => 'eoy_reopen_books',
         args     => [ $request->{reopen_date} ]);

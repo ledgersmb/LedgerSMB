@@ -20,6 +20,7 @@ use warnings;
 
 use Text::CSV;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Magic qw( MONTHS_PER_YEAR  RC_PARTIAL_DISPOSAL RC_DISPOSAL );
 use LedgerSMB::PGNumber;
 use LedgerSMB::Report::Assets::Net_Book_Value;
@@ -56,7 +57,7 @@ sub _asset_class_get_metadata {
 }
 
 
-sub asset_category_screen {
+sub asset_category_screen :ENTRYPOINT {
     my ($request, $ac) = @_;
     my $title;
     if ($request->{id}){
@@ -86,7 +87,7 @@ Others are required.
 
 =cut
 
-sub asset_category_save {
+sub asset_category_save :ENTRYPOINT {
     my ($request) = @_;
     my ($newclass) = $request->call_procedure(
         funcname => 'asset_class__save',
@@ -104,7 +105,7 @@ Displays the asset category search screen
 
 =cut
 
-sub asset_category_search {
+sub asset_category_search :ENTRYPOINT {
     my ($request) = @_;
 
     my $template = $request->{_wire}->get('ui');
@@ -119,7 +120,7 @@ Displays a list of all asset classes.  No inputs required.
 
 =cut
 
-sub asset_category_results {
+sub asset_category_results :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::Asset_Class->new(
@@ -134,7 +135,7 @@ Edits an asset class.  Expects id to be set.
 
 =cut
 
-sub edit_asset_class {
+sub edit_asset_class :ENTRYPOINT {
     my ($request) = @_;
     my ($ac) = $request->call_procedure(
         funcname => 'asset_class__get',
@@ -187,7 +188,7 @@ sub _asset_get {
 }
 
 
-sub asset_edit {
+sub asset_edit :ENTRYPOINT {
     my ($request) = @_;
     return asset_screen($request, _asset_get($request));
 }
@@ -201,7 +202,7 @@ can be used to set defaults.
 
 =cut
 
-sub asset_screen {
+sub asset_screen :ENTRYPOINT {
     my ($request, $asset) = @_;
 
     my $template = $request->{_wire}->get('ui');
@@ -226,7 +227,7 @@ Any inputs for asset_results can be used here to set defaults.
 
 =cut
 
-sub asset_search {
+sub asset_search :ENTRYPOINT {
     my ($request) = @_;
     my $template = $request->{_wire}->get('ui');
     return $template->render(
@@ -243,7 +244,7 @@ Searches for asset items and displays them
 
 =cut
 
-sub asset_results {
+sub asset_results :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::Asset->new(
@@ -268,7 +269,7 @@ vendor transaction in LedgerSMB.
 
 =cut
 
-sub asset_save {
+sub asset_save :ENTRYPOINT {
     my ($request) = @_;
 
     my ($newasset) = $request->call_procedure(
@@ -359,7 +360,7 @@ sub _asset_report_get_metadata {
     };
 }
 
-sub new_report {
+sub new_report :ENTRYPOINT {
     my ($request) = @_;
 
     my $template = $request->{_wire}->get('ui');
@@ -382,7 +383,7 @@ Inputs expected:
 
 =cut
 
-sub report_init {
+sub report_init :ENTRYPOINT {
     my ($request) = @_;
 
     my @assets = $request->call_procedure(
@@ -415,7 +416,7 @@ see LedgerSMB::DBObject::Asset_Report->save() for expected inputs.
 
 =cut
 
-sub report_save{
+sub report_save :ENTRYPOINT {
     my ($request) = @_;
 
     my @ids =
@@ -476,7 +477,7 @@ Retrieves the report identified by the id input and displays it.
 
 =cut
 
-sub report_get {
+sub report_get :ENTRYPOINT {
     my ($request) = @_;
     return display_report($request, asset_report_get($request, $request->{id}));
 }
@@ -492,7 +493,7 @@ dm (disposal method id) and amount (amount to depreciate).
 
 =cut
 
-sub display_report {
+sub display_report :ENTRYPOINT {
     my ($request, $report) = @_;
     $report = {
         $report->%*,
@@ -600,7 +601,7 @@ LedgerSMB::DBObject::Asset_Report->search() for a list of such inputs.
 
 =cut
 
-sub search_reports {
+sub search_reports :ENTRYPOINT {
     my ($request) = @_;
     $request->{title} = $request->{_locale}->text('Search reports');
 
@@ -618,7 +619,7 @@ inputs.
 
 =cut
 
-sub report_results {
+sub report_results :ENTRYPOINT {
     my ($request) = @_;
     my $locale = $request->{_locale};
     my $ar = _asset_report_get_metadata($request);
@@ -743,7 +744,7 @@ set which represents the id of the report.
 
 =cut
 
-sub report_details {
+sub report_details :ENTRYPOINT {
     my ($request) = @_;
     my $locale = $request->{_locale};
     my $report = _asset_report_get($request, $request->{id});
@@ -857,7 +858,7 @@ id of the report desired.
 
 =cut
 
-sub partial_disposal_details {
+sub partial_disposal_details :ENTRYPOINT {
     my ($request, $report) = @_;
     my $locale = $request->{_locale};
 
@@ -965,7 +966,7 @@ id must be set to the id of the report to be displayed.
 
 =cut
 
-sub disposal_details {
+sub disposal_details :ENTRYPOINT {
     my ($request, $report) = @_;
     my $locale = $request->{_locale};
 
@@ -1071,7 +1072,7 @@ report_details_approve.
 
 =cut
 
-sub disposal_details_approve {
+sub disposal_details_approve :ENTRYPOINT {
     return report_details_approve(@_);
 }
 
@@ -1086,7 +1087,7 @@ For depreciation reports, expense_acct must be set to an appropriate account id.
 
 =cut
 
-sub report_details_approve {
+sub report_details_approve :ENTRYPOINT {
     my ($request) = @_;
 
     $request->call_procedure(
@@ -1111,7 +1112,7 @@ a report to be approved.
 
 =cut
 
-sub report_results_approve {
+sub report_results_approve :ENTRYPOINT {
     my ($request) = @_;
     for my $l (0 .. $request->{rowcount_}){
         if ($request->{"select_$l"}){
@@ -1135,7 +1136,7 @@ No inputs required or used.
 
 =cut
 
-sub display_nbv {
+sub display_nbv :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Assets::Net_Book_Value->new(
@@ -1152,7 +1153,7 @@ No inputs required.
 
 =cut
 
-sub begin_import {
+sub begin_import :ENTRYPOINT {
     my ($request) = @_;
     my $template = $request->{_wire}->get('ui');
     return $template->render($request, 'asset/import_asset', $request);
@@ -1182,7 +1183,7 @@ sub _import_file {
 }
 
 
-sub run_import {
+sub run_import :ENTRYPOINT {
 
     my ($request) = @_;
     my $asset = {

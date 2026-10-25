@@ -26,6 +26,7 @@ Generates an income statement.
 
 =cut
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::PNL::Income_Statement;
 use LedgerSMB::Report::PNL::Product;
 use LedgerSMB::Report::PNL::ECA;
@@ -36,7 +37,7 @@ use LedgerSMB::PGDate;
 use strict;
 use warnings;
 
-sub generate_income_statement {
+sub generate_income_statement :ENTRYPOINT {
     my ($request) = @_;
 
     $request->{business_units} = [];

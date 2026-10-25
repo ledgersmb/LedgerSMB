@@ -35,6 +35,7 @@ use HTTP::Status qw( HTTP_BAD_REQUEST );
 use Locale::CLDR;
 
 use LedgerSMB::Company::Preferences;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Locale;
 
 our $VERSION = 1.0;
@@ -114,7 +115,7 @@ sub _language_options {
         ];
 }
 
-sub preference_screen {
+sub preference_screen :ENTRYPOINT {
     my ($request) = @_;
     my ($prefs)         = $request->call_procedure(
         funcname => 'user__get_preferences',
@@ -157,7 +158,7 @@ screen.
 
 =cut
 
-sub save_preferences {
+sub save_preferences :ENTRYPOINT {
     my ($request) = @_;
     $request->{action} = 'save_preferences';
     $request->{_user}->{language} = $request->{language};
@@ -181,7 +182,7 @@ preferences screen
 
 =cut
 
-sub change_password {
+sub change_password :ENTRYPOINT {
     my ($request) = @_;
 
     unless ($request->{new_password} # non-empty

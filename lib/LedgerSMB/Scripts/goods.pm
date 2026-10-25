@@ -22,6 +22,7 @@ use warnings;
 
 use List::Util qw(any);
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::Inventory::Search;
 use LedgerSMB::Report::Inventory::History;
 use LedgerSMB::Report::Invoices::COGS;
@@ -38,7 +39,7 @@ use LedgerSMB::Report::Inventory::Activity;
 
 =cut
 
-sub search_screen {
+sub search_screen :ENTRYPOINT {
     my ($request) = @_;
     @{$request->{partsgroups}} = $request->call_procedure(
        funcname => 'partsgroup__search', args => [undef]
@@ -51,7 +52,7 @@ sub search_screen {
 
 =cut
 
-sub search {
+sub search :ENTRYPOINT {
     my ($request) = @_;
     if (any { $request->{"inc_$_"} } qw(so po is ir quo rfq) ) {
        $request->{col_ordnumber} = 1;
@@ -79,7 +80,7 @@ for a prefix search
 
 =cut
 
-sub search_partsgroups {
+sub search_partsgroups :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Inventory::Partsgroups->new(
@@ -95,7 +96,7 @@ for a prefix search
 
 =cut
 
-sub search_pricegroups {
+sub search_pricegroups :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Inventory::Pricegroups->new(
@@ -110,7 +111,7 @@ This routine runs the inventory activity report/
 
 =cut
 
-sub inventory_activity {
+sub inventory_activity :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Inventory::Activity->new(
@@ -127,7 +128,7 @@ Runs the cogs lines report.
 
 =cut
 
-sub cogs_lines {
+sub cogs_lines :ENTRYPOINT {
     my ($request) = shift;
     return $request->render_report(
         LedgerSMB::Report::Invoices::COGS->new(

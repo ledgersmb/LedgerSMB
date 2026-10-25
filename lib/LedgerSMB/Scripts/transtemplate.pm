@@ -22,6 +22,7 @@ This module doesn't specify any methods.
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::Listings::TemplateTrans;
 
 use LedgerSMB::old_code qw(dispatch);
@@ -48,7 +49,7 @@ sub _run_update {
     return LedgerSMB::legacy::update(); ## no critic
 }
 
-sub view {
+sub view :ENTRYPOINT {
     my $request = shift @_;
     our $template_dispatch =
     {
@@ -141,7 +142,7 @@ Lists all transaction templates
 
 =cut
 
-sub list {
+sub list :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Listings::TemplateTrans->new(
@@ -156,7 +157,7 @@ Delete transaction templates
 
 =cut
 
-sub delete {
+sub delete :ENTRYPOINT {
     my ($request) = @_;
 
     for my $row ( 1 .. $request->{rowcount_} ) {

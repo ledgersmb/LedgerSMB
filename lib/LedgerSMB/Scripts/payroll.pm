@@ -20,6 +20,7 @@ workflows.
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::I18N;
 use LedgerSMB::Payroll::Income_Type;
 use LedgerSMB::Report::Payroll::Income_Types;
@@ -41,7 +42,7 @@ with different inputs.
 
 =cut
 
-sub show_income_type {
+sub show_income_type :ENTRYPOINT {
     my ($request) = @_;
     my @country_list = $request->enabled_countries->@*;
     @{$request->{pics}} = $request->call_procedure(
@@ -58,7 +59,7 @@ Saves the resulting income type.
 
 =cut
 
-sub save_income_type {
+sub save_income_type :ENTRYPOINT {
     my ($request) = @_;
     my $itype = LedgerSMB::Payroll::Income_Type->new(%$request);
     $itype->save;
@@ -71,7 +72,7 @@ Gets an income type and shows it
 
 =cut
 
-sub get_income_type {
+sub get_income_type :ENTRYPOINT {
     my ($request) = @_;
     my $itype = LedgerSMB::Payroll::Income_Type->get($request->{id});
     return show_income_type($itype);
@@ -84,7 +85,7 @@ Displays the income type search screen
 
 =cut
 
-sub search_income_type {
+sub search_income_type :ENTRYPOINT {
     my ($request) = @_;
     my @country_list = $request->enabled_countries->@*;
 
@@ -98,7 +99,7 @@ Displays income type search results
 
 =cut
 
-sub income_type_results {
+sub income_type_results :ENTRYPOINT {
     my ($request) = @_;
     return $request->render_report(
         LedgerSMB::Report::Payroll::Income_Types->new(

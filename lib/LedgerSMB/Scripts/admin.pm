@@ -17,6 +17,7 @@ This module provides the workflow scripts for managing users and permissions.
 
 =cut
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Report::Listings::User;
 use LedgerSMB::Scripts::contact;
 
@@ -36,7 +37,7 @@ my $logger = Log::Any->get_logger(category => 'LedgerSMB::Scripts::admin');
 
 =cut
 
-sub list_users {
+sub list_users :ENTRYPOINT {
     my ($request) = @_;
     my $report = LedgerSMB::Report::Listings::User->new(
         %$request,
@@ -50,7 +51,7 @@ sub list_users {
 
 =cut
 
-sub delete_user {
+sub delete_user :ENTRYPOINT {
     my ($request) = @_;
     my ($user) = $request->call_procedure(
         funcname => 'admin__get_user',
@@ -69,7 +70,7 @@ sub delete_user {
 
 =cut
 
-sub edit_user {
+sub edit_user :ENTRYPOINT {
     my ($request) = @_;
     my $user = $request->conn->users->get_by_id( $request->{id} );
 
@@ -104,7 +105,7 @@ Saves the user's permissions
 
 =cut
 
-sub save_roles {
+sub save_roles :ENTRYPOINT {
     LedgerSMB::Scripts::contact::save_roles(@_);
     return edit_user(@_);
 }
@@ -116,7 +117,7 @@ Displays a list of open sessions.  No inputs required or used.
 
 =cut
 
-sub list_sessions {
+sub list_sessions :ENTRYPOINT {
     my ($request) = @_;
     my @sessions = $request->call_procedure(funcname => 'admin__list_sessions');
     my $column_names = {
@@ -157,7 +158,7 @@ Deletes the session specified by $request->{session_id}
 
 =cut
 
-sub delete_session {
+sub delete_session :ENTRYPOINT {
     my ($request) = @_;
     $request->call_procedure(
         funcname => 'admin__drop_session',

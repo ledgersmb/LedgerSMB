@@ -44,4 +44,4 @@
 | [0112](./0112-vouchers-no-longer-necessary.md) | Accepted | Vouchers and batches offer the same solution: vouchers can be removed without removing functionality from the application. |
 | [0113](./0113-changes-to-outstanding-arap-items.md) | Accepted | Describes a design for handling changes to the outstanding balance of AR/AP items and how to reflect those on the entry screens. |
 
-Index Generated: Sun Oct 18 08:54:31 2026 UTC
+Index Generated: Tue Dec 29 14:26:17 2026 UTC

@@ -21,6 +21,7 @@ which have not been approved yet.
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Scripts::reports;
 use LedgerSMB::Report::Unapproved::Drafts;
 
@@ -41,7 +42,7 @@ amount_ge: total greater than or equal to
 
 =cut
 
-sub search {
+sub search :ENTRYPOINT {
     my $request = shift @_;
     $request->{search_type} = 'drafts';
     $request->{report_name} = 'unapproved';
@@ -65,7 +66,7 @@ drafts again.
 =cut
 
 
-sub approve {
+sub approve :ENTRYPOINT {
     my ($request) = @_;
     if (!$request->close_form){
         list_drafts($request);
@@ -115,7 +116,7 @@ drafts again.
 
 =cut
 
-sub delete {
+sub delete :ENTRYPOINT {
     my ($request) = @_;
     if (!$request->close_form){
         list_drafts($request);
@@ -150,7 +151,7 @@ amount_ge: total greater than or equal to
 
 =cut
 
-sub list_drafts {
+sub list_drafts :ENTRYPOINT {
     my ($request) = @_;
 
     $request->open_form;

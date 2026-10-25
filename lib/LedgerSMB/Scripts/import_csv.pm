@@ -24,6 +24,7 @@ use JSON::PP;
 use LedgerSMB::AA;
 use LedgerSMB::Batch;
 use LedgerSMB::Company::Configuration;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Form;
 use LedgerSMB::GL;
 use LedgerSMB::Inventory::Adjust;
@@ -589,7 +590,7 @@ sub _parse_file($self) {
 This displays the begin data entry screen.
 =cut
 
-sub begin_import($request) {
+sub begin_import :ENTRYPOINT ($request) {
     my $template_file =
         ($template_file{$request->{type}}) ?
         $template_file{$request->{type}} : 'import_csv';
@@ -611,7 +612,7 @@ data in $request and processes it according to the dispatch tables.
 
 my $json = JSON::PP->new;
 
-sub run_import($request) {
+sub run_import :ENTRYPOINT ($request) {
 
     try {
         my @entries = _parse_file($request);

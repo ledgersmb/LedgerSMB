@@ -16,6 +16,7 @@ This module implements inventory adjustment entry points.
 use strict;
 use warnings;
 
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Inventory::Adjust;
 use LedgerSMB::Inventory::Adjust_Line;
 use LedgerSMB::Report::Inventory::Search_Adj;
@@ -29,7 +30,7 @@ This entry point specifies the screen for setting up an inventory adjustment.
 
 =cut
 
-sub begin_adjust {
+sub begin_adjust :ENTRYPOINT {
     my ($request) = @_;
     my $template = $request->{_wire}->get('ui');
     return $template->render($request, 'inventory/adjustment_setup', $request);
@@ -41,7 +42,7 @@ This entry point specifies the screen for entering an inventory adjustment.
 
 =cut
 
-sub enter_adjust {
+sub enter_adjust :ENTRYPOINT {
     my ($request) = @_;
     my $template = $request->{_wire}->get('ui');
     return $template->render($request, 'inventory/adjustment_entry', $request);
@@ -56,7 +57,7 @@ the screen.
 
 =cut
 
-sub adjustment_next {
+sub adjustment_next :ENTRYPOINT {
     my ($request) = @_;
     my $adjustment = LedgerSMB::Inventory::Adjust->new(
         %$request,
@@ -109,7 +110,7 @@ sub _lines_from_form {
 }
 
 
-sub adjustment_save {
+sub adjustment_save :ENTRYPOINT {
     my ($request) = @_;
     my $adjustment = LedgerSMB::Inventory::Adjust->new(
         %$request,
@@ -124,7 +125,7 @@ sub adjustment_save {
 
 =cut
 
-sub adjustment_list {
+sub adjustment_list :ENTRYPOINT {
     my ($request) = @_;
 
     return $request->render_report(
@@ -138,7 +139,7 @@ sub adjustment_list {
 
 =cut
 
-sub adjustment_approve {
+sub adjustment_approve :ENTRYPOINT {
     my ($request) = @_;
     my $adjust = LedgerSMB::Inventory::Adjust->new(%$request);
     $adjust->approve;
@@ -152,7 +153,7 @@ sub adjustment_approve {
 
 =cut
 
-sub adjustment_delete {
+sub adjustment_delete :ENTRYPOINT {
     my ($request) = @_;
     my $adjust = LedgerSMB::Inventory::Adjust->new(%$request);
     $adjust->delete;

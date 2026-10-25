@@ -24,7 +24,7 @@ use Log::Any;
 use URI::Escape qw(uri_unescape);
 
 
-
+use LedgerSMB::EntryPoint;
 
 =head2 render
 
@@ -37,7 +37,7 @@ with through the C<file.pm> script module.
 
 =cut
 
-sub render {
+sub render :ENTRYPOINT {
     my ($request) = @_;
 
     my $wf = $request->{_wire}->get('workflows')

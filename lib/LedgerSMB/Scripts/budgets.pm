@@ -16,6 +16,7 @@ Budget workflow scripts.
 use LedgerSMB::Budget;
 use LedgerSMB::Business_Unit;
 use LedgerSMB::Business_Unit_Class;
+use LedgerSMB::EntryPoint;
 use LedgerSMB::Magic qw( EDIT_BUDGET_ROWS NEW_BUDGET_ROWS );
 
 =head1 REQUIRES
@@ -36,7 +37,7 @@ defaults however.
 
 =cut
 
-sub new_budget($request) {
+sub new_budget :ENTRYPOINT ($request) {
     $request->{rowcount} ||= 0;
     my $budget = LedgerSMB::Budget->new($request);
     return _render_screen($request, $budget);
@@ -141,7 +142,7 @@ Updates the screen.  Part of initial entry workflow only.
 
 =cut
 
-sub update($request, @args) {
+sub update :ENTRYPOINT ($request, @args) {
     $request->{display_rows} = [];
     for (1 .. $request->{rowcount}){
         push @{$request->{display_rows}},
@@ -161,7 +162,7 @@ Reuuires id to be set.  Displays a budget for review.
 
 =cut
 
-sub view_budget($request) {
+sub view_budget :ENTRYPOINT ($request) {
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget = $budget->get($request->{id});
     $budget->{display_rows} = [];
@@ -189,7 +190,7 @@ LedgerSMB::Budget properties required.  Lines represented by
 
 =cut
 
-sub save($request) {
+sub save :ENTRYPOINT ($request) {
     my $budget = LedgerSMB::Budget->from_input($request);
     $budget->save();
     return view_budget($budget);
@@ -200,7 +201,7 @@ Requires id.  Approves the budget.
 
 =cut
 
-sub approve($request) {
+sub approve :ENTRYPOINT ($request) {
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget->approve;
     return view_budget($request);
@@ -211,7 +212,7 @@ Requires id.  Rejects unapproved budget and deletes it.
 
 =cut
 
-sub reject($request) {
+sub reject :ENTRYPOINT ($request) {
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget->reject;
     return begin_search($request);
@@ -222,7 +223,7 @@ Requires id, Marks budget obsolete.
 
 =cut
 
-sub obsolete($request) {
+sub obsolete :ENTRYPOINT ($request) {
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget->obsolete;
     return view_budget($request);
@@ -233,7 +234,7 @@ Requires id, subject, and note.  Adds a note to the budget.
 
 =cut
 
-sub add_note($request) {
+sub add_note :ENTRYPOINT ($request) {
     my $budget = LedgerSMB::Budget->new(%$request);
     $budget->save_note($request->{subject}, $request->{note});
     return view_budget($request);
@@ -244,7 +245,7 @@ No inputs expected or used
 
 =cut
 
-sub begin_search($request) {
+sub begin_search :ENTRYPOINT ($request) {
     $request->{module_name} = 'gl';
     $request->{report_name} = 'budget_search';
     use LedgerSMB::Scripts::reports;
