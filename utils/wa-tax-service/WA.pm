@@ -25,7 +25,6 @@ use strict;
 use warnings;
 
 use HTTP::Tiny;
-use Feature::Compat::Try;
 use Log::Any qw($logger);
 use URI::Escape;
 use XML::LibXML;
@@ -34,6 +33,7 @@ use Moose;
 use namespace::autoclean;
 use LedgerSMB::PGNumber;
 use LedgerSMB::MooseTypes;
+use Feature::Compat::Try; # After Moose, which re-enables experimental warnings.
 
 =head1 ATTRIBUTES
 
