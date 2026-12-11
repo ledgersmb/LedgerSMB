@@ -272,7 +272,7 @@ sub display_form {
     $form->generate_selects(\%myconfig);
     $form->open_form;
     AA->get_files($form, $locale);
-    my $readonly = $form->{reversing} or $form->{approved};
+    my $readonly = ($form->{reversing} or $form->{approved});
     &form_header( readonly => $readonly );
     &form_footer( readonly => $readonly );
 
