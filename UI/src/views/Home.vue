@@ -38,12 +38,14 @@ export default {};
                         website</a></li>
                     <li>The <a href="https://ledgersmb.org/FAQ" target="_blank"
                                rel="noopener noreferrer">{{ $t(`FAQ`) }}</a></li>
-                    <li>The <a href="http://archive.ledgersmb.org/" target="_blank"
+                    <li>The <a href="https://archive.ledgersmb.org/" target="_blank"
                                rel="noopener noreferrer">mailing list
                         archives</a></li>
+                    <li>The <a href="https://book.ledgersmb.org/" target="_blank"
+                               rel="noopener noreferrer">book</a></li>
                 </ul>
                 <p>For a more interactive experience, please join
-                    one of the <a href="http://lists.ledgersmb.org/" target="_blank"
+                    one of the <a href="https://lists.ledgersmb.org/" target="_blank"
                                   rel="noopener noreferrer">{{ $t(`mailing lists`) }}</a></p>
 
                 <p>Alternatively, join the <a href="https://www.reddit.com/r/LedgerSMB/"
