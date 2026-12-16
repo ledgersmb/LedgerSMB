@@ -741,6 +741,9 @@
   <menu-item id="192" label="New Window" opens-new-page="yes">
     <acls unrestricted="yes"/>
   </menu-item>
+  <menu-item id="265" label="Welcome" url="/">
+    <acls unrestricted="yes"/>
+  </menu-item>
   <menu-item id="193" label="Logout" url="logout.pl?__action=logout&amp;target=_top">
     <acls unrestricted="yes"/>
   </menu-item>
