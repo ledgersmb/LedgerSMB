@@ -44,7 +44,7 @@
 #
 #======================================================================
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 use LedgerSMB::Form;
 use LedgerSMB::IIAA;
 use LedgerSMB::IR;
@@ -110,7 +110,7 @@ sub new_screen {
         );
     $oldform = $form;
     $form = {};
-    bless $form, 'Form';
+    bless $form, 'LedgerSMB::Form';
     for (@reqprops){
         $form->{$_} = $oldform->{$_};
     }
@@ -233,7 +233,7 @@ sub post_reversing {
         $form->{workflow_id} = $wf->id;
         $wf->execute_action( $form->{__action} );
 
-        AA->post_transaction( \%myconfig, \%$form );
+        LedgerSMB::AA->post_transaction( \%myconfig, \%$form );
         $form->call_procedure( funcname=>'draft_approve',
                                args => [ $form->{id} ]);
         $form->{approved} = 1;
@@ -271,7 +271,7 @@ sub display_form {
     $form->close_form;
     $form->generate_selects(\%myconfig);
     $form->open_form;
-    AA->get_files($form, $locale);
+    LedgerSMB::AA->get_files($form, $locale);
     my $readonly = ($form->{reversing} or $form->{approved});
     &form_header( readonly => $readonly );
     &form_footer( readonly => $readonly );
@@ -316,7 +316,7 @@ sub create_links {
     }
 
     my $vc = $form->{vc};
-    AA->get_name( \%myconfig, \%$form )
+    LedgerSMB::AA->get_name( \%myconfig, \%$form )
             unless ($form->{"old$vc"} and $form->{$vc} and $form->{"old$vc"} eq $form->{$vc})
                     or ($form->{"old$vc"} and $form->{"old$vc"} =~ /^\Q$form->{$vc}\E--/);
 
@@ -325,7 +325,7 @@ sub create_links {
              uniq((split / /, $form->{taxaccounts}),
                   # add transaction tax accounts, which may no longer be applicable to
                   # the customer, but still are for the transaction
-                  IIAA->trans_taxaccounts($form) ));
+                  LedgerSMB::IIAA->trans_taxaccounts($form) ));
 
     $form->{currency} =~ s/ //g if $form->{currency};
     $form->{duedate}     = $duedate     if $duedate;
@@ -416,7 +416,7 @@ sub create_links {
              $form->{"entry_id_$i"} =
                           $form->{acc_trans}{$key}->[ $i - 1 ]->{entry_id};
 
-            $form->{"taxformcheck_$i"}=1 if(AA->get_taxcheck($form->{"entry_id_$i"},$form->{dbh}));
+            $form->{"taxformcheck_$i"}=1 if(LedgerSMB::AA->get_taxcheck($form->{"entry_id_$i"},$form->{dbh}));
 
                        $form->{rowcount}++;
                         $netamount += $form->{"${akey}_$i"};
@@ -1165,7 +1165,7 @@ sub form_footer {
 <a href="pnl.pl?__action=generate_income_statement&pnl_type=invoice&id=$form->{id}">[| . $locale->text('Profit/Loss') . qq|]</a><br />
 <table width="100%">
 <tr><td>|;
-        IIAA->print_wf_history_table( $form, 'AR/AP' );
+        LedgerSMB::IIAA->print_wf_history_table( $form, 'AR/AP' );
 print q|</td></tr><tr class="listtop"><th colspan="4">| . $locale->text('Attached and Linked Files') . qq|</th>
 <tr class="listheading">
 <th>| . $locale->text('File name') . qq|</th>
@@ -1244,9 +1244,9 @@ sub on_hold {
 
     if ($form->{id}) {
         if ($form->{ARAP} eq 'AR'){
-            my $toggled = IS->toggle_on_hold($form);
+            my $toggled = LedgerSMB::IS->toggle_on_hold($form);
         } else {
-            my $toggled = IR->toggle_on_hold($form);
+            my $toggled = LedgerSMB::IR->toggle_on_hold($form);
         }
         if ($form->{workflow_id}) {
             my $wf = $form->{_conn}->workflows->fetch( 'AR/AP', $form->{workflow_id} );
@@ -1293,7 +1293,7 @@ sub on_hold {
 # }
 
 sub edit_and_save {
-    AA->post_transaction( \%myconfig, \%$form );
+    LedgerSMB::AA->post_transaction( \%myconfig, \%$form );
 
     if ($form->{workflow_id}) {
         my $wf = $form->{_conn}->workflows->fetch( 'AR/AP', $form->{workflow_id} );
@@ -1389,8 +1389,8 @@ sub update {
         $form->{"calctax_$_"} = 1 if !$form->{invtotal};
     }
 
-    my @taxaccounts = Tax::init_taxes($form, $form->{taxaccounts});
-    my $tax = Tax::calculate_taxes( \@taxaccounts, $form, $form->{invtotal}, 0 );
+    my @taxaccounts = LedgerSMB::Tax::init_taxes($form, $form->{taxaccounts});
+    my $tax = LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $form->{invtotal}, 0 );
     for (@taxaccounts) {
         if ($form->{'calctax_' . $_->account} && $is_update) {
             $form->{'tax_' . $_->account} = $_->value;
@@ -1526,7 +1526,7 @@ sub post {
 
 
 
-    if ( AA->post_transaction( \%myconfig, \%$form ) ) {
+    if ( LedgerSMB::AA->post_transaction( \%myconfig, \%$form ) ) {
 
         my $id = $form->{old_workflow_id} // $form->{workflow_id};
         my $wf = $form->{_conn}->workflows->fetch( 'AR/AP', $id );
@@ -1558,10 +1558,10 @@ sub save_info {
 
         my $taxformfound=0;
 
-        $taxformfound=AA->taxform_exist($form,$form->{"$form->{vc}_id"});
+        $taxformfound=LedgerSMB::AA->taxform_exist($form,$form->{"$form->{vc}_id"});
             $form->{arap} = lc($form->{ARAP});
-        AA->save_intnotes($form);
-        AA->save_employee($form);
+        LedgerSMB::AA->save_intnotes($form);
+        LedgerSMB::AA->save_employee($form);
 
         foreach my $i(1..($form->{rowcount}))
         {
@@ -1569,13 +1569,13 @@ sub save_info {
         if($form->{"taxformcheck_$i"} and $taxformfound)
         {
 
-          AA->update_ac_tax_form($form,$form->{dbh},$form->{"entry_id_$i"},"true") if($form->{"entry_id_$i"});
+          LedgerSMB::AA->update_ac_tax_form($form,$form->{dbh},$form->{"entry_id_$i"},"true") if($form->{"entry_id_$i"});
 
         }
         else
         {
 
-            AA->update_ac_tax_form($form,$form->{dbh},$form->{"entry_id_$i"},"false") if($form->{"entry_id_$i"});
+            LedgerSMB::AA->update_ac_tax_form($form,$form->{dbh},$form->{"entry_id_$i"},"false") if($form->{"entry_id_$i"});
 
         }
 

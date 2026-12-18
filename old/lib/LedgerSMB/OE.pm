@@ -38,7 +38,7 @@ LedgerSMB::OE - Order Entry
 #
 #======================================================================
 
-package OE;
+package LedgerSMB::OE;
 
 use LedgerSMB::Magic qw(OEC_QUOTATION OEC_RFQ);
 use LedgerSMB::Num2text;
@@ -297,20 +297,20 @@ sub save {
               $form->round_amount( $form->{"sellprice_$i"} * $form->{"qty_$i"},
                 2 );
 
-            @taxaccounts = Tax::init_taxes( $form, $form->{"taxaccounts_$i"},
+            @taxaccounts = LedgerSMB::Tax::init_taxes( $form, $form->{"taxaccounts_$i"},
                 $form->{taxaccounts} );
             if ( $form->{taxincluded} ) {
                 $taxamount =
-                  Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
+                  LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
                 $form->{"sellprice_$i"} =
-                  Tax::extract_taxes( \@taxaccounts, $form,
+                  LedgerSMB::Tax::extract_taxes( \@taxaccounts, $form,
                     $form->{"sellprice_$i"} );
                 $taxbase =
-                  Tax::extract_taxes( \@taxaccounts, $form, $linetotal );
+                  LedgerSMB::Tax::extract_taxes( \@taxaccounts, $form, $linetotal );
             }
             else {
                 $taxamount =
-                  Tax::apply_taxes( \@taxaccounts, $form, $linetotal );
+                  LedgerSMB::Tax::apply_taxes( \@taxaccounts, $form, $linetotal );
                 $taxbase = $linetotal;
             }
 
@@ -647,7 +647,7 @@ sub retrieve {
         &exchangerate_defaults;
 
         # query for price matrix
-        my $pmh = PriceMatrix::price_matrix_query( $dbh, $form );
+        my $pmh = LedgerSMB::PriceMatrix::price_matrix_query( $dbh, $form );
 
         # taxes
         $query = qq|
@@ -661,7 +661,7 @@ sub retrieve {
         my $sellprice;
 
         while ( $ref = $sth->fetchrow_hashref('NAME_lc') ) {
-            PriceMatrix::price_matrix( $pmh, $ref, $form->{transdate},
+            LedgerSMB::PriceMatrix::price_matrix( $pmh, $ref, $form->{transdate},
                 $decimalplaces, $form, $myconfig );
 
             $form->db_parse_numeric(sth=>$sth, hashref=>$ref);
@@ -989,7 +989,7 @@ sub order_details {
               $form->format_amount( $myconfig, $linetotal, 2 );
             push( @{ $form->{linetotal} }, $form->{"linetotal_$i"} );
 
-            @taxaccounts = Tax::init_taxes( $form, $form->{"taxaccounts_$i"} , $form->{taxaccounts} );#limit to vendor/customer taxes, else invalid totals!!
+            @taxaccounts = LedgerSMB::Tax::init_taxes( $form, $form->{"taxaccounts_$i"} , $form->{taxaccounts} );#limit to vendor/customer taxes, else invalid totals!!
             #$logger->trace("linetotal=".$form->{"linetotal_$i"}." i=$i taxaccounts_i=".$form->{"taxaccounts_$i"}." taxaccounts size=".scalar @taxaccounts);
 
             my $ml       = 1;
@@ -998,8 +998,8 @@ sub order_details {
             $tax = 0;
 
             $taxamount =
-              Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
-            $taxbase = Tax::extract_taxes( \@taxaccounts, $form, $linetotal );
+              LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
+            $taxbase = LedgerSMB::Tax::extract_taxes( \@taxaccounts, $form, $linetotal );
             foreach my $item (@taxaccounts) {
                 push @taxrates, LedgerSMB::PGNumber->new(100) * $item->rate;
                 if ( $form->{taxincluded} ) {
@@ -1007,18 +1007,18 @@ sub order_details {
                     $taxbase{ $item->account }     += $taxbase;
                 }
                 else {
-                    Tax::apply_taxes( \@taxaccounts, $form, $linetotal );
+                    LedgerSMB::Tax::apply_taxes( \@taxaccounts, $form, $linetotal );
                     $taxbase{ $item->account }     += $linetotal;
                     $taxaccounts{ $item->account } += $item->value;
                 }
             }
             if ( $form->{taxincluded} ) {
                 $tax +=
-                  Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
+                  LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
             }
             else {
                 $tax +=
-                  Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
+                  LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
             }
 
             push(
@@ -2055,7 +2055,7 @@ sub generate_orders {
             }
             $sth->finish;
             chop $taxes;
-            my @taxaccounts = Tax::init_taxes( $form, $taxes );
+            my @taxaccounts = LedgerSMB::Tax::init_taxes( $form, $taxes );
 
             $netamount += $linetotal;
             if ($taxincluded) {
@@ -2064,7 +2064,7 @@ sub generate_orders {
             else {
                 $amount +=
                   $form->round_amount(
-                    Tax::apply_taxes( \@taxaccounts, $form, $linetotal ), 2 );
+                    LedgerSMB::Tax::apply_taxes( \@taxaccounts, $form, $linetotal ), 2 );
             }
 
             $query = qq|

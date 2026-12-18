@@ -76,13 +76,13 @@ sub capture_stdout (&) { ## no critic (ProhibitSubroutinePrototypes)
 
 
 
-my $form = Form->new;
+my $form = LedgerSMB::Form->new;
 my %myconfig;
 my $utfstr;
 my @ary;
 my $aryref;
 ok(defined $form);
-isa_ok($form, 'Form');
+isa_ok($form, 'LedgerSMB::Form');
 
 my $expStackTrace = 0;
 if ( defined $ENV{PERL5OPT} &&
@@ -152,14 +152,14 @@ cmp_ok($form->numtextrows("hello world\n12345678901234567890\n", 20, 3), '==', 2
         'numtextrows: 2 rows (3 max)');
 
 ## $form->hide_form checks
-$form = Form->new;
+$form = LedgerSMB::Form->new;
 
 $form->{header} = 1;
 capture_stdout { $form->hide_form('path'); }; # suppress printed output
 ok($form->{header}, 'hide_form: header flag not cleared');
 
 ## $form->info checks
-$form = Form->new;
+$form = LedgerSMB::Form->new;
 $ENV{GATEWAY_INTERFACE} = 'yes';
 $form->{header} = 'Blah';
 
@@ -170,14 +170,14 @@ delete $form->{header};
 $ENV{LSMB_NOHEAD} = 0;
 
 ## $form->isblank checks
-$form = Form->new;
+$form = LedgerSMB::Form->new;
 $ENV{GATEWAY_INTERFACE} = 'yes';
 $form->{header} = 'yes';
 $form->{blank} = '    ';
 ok(!$form->isblank('version'), 'isblank: Not blank');
 
 ## $form->header checks
-$form = Form->new;
+$form = LedgerSMB::Form->new;
 $form->{header} = 'yes';
 ok(!$form->header, 'header: preset');
 
@@ -196,7 +196,7 @@ $ENV{LSMB_NOHEAD} = 0;
 ## $form->sort_column checks
 ## Note that sort_column merely sorts the value of $form->{sort} to being the
 ##  first element of the list, adding it if needed
-$form = Form->new;
+$form = LedgerSMB::Form->new;
 @ary = ('projectnumber', 'description', 'name', 'startdate');
 $form->{sort} = 'name';
 is([$form->sort_columns(@ary)],
@@ -214,7 +214,7 @@ is([$form->sort_columns(@ary)], \@ary,
 ## $form->sort_order checks
 ## Note that $ordinal is intended to be a hashref mapping column names to
 ##  position
-$form = Form->new;
+$form = LedgerSMB::Form->new;
 $aryref = ['projectnumber', 'description', 'name', 'startdate'];
 delete $form->{direction};
 delete $form->{sort};
@@ -262,16 +262,16 @@ is($form->sort_order($aryref, {name => 0, projectnumber => 3, startdate => 1}),
         'sort_order: direction => \'DESC\', sort => \'name\', ordinal b');
 
 ## $form->print_button checks
-$form = Form->new;
+$form = LedgerSMB::Form->new;
 is(capture_stdout {$form->print_button({'pear' => {'key' => 'P', 'value' => 'Pears'}}, 'pear');},
    "<button data-dojo-type=\"dijit/form/Button\" class=\"submit\" type=\"submit\" name=\"__action\" value=\"pear\" id=\"action-pear-1\" title=\"Pears\"  >Pears</button>\n", 'print_button');
 
 ## $form->like checks
-$form = Form->new;
+$form = LedgerSMB::Form->new;
 is($form->like('hello world'), '%hello world%', 'like');
 
 ## $form->redirect checks
-$form = Form->new;
+$form = LedgerSMB::Form->new;
 ok(!defined $form->{callback}, 'redirect: No callback set');
 is(capture_stdout { eval { $form->redirect;}; },
    "Location: login.pl\nContent-type: text/html\n\n", 'redirect: No message or callback redirect');

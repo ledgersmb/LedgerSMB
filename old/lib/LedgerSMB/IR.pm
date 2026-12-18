@@ -37,7 +37,7 @@ LedgerSMB::IR - Inventory received module
 #
 #======================================================================
 
-package IR;
+package LedgerSMB::IR;
 use LedgerSMB::Tax;
 use LedgerSMB::PriceMatrix;
 use LedgerSMB::Setting;
@@ -169,7 +169,7 @@ sub post_invoice {
     $form->{exchangerate} = $form->parse_amount( $myconfig, $form->{exchangerate} );
 
 
-    my $taxformfound=IR->taxform_exist($form,$form->{"vendor_id"});#tshvr this always returns true!!
+    my $taxformfound=LedgerSMB::IR->taxform_exist($form,$form->{"vendor_id"});#tshvr this always returns true!!
 
     my $b_unit_sth = $dbh->prepare(
          "INSERT INTO business_unit_inv (entry_id, class_id, bu_id)
@@ -221,7 +221,7 @@ sub post_invoice {
             $fxdiff += $amount - $linetotal;
 
             if (!$form->{manual_tax}){
-                @taxaccounts = Tax::init_taxes(
+                @taxaccounts = LedgerSMB::Tax::init_taxes(
                     $form,
                     $form->{"taxaccounts_$i"},
                     $form->{'taxaccounts'}
@@ -232,16 +232,16 @@ sub post_invoice {
 
                 if ( $form->{taxincluded} ) {
                     $tax += $amount =
-                      Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
+                      LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
 
                     $form->{"sellprice_$i"} -= $amount / $form->{"qty_$i"};
                 }
                 else {
                     $tax += $amount =
-                      Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
+                      LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
 
                     $fxtax +=
-                      Tax::calculate_taxes( \@taxaccounts, $form, $fxlinetotal, 0 );
+                      LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $fxlinetotal, 0 );
                 }
 
                 for (@taxaccounts) {
@@ -299,7 +299,7 @@ sub post_invoice {
             if($taxformfound)
             {
              my $report=$form->{"taxformcheck_$i"}?"true":"false";
-             IR->update_invoice_tax_form($form,$dbh,$invoice_id,$report);
+             LedgerSMB::IR->update_invoice_tax_form($form,$dbh,$invoice_id,$report);
             }
 
             if (defined $form->{approved}) {
@@ -446,7 +446,7 @@ sub post_invoice {
 
     if ($form->{manual_tax}){
         $invamount +=
-            IIAA->post_form_manual_tax($myconfig, $form, -1, "payables");
+            LedgerSMB::IIAA->post_form_manual_tax($myconfig, $form, -1, "payables");
     }
 
     # record payable
@@ -499,7 +499,7 @@ sub post_invoice {
 
     my $cleared = 0;
 
-    IIAA->process_form_payments($myconfig, $form);
+    LedgerSMB::IIAA->process_form_payments($myconfig, $form);
 
     # set values which could be empty
     $form->{taxincluded} //= 0;
@@ -688,7 +688,7 @@ sub retrieve_invoice {
         );
 
         # price matrix and vendor partnumber
-        my $pmh = PriceMatrix::price_matrix_query( $dbh, $form );
+        my $pmh = LedgerSMB::PriceMatrix::price_matrix_query( $dbh, $form );
 
         # tax rates for part
         $query = qq|
@@ -701,7 +701,7 @@ sub retrieve_invoice {
         my $ptref;
 
         while ( $ref = $sth->fetchrow_hashref(NAME_lc) ) {
-            PriceMatrix::price_matrix( $pmh, $ref, '', $decimalplaces, $form,
+            LedgerSMB::PriceMatrix::price_matrix( $pmh, $ref, '', $decimalplaces, $form,
                 $myconfig );
             $form->db_parse_numeric(sth=>$sth, hashref=>$ref);
             $ref->{qty} *= -1 if $form->{reverse};
@@ -813,13 +813,13 @@ sub retrieve_item {
     $form->{item_list} = [];
 
     # price matrix
-    my $pmh = PriceMatrix::price_matrix_query( $dbh, $form );
+    my $pmh = LedgerSMB::PriceMatrix::price_matrix_query( $dbh, $form );
 
     my $ref;
     my $ptref;
 
     while ( $ref = $sth->fetchrow_hashref(NAME_lc) ) {
-        PriceMatrix::price_matrix( $pmh, $ref, '', $decimalplaces, $form,
+        LedgerSMB::PriceMatrix::price_matrix( $pmh, $ref, '', $decimalplaces, $form,
             $myconfig );
         $form->db_parse_numeric(sth=>$sth, hashref=>$ref);
 

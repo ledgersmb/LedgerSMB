@@ -51,17 +51,15 @@ would submit (flat format).
 
 =cut
 
-has order => (is => 'ro', isa => 'Form', lazy => 1,
+has order => (is => 'ro', isa => 'LedgerSMB::Form', lazy => 1,
           builder => '_order');
 
 sub _order {
     my ($self) = @_;
     $self->parse;
     my $sep = $self->parser->get_element_separator;
-    # Suppressing critic for the line below: We *did* include
-    # but as LedgerSMB::Form (which is the module), but the module
-    # creates the package called 'Form' (not 'LedgerSMB::Form')
-    my $form = Form->new; ## no critic
+    # LedgerSMB::Form is the class declared by the LedgerSMB::Form module.
+    my $form = LedgerSMB::Form->new; ## no critic
     my $sender_idx;
     my $sender_id;
 

@@ -26,9 +26,9 @@ isa_ok($lsmb, ['LedgerSMB'], 'lsmb: correct type');
 ok(defined $lsmb->{version}, 'lsmb: version set');
 ok(defined $lsmb->{dbversion}, 'lsmb: dbversion set');
 
-my $form = Form->new;
+my $form = LedgerSMB::Form->new;
 ok(defined $form, 'form: defined');
-isa_ok($form, ['Form'], 'form: correct type');
+isa_ok($form, ['LedgerSMB::Form'], 'form: correct type');
 ok(defined $form->{version}, 'form: version set');
 ok(defined $form->{dbversion}, 'form: dbversion set');
 

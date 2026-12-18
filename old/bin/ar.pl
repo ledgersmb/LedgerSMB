@@ -40,7 +40,7 @@
 #
 #======================================================================
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 use LedgerSMB::PE;
 use LedgerSMB::IS;
 

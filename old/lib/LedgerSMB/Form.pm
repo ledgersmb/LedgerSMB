@@ -57,7 +57,7 @@ Deprecated
 
 =cut
 
-package Form;
+package LedgerSMB::Form;
 
 use charnames qw(:full);
 use open ':utf8';
@@ -541,7 +541,7 @@ sub _redirect {
         return;
     }
 
-    my $form = Form->new($argv);
+    my $form = LedgerSMB::Form->new($argv);
     $form->{$_} = $self->{$_} for (
         qw( dbh login favicon stylesheet titlebar password vc header ),
         grep { /^_/ and $_ ne '__action' } keys %$self
@@ -556,10 +556,10 @@ sub _redirect {
         $form->db_init( \%myconfig );
     }
 
-    $lsmb_legacy::form = $form;
+    $LedgerSMB::legacy::form = $form;
     require "old/bin/$script";
 
-    my $ref = qualify_to_ref $form->{__action}, 'lsmb_legacy';
+    my $ref = qualify_to_ref $form->{__action}, 'LedgerSMB::legacy';
     &{ *{$ref} };
 
 }
@@ -1307,7 +1307,7 @@ sub update_balance {
 =item $form->add_shipto($id, $is_oe);
 
 Inserts a new location_id reference into the table new_shipto, using the
-Form->{shiptolocationid} property.
+LedgerSMB::Form->{shiptolocationid} property.
 
 $is_oe determines whether the locaation is linked with a transaction or an oe.
 
@@ -2840,7 +2840,7 @@ sub save_intnotes {
 
 Updates the defaults entry for the setting $fld following rules specified by
 the existing value and returns the processed value that results.  If $form is
-false, such as the case when invoked as "Form::update_defaults('',...)", $dbh is
+false, such as the case when invoked as "LedgerSMB::Form::update_defaults('',...)", $dbh is
 used as the handle.  When $form is set, it uses $form->{dbh}, initialising the
 connection if it does not yet exist.  The entry $fld must exist prior to
 executing this function and this update function does not handle the general

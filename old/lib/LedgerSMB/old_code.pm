@@ -42,7 +42,7 @@ our @EXPORT_OK = qw(dispatch);
 # We're doing dodgy things in the next line,
 # but we're doing so deliberately; don't fail the criticism:
 # It'll go away when we eliminate old code
-package lsmb_legacy {  ## no critic
+package LedgerSMB::legacy {  ## no critic
     our $form;
     our $locale;
     our %myconfig;
@@ -79,13 +79,13 @@ sub dispatch($script, $entrypoint, $user, $form_args, @entrypoint_args) {
             local *STDOUT = $stdout;
             my $script_module = $script;
             $script_module =~ s/\.pl//;
-            $lsmb_legacy::form = Form->new();
-            $lsmb_legacy::form->{$_} = $form_args->{$_} for (keys %$form_args);
-            $lsmb_legacy::form->{script} = $script;
-            $lsmb_legacy::logger = Log::Any->get_logger(category => "lsmb.$script_module.$lsmb_legacy::form->{__action}");
-            %lsmb_legacy::myconfig = %$user;
-            $lsmb_legacy::form->{_locale} =
-                $lsmb_legacy::locale =
+            $LedgerSMB::legacy::form = LedgerSMB::Form->new();
+            $LedgerSMB::legacy::form->{$_} = $form_args->{$_} for (keys %$form_args);
+            $LedgerSMB::legacy::form->{script} = $script;
+            $LedgerSMB::legacy::logger = Log::Any->get_logger(category => "lsmb.$script_module.$LedgerSMB::legacy::form->{__action}");
+            %LedgerSMB::legacy::myconfig = %$user;
+            $LedgerSMB::legacy::form->{_locale} =
+                $LedgerSMB::legacy::locale =
                 LedgerSMB::Locale->get_handle( $user->{language} );
 
             # This is a forked process, but we're using the parent's
@@ -112,8 +112,8 @@ sub dispatch($script, $entrypoint, $user, $form_args, @entrypoint_args) {
                 $entrypoint->(@entrypoint_args);
             }
             else {
-                my $ref = qualify_to_ref $entrypoint, 'lsmb_legacy';
-                &{*{$ref}}($lsmb_legacy::form, $lsmb_legacy::locale);
+                my $ref = qualify_to_ref $entrypoint, 'LedgerSMB::legacy';
+                &{*{$ref}}($LedgerSMB::legacy::form, $LedgerSMB::legacy::locale);
             }
             $form_args->{dbh}->commit if $form_args->{dbh};
         }

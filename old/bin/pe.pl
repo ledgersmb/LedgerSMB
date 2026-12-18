@@ -17,7 +17,7 @@
 #
 #======================================================================
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 use LedgerSMB::PE;
 use LedgerSMB::AA;
 use LedgerSMB::OE;
@@ -28,14 +28,14 @@ use LedgerSMB::OE;
 
 sub save {
     if ( $form->{translation} ) {
-        PE->save_translation( \%myconfig, \%$form );
+        LedgerSMB::PE->save_translation( \%myconfig, \%$form );
         $form->redirect( $locale->text('Translations saved!') );
     }
 }
 
 sub delete {
     if ( $form->{translation} ) {
-        PE->delete_translation( \%myconfig, \%$form );
+        LedgerSMB::PE->delete_translation( \%myconfig, \%$form );
         $form->redirect( $locale->text('Translation deleted!') );
 
     }
@@ -151,7 +151,7 @@ sub list_translations {
             "translation" );
     }
 
-    &{"PE::$form->{translation}_translations"}( "", \%myconfig, \%$form );
+    &{"LedgerSMB::PE::$form->{translation}_translations"}( "", \%myconfig, \%$form );
 
     $callback .= "&direction=$form->{direction}&oldsort=$form->{oldsort}";
 
@@ -265,7 +265,7 @@ sub list_translations {
 
 sub edit_translation {
 
-    &{"PE::$form->{translation}_translations"}( "", \%myconfig, \%$form );
+    &{"LedgerSMB::PE::$form->{translation}_translations"}( "", \%myconfig, \%$form );
 
     $form->error( $locale->text('Languages not defined!') )
       unless @{ $form->{all_language} };
@@ -571,7 +571,7 @@ sub continue { &{ $form->{nextsub} } }
 
 sub project_sales_order {
 
-    PE->project_sales_order( \%myconfig, \%$form );
+    LedgerSMB::PE->project_sales_order( \%myconfig, \%$form );
 
     if ( @{ $form->{all_years} } ) {
         $form->{selectaccountingyear} = "<option></option>\n";
@@ -721,7 +721,7 @@ sub project_jcitems_list {
         $form->{callback} .= "&$_=" . $form->escape( $form->{$_}, 1 );
     }
 
-    PE->get_jcitems( \%myconfig, \%$form );
+    LedgerSMB::PE->get_jcitems( \%myconfig, \%$form );
 
     # flatten array
     $i = 1;
@@ -1038,7 +1038,7 @@ sub generate_sales_orders {
         }
     }
 
-    $order = Form->new;
+    $order = LedgerSMB::Form->new;
     for ( keys %{ $form->{order} } ) {
         $order->{dbh} = $form->{dbh};
 
@@ -1050,7 +1050,7 @@ sub generate_sales_orders {
         $i = 0;
         $order->{"$order->{vc}_id"} = $_;
 
-        AA->get_name( \%myconfig, \%$order );
+        LedgerSMB::AA->get_name( \%myconfig, \%$order );
 
         foreach my $ref ( @{ $form->{order}{$_} } ) {
             $i++;
@@ -1075,11 +1075,11 @@ sub generate_sales_orders {
 
         for (qw(intnotes employee employee_id)) { delete $order->{$_} }
 
-        PE->timecard_get_currency( \%$order );
+        LedgerSMB::PE->timecard_get_currency( \%$order );
 
-        if ( OE->save( \%myconfig, \%$order ) ) {
-            if ( !PE->allocate_projectitems( \%myconfig, \%$order ) ) {
-                OE->delete( \%myconfig, \%$order );
+        if ( LedgerSMB::OE->save( \%myconfig, \%$order ) ) {
+            if ( !LedgerSMB::PE->allocate_projectitems( \%myconfig, \%$order ) ) {
+                LedgerSMB::OE->delete( \%myconfig, \%$order );
             }
         }
         else {

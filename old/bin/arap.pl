@@ -38,7 +38,7 @@
 # common routines for gl, ar, ap, is, ir, oe
 #
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 use LedgerSMB::AA;
 
 # any custom scripts for this one
@@ -68,7 +68,7 @@ sub check_name {
             $form->{calctax}      = 1;
 
             $form->{"${name}_id"} = $new_id;
-            AA->get_name( \%myconfig, \%$form );
+            LedgerSMB::AA->get_name( \%myconfig, \%$form );
 
             $form->{$name} = $form->{"old$name"} = "$new_name--$new_id";
             $form->{currency} =~ s/ //g;
@@ -125,7 +125,7 @@ sub check_name {
                 $form->{$name} = $form->{name_list}[0]->{name};
                 $form->{"old$name"} = qq|$form->{$name}--$form->{"${name}_id"}|;
 
-                AA->get_name( \%myconfig, \%$form );
+                LedgerSMB::AA->get_name( \%myconfig, \%$form );
 
                 $form->{currency} =~ s/ //g;
 
@@ -288,7 +288,7 @@ sub name_selected {
 
     for (qw(ndx lastndx nextsub)) { delete $form->{$_} }
 
-    AA->get_name( \%myconfig, \%$form );
+    LedgerSMB::AA->get_name( \%myconfig, \%$form );
 
     # put employee together if there is a new employee_id
     $form->{employee} = "$form->{employee}--$form->{employee_id}"

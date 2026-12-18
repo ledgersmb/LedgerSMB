@@ -32,7 +32,7 @@
 #
 #======================================================================
 
-package PriceMatrix;
+package LedgerSMB::PriceMatrix;
 
 =head1 NAME
 
@@ -40,8 +40,8 @@ PriceMatrix - Customer/vendor specific price determination
 
 =head1 SYNOPSIS
 
-  my $sth = PriceMatrix::price_matrix_query( $dbh, $form );
-  PriceMatrix::price_matrix( $sth, $ref, $transdate, $form, \%myconfig);
+  my $sth = LedgerSMB::PriceMatrix::price_matrix_query( $dbh, $form );
+  LedgerSMB::PriceMatrix::price_matrix( $sth, $ref, $transdate, $form, \%myconfig);
 
 =head1 DESCRIPTION
 

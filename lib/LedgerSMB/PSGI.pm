@@ -109,9 +109,9 @@ sub old_app($script, $wire) {
                         # worker. When we are done, we need to exit() below.
                         try {
                             local ($!, $@) = (undef, undef);
-                            # the lsmb_legacy package is created by the
+                            # the LedgerSMB::legacy package is created by the
                             # oldHandler use statement
-                            unless ( lsmb_legacy->handle($script, $env, $wire) ) { ## no critic (RequireExplicitInclusion)
+                            unless ( LedgerSMB::legacy->handle($script, $env, $wire) ) { ## no critic (RequireExplicitInclusion)
                                 if ($! or $@) {
                                     print "Status: 500 Internal server error (PSGI.pm)\n\n";
                                     warn "Failed to execute old request ($!): $@\n";

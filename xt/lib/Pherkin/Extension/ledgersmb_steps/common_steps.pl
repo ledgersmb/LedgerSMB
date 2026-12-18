@@ -327,7 +327,7 @@ Given qr/inventory has been built up for '(.*)' from these transactions:$/, sub 
             entity_class => 1);
         $vendor = $vendor->get_by_meta_number($trans->{vendor}, 1);
 
-        my $form = Form->new();
+        my $form = LedgerSMB::Form->new();
         $form->{dbh} = S->{ext_lsmb}->admin_dbh;
         $form->{_wire} = S->{ext_lsmb}->wire;
         $form->{rowcount} = 2;
@@ -344,7 +344,7 @@ Given qr/inventory has been built up for '(.*)' from these transactions:$/, sub 
         $form->{currency} = 'USD';
         $form->{defaultcurrency} = 'USD';
 
-        IR->post_invoice({ numberformat => '1000.00' }, $form);
+        LedgerSMB::IR->post_invoice({ numberformat => '1000.00' }, $form);
     }
     S->{ext_lsmb}->admin_dbh->commit
         if ! S->{ext_lsmb}->admin_dbh->{AutoCommit};

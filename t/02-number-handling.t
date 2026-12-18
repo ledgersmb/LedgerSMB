@@ -13,10 +13,10 @@ use Log::Log4perl qw( :easy );
 Log::Log4perl->easy_init($OFF);
 
 
-my $form = Form->new;
+my $form = LedgerSMB::Form->new;
 my %myconfig;
 ok(defined $form);
-isa_ok($form, 'Form');
+isa_ok($form, 'LedgerSMB::Form');
 
 
 like(

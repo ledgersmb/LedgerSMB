@@ -39,7 +39,7 @@
 # printing routines for ar, ap
 #
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 
 use LedgerSMB::Legacy_Util;
 use LedgerSMB::Template;
@@ -85,7 +85,7 @@ sub print {
     if ( $form->{media} !~ /screen/ ) {
         $form->error( $locale->text('Select postscript or PDF!')  )
           if $form->{format} !~ /(postscript|pdf)/;
-        $old_form = Form->new;
+        $old_form = LedgerSMB::Form->new;
         for ( keys %$form ) { $old_form->{$_} = $form->{$_} }
     }
 
@@ -101,7 +101,7 @@ sub print {
         }
     }
 
-    $printform = Form->new;
+    $printform = LedgerSMB::Form->new;
     for ( keys %$form ) {
         $printform->{$_} = $form->{$_};
     }
@@ -290,8 +290,8 @@ sub print_transaction {
 
 }
 
-sub vendor_details { IR->vendor_details( \%myconfig, \%$form ) }
-sub customer_details { IS->customer_details( \%myconfig, \%$form ) }
+sub vendor_details { LedgerSMB::IR->vendor_details( \%myconfig, \%$form ) }
+sub customer_details { LedgerSMB::IS->customer_details( \%myconfig, \%$form ) }
 
 sub print_and_post {
 

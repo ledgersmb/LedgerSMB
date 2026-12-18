@@ -52,14 +52,14 @@ This module provides some administrative functions
 
 =cut
 
-package AM;
+package LedgerSMB::AM;
 use LedgerSMB::Tax;
 use Log::Any;
 use LedgerSMB::Magic qw( DAYS_PER_WEEK );
 
 my $logger = Log::Any->get_logger(category => 'AM');
 
-=item AM->recurring_transactions($myconfig, $form);
+=item LedgerSMB::AM->recurring_transactions($myconfig, $form);
 
 Populates lists referred to in the form of $form->{transactions}{$type}, where
 the possible values for $type are 'ar', 'ap', 'gl', 'so', and 'po', with hashes
@@ -306,7 +306,7 @@ sub recurring_transactions {
 
 }
 
-=item AM->recurring_details($myconfig, $form, $id);
+=item LedgerSMB::AM->recurring_details($myconfig, $form, $id);
 
 Retrieves details about the recurring transaction $id and places them into
 attributes of $form.  Sets id (the transaction id passed in, $id), reference
@@ -400,7 +400,7 @@ sub recurring_details {
 
 }
 
-=item AM->update_recurring($myconfig, $form, $id)
+=item LedgerSMB::AM->update_recurring($myconfig, $form, $id)
 
 Updates nextdate for the recurring transaction $id to the next date of the
 sequence.  If the new value for nextdate is after enddate, nextdate is set to
@@ -452,7 +452,7 @@ sub update_recurring {
 }
 
 
-=item AM->taxes($myconfig, $form);
+=item LedgerSMB::AM->taxes($myconfig, $form);
 
 Retrieve details about all taxes in the database.  $form->{taxrates} refers to a
 list containing hashes with the chart id (id), account number (accno),
@@ -510,7 +510,7 @@ sub taxes {
 
 }
 
-=item AM->save_taxes($myconfig, $form);
+=item LedgerSMB::AM->save_taxes($myconfig, $form);
 
 Deletes B<all> entries from the tax table then re-inserts all taxes whose
 accounts are part of the space separated list $form->{taxaccounts}.  Each

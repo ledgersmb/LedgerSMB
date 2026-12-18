@@ -166,7 +166,7 @@ sub _aa_multi($request, $entries, $arap) {
         @entry{qw( vc amount curr fx_rate account arap
                     description invnumber transdate )} = @$ref;
 
-        my $form = Form->new(); ## no critic
+        my $form = LedgerSMB::Form->new(); ## no critic
         $form->{dbh} = $request->{dbh};
         my $default_currency = $request->setting->get('curr');
         $form->{rowcount} = 1;
@@ -204,9 +204,9 @@ sub _aa_multi($request, $entries, $arap) {
         ($form->{vendor_id}, $form->{duedate}) = $sth->fetchrow_array;
         $form->{customer_id} = $form->{vendor_id};
 
-        # The 'AA' package is used as 'LedgerSMB::AA'
+        # Use the LedgerSMB::AA package to post this imported transaction.
         # which is a problem for Perl::Critic
-        AA->post_transaction($request->{_user}, $form); ## no critic
+        LedgerSMB::AA->post_transaction($request->{_user}, $form); ## no critic
     }
     return 1;
 }
@@ -324,7 +324,7 @@ sub _process_gl_multi($request, $entries) {
 }
 
 sub _process_gl($request, $entries) {
-    my $form = Form->new(); ## no critic
+    my $form = LedgerSMB::Form->new(); ## no critic
     $form->{reference} = $request->{reference};
     $form->{description} = $request->{description};
     $form->{transdate} = $request->{transdate};
@@ -353,7 +353,7 @@ sub _process_gl($request, $entries) {
         ++$form->{rowcount};
     }
     $form->{rowcount}--;
-    return GL->post_transaction( ## no critic
+    return LedgerSMB::GL->post_transaction( ## no critic
         $request->{_user}, $form, $request->{_locale});
 }
 

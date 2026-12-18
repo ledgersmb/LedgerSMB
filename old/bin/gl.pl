@@ -45,7 +45,7 @@
 #
 #======================================================================
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 use LedgerSMB::GL;
 use LedgerSMB::PE;
 use LedgerSMB::Setting::Sequence;
@@ -88,7 +88,7 @@ require "old/bin/arap.pl"; # for: Schedule action
 sub edit_and_save {
     check_balanced($form);
     $form->call_procedure(funcname=>'draft_delete', args => [ $form->{id} ]);
-    GL->post_transaction( \%myconfig, \%$form, $locale);
+    LedgerSMB::GL->post_transaction( \%myconfig, \%$form, $locale);
     if ($form->{workflow_id}) {
         my $wf = $form->{_conn}->workflows->fetch(
             'GL', $form->{workflow_id}
@@ -100,7 +100,7 @@ sub edit_and_save {
 }
 
 sub save_info {
-    GL->save_notes( \%myconfig, \%$form, $locale);
+    LedgerSMB::GL->save_notes( \%myconfig, \%$form, $locale);
     if ($form->{workflow_id}) {
         my $wf = $form->{_conn}->workflows->fetch(
             'GL', $form->{workflow_id}
@@ -207,7 +207,7 @@ sub reverse {
         $wf->execute_action( $form->{__action} );
     }
 
-    &create_links; # runs GL->transaction()
+    &create_links; # runs LedgerSMB::GL->transaction()
     _reverse_amounts();
 
     $form->{reversing} = delete $form->{id};
@@ -254,7 +254,7 @@ sub post_reversing {
 
         # Why do I not need _reverse_amounts here???
         # _reverse_amounts();
-        GL->post_transaction( \%myconfig, \%$form, $locale);
+        LedgerSMB::GL->post_transaction( \%myconfig, \%$form, $locale);
         $form->call_procedure( funcname=>'draft_approve',
                                args => [ $form->{id} ]);
         $form->{approved} = 1;
@@ -609,7 +609,7 @@ sub edit {
     }
 
    if ($form->{id}){
-       GL->get_files($form, $locale);
+       LedgerSMB::GL->get_files($form, $locale);
    }
    $form->{rowcount} = $i;
    $form->{focus}    = "debit_$i";
@@ -618,7 +618,7 @@ sub edit {
 
 sub create_links {
 
-    GL->transaction( \%myconfig, \%$form );
+    LedgerSMB::GL->transaction( \%myconfig, \%$form );
 
 }
 
@@ -633,7 +633,7 @@ sub update {
     }
 
     $form->all_business_units($form->{transdate}, undef, 'GL');
-    GL->get_all_acc_dep_pro( \%myconfig, \%$form );
+    LedgerSMB::GL->get_all_acc_dep_pro( \%myconfig, \%$form );
 
     @a     = ();
     $count = 0;
@@ -736,7 +736,7 @@ sub post {
         }
     }
 
-    GL->post_transaction( \%myconfig, \%$form, $locale);
+    LedgerSMB::GL->post_transaction( \%myconfig, \%$form, $locale);
     edit();
 
 }
