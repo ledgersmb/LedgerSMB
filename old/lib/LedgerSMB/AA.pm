@@ -26,7 +26,8 @@ replacement is available.
 
 
 
-package AA;
+package # hide PAUSE
+  AA;
 use Log::Any;
 use LedgerSMB::File;
 use LedgerSMB::PGNumber;

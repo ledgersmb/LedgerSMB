@@ -52,7 +52,8 @@ This module provides some administrative functions
 
 =cut
 
-package AM;
+package # hide PAUSE
+  AM;
 use LedgerSMB::Tax;
 use Log::Any;
 use LedgerSMB::Magic qw( DAYS_PER_WEEK );

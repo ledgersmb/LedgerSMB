@@ -32,7 +32,8 @@
 #
 #======================================================================
 
-package PriceMatrix;
+package # hide PAUSE
+  PriceMatrix;
 
 =head1 NAME
 

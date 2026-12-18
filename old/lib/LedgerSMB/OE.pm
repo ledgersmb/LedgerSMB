@@ -38,7 +38,8 @@ LedgerSMB::OE - Order Entry
 #
 #======================================================================
 
-package OE;
+package # hide PAUSE
+  OE;
 
 use LedgerSMB::Magic qw(OEC_QUOTATION OEC_RFQ);
 use LedgerSMB::Num2text;
