@@ -43,7 +43,7 @@
 #
 #======================================================================
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 
 use List::Util qw(max min uniq);
 
@@ -74,7 +74,7 @@ sub copy_to_new{
 
 sub edit_and_save {
     $form->{ARAP} = 'AR';
-    IS->post_invoice( \%myconfig, \%$form );
+    LedgerSMB::IS->post_invoice( \%myconfig, \%$form );
 
     if ($form->{workflow_id}) {
         my $wf = $form->{_conn}->workflows->fetch( 'AR/AP', $form->{workflow_id} );
@@ -87,7 +87,7 @@ sub new_screen {
     my @reqprops = qw(ARAP vc dbh stylesheet batch_id script type _locale _wire);
     $oldform = $form;
     $form = {};
-    bless $form, 'Form';
+    bless $form, 'LedgerSMB::Form';
     for (@reqprops){
         $form->{$_} = $oldform->{$_};
     }
@@ -182,14 +182,14 @@ sub invoice_links {
     ###TODO 20151108; end of merge region
 
     delete $form->{notes};
-    IS->retrieve_invoice( \%myconfig, \%$form );
-    AA->get_name( \%myconfig, \%$form );
+    LedgerSMB::IS->retrieve_invoice( \%myconfig, \%$form );
+    LedgerSMB::AA->get_name( \%myconfig, \%$form );
     $form->{taxaccounts} =
         join(' ',
              uniq((split / /, $form->{taxaccounts}),
                   # add transaction tax accounts, which may no longer be applicable to
                   # the customer, but still are for the transaction
-                  IIAA->trans_taxaccounts($form) ));
+                  LedgerSMB::IIAA->trans_taxaccounts($form) ));
 
     $form->{oldlanguage_code} = $form->{language_code};
 
@@ -273,7 +273,7 @@ sub prepare_invoice {
     $form->{currency} =~ s/ //g;
     $form->{oldcurrency} = $form->{currency};
 
-    IIAA->prepare_invoice( $form, \%myconfig, module => 'IS', %args );
+    LedgerSMB::IIAA->prepare_invoice( $form, \%myconfig, module => 'LedgerSMB::IS', %args );
 }
 
 sub form_header {
@@ -884,7 +884,7 @@ qq|<textarea data-dojo-type="dijit/form/Textarea" id="intnotes" name="intnotes" 
     <td>
 |;
 
-    IIAA->print_wf_history_table($form, 'AR/AP');
+    LedgerSMB::IIAA->print_wf_history_table($form, 'AR/AP');
 
     print qq|
     </td>
@@ -1053,7 +1053,7 @@ qq|<td align="center"><input data-dojo-type="dijit/form/TextBox" name="memo_$i" 
 
 
     if ($form->{id}){
-        IS->get_files($form, $locale);
+        LedgerSMB::IS->get_files($form, $locale);
         print qq|
 <a href="pnl.pl?__action=generate_income_statement&pnl_type=invoice&id=$form->{id}">[| . $locale->text('Profit/Loss') . qq|]</a><br />
 <table width="100%">
@@ -1200,7 +1200,7 @@ sub update {
     }
     if ($form->{barcode}) {
         $non_empty_rows++;
-        IIAA->process_form_barcode(\%myconfig, $form, $non_empty_rows, $form->{barcode});
+        LedgerSMB::IIAA->process_form_barcode(\%myconfig, $form, $non_empty_rows, $form->{barcode});
     }
 
     my $current_empties = $form->{rowcount} - $non_empty_rows;
@@ -1225,14 +1225,14 @@ sub update {
         }
         else {
             ($form->{"partnumber_$i"}) = split(/--/, $form->{"partnumber_$i"});
-            IS->retrieve_item( \%myconfig, \%$form );
+            LedgerSMB::IS->retrieve_item( \%myconfig, \%$form );
 
             $rows = scalar @{ $form->{item_list} };
         #TODO if language_code in select id="formname", see $printops &print_options $printops->{lang}, will do unnecessary lookup on new item
             if ( $form->{language_code} && $rows == 0 ) {
                 $language_code = $form->{language_code};
                 $form->{language_code} = "";
-                IS->retrieve_item( \%myconfig, \%$form );
+                LedgerSMB::IS->retrieve_item( \%myconfig, \%$form );
                 $form->{language_code} = $language_code;
                 $rows = scalar @{ $form->{item_list} };
             }
@@ -1398,7 +1398,7 @@ sub post {
     ( $form->{AR} )      = split /--/, $form->{AR};
     ( $form->{AR_paid} ) = split /--/, $form->{AR_paid};
 
-    IS->post_invoice( \%myconfig, \%$form );
+    LedgerSMB::IS->post_invoice( \%myconfig, \%$form );
 
     my $id = $form->{old_workflow_id} // $form->{workflow_id};
     my $wf = $form->{_conn}->workflows->fetch( 'AR/AP', $id );
@@ -1438,7 +1438,7 @@ sub print_and_post {
         }
     }
 
-    $old_form = Form->new;
+    $old_form = LedgerSMB::Form->new;
     $form->{display_form} = "post";
     for ( keys %$form ) { $old_form->{$_} = $form->{$_} }
     $old_form->{rowcount}++;
@@ -1462,7 +1462,7 @@ sub on_hold {
 
     if ($form->{id}) {
 
-        my $toggled = IS->toggle_on_hold($form);
+        my $toggled = LedgerSMB::IS->toggle_on_hold($form);
 
         #&invoice_links(); # is that it?
         if ($form->{workflow_id}) {
@@ -1479,11 +1479,11 @@ sub save_info {
 
         my $taxformfound=0;
 
-        $taxformfound=IS->taxform_exist($form,$form->{"customer_id"});
+        $taxformfound=LedgerSMB::IS->taxform_exist($form,$form->{"customer_id"});
 
         $form->{arap} = 'ar';
-        AA->save_intnotes($form);
-        AA->save_employee($form);
+        LedgerSMB::AA->save_intnotes($form);
+        LedgerSMB::AA->save_employee($form);
 
         foreach my $i(1..($form->{rowcount}))
         {
@@ -1491,13 +1491,13 @@ sub save_info {
         if($form->{"taxformcheck_$i"} and $taxformfound)
         {
 
-          IS->update_invoice_tax_form($form,$form->{dbh},$form->{"invoice_id_$i"},"true") if($form->{"invoice_id_$i"});
+          LedgerSMB::IS->update_invoice_tax_form($form,$form->{dbh},$form->{"invoice_id_$i"},"true") if($form->{"invoice_id_$i"});
 
         }
         else
         {
 
-            IS->update_invoice_tax_form($form,$form->{dbh},$form->{"invoice_id_$i"},"false") if($form->{"invoice_id_$i"});
+            LedgerSMB::IS->update_invoice_tax_form($form,$form->{dbh},$form->{"invoice_id_$i"},"false") if($form->{"invoice_id_$i"});
 
         }
 

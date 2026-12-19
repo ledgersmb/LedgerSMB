@@ -41,11 +41,11 @@ Views the transaction template.  Requires that id be set.
 sub _run_update {
     my ($transtemplate, $journal_type) = @_;
 
-    convert_to_form($transtemplate, $lsmb_legacy::form, ## no critic
+    convert_to_form($transtemplate, $LedgerSMB::legacy::form, ## no critic
                     $journal_type);
-    $lsmb_legacy::form->{title} = 'Add'; ## no critic
+    $LedgerSMB::legacy::form->{title} = 'Add'; ## no critic
 
-    return lsmb_legacy::update(); ## no critic
+    return LedgerSMB::legacy::update(); ## no critic
 }
 
 sub view {

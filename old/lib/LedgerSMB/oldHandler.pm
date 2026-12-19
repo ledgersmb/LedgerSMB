@@ -46,7 +46,7 @@
 
 use experimental qw(try isa);
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 
 use LedgerSMB::Form;
 use LedgerSMB::Locale;
@@ -90,7 +90,7 @@ sub handle {
         $params = $ENV{QUERY_STRING};
     }
 
-    $form = Form->new($params);
+    $form = LedgerSMB::Form->new($params);
     my $session = $psgi_env->{'lsmb.session'};
     $form->{_session} = $session;
     $form->{_wire} = $wire;
@@ -160,7 +160,7 @@ sub handle {
 
         if ( $form->{__action}
              && $form->{__action} ne 'redirect'
-             && "lsmb_legacy"->can($form->{__action}) ) {
+             && "LedgerSMB::legacy"->can($form->{__action}) ) {
             $logger->trace("__action $form->{__action}");
 
             &{ $form->{__action} }();

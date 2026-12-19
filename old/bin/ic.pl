@@ -40,7 +40,7 @@
 #
 #======================================================================
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 use LedgerSMB::IC;
 use LedgerSMB::Tax;
 
@@ -85,7 +85,7 @@ sub edit {
     );
     $form->{title} = $label{$form->{item}};
 
-    IC->get_part( \%myconfig, \%$form );
+    LedgerSMB::IC->get_part( \%myconfig, \%$form );
 
     $form->{previousform} = $form->escape( $form->{previousform}, 1 )
       if $form->{previousform};
@@ -98,7 +98,7 @@ sub edit {
 
 sub link_part {
 
-    IC->create_links( "IC", \%myconfig, \%$form );
+    LedgerSMB::IC->create_links( "IC", \%myconfig, \%$form );
 
     # readonly
     if ( $form->{item} eq 'part' or $form->{item} eq 'assembly') {
@@ -786,7 +786,7 @@ qq|<textarea data-dojo-type="dijit/form/Textarea" name="description" rows="$rows
 
 sub form_footer {
     if ($form->{id}){
-        IC->get_files($form, $locale);
+        LedgerSMB::IC->get_files($form, $locale);
     }
 
 
@@ -1442,7 +1442,7 @@ sub update {
         }
         else {
 
-            IC->assembly_item( \%myconfig, \%$form );
+            LedgerSMB::IC->assembly_item( \%myconfig, \%$form );
 
             $rows = scalar @{ $form->{item_list} };
 
@@ -1795,7 +1795,7 @@ sub save {
     $form->{customer_rows} += 1 if $form->{"customer_$form->{customer_rows}"};
 
     # save part
-    $rc = IC->save( \%myconfig, \%$form );
+    $rc = LedgerSMB::IC->save( \%myconfig, \%$form );
     $rc = 1;
 
     $parts_id = $form->{id};
@@ -1906,9 +1906,9 @@ sub save {
                 $form->{"${_}_base"} += $amount;
             }
             if ( !$form->{taxincluded} ) {
-                my @taxlist = Tax::init_taxes( $form, $form->{"taxaccounts_$i"},
+                my @taxlist = LedgerSMB::Tax::init_taxes( $form, $form->{"taxaccounts_$i"},
                     $form->{taxaccounts} );
-                $amount += Tax::calculate_taxes( \@taxlist, $form, $amount, 0 );
+                $amount += LedgerSMB::Tax::calculate_taxes( \@taxlist, $form, $amount, 0 );
             }
 
             $ml = 1;
@@ -1963,7 +1963,7 @@ sub save_as_new {
 sub delete {
 
     # redirect
-    if ( IC->delete( \%myconfig, \%$form ) ) {
+    if ( LedgerSMB::IC->delete( \%myconfig, \%$form ) ) {
         $form->redirect( $locale->text('Item deleted!') );
     }
     else {
@@ -2039,7 +2039,7 @@ sub stock_assembly {
 
 sub list_assemblies {
 
-    IC->retrieve_assemblies( \%myconfig, \%$form );
+    LedgerSMB::IC->retrieve_assemblies( \%myconfig, \%$form );
 
     $callback =
 "$form->{script}?__action=list_assemblies&direction=$form->{direction}&oldsort=$form->{oldsort}&checkinventory=$form->{checkinventory}";
@@ -2195,7 +2195,7 @@ sub restock_assemblies {
         }
     }
 
-    if ( IC->restock_assemblies( \%myconfig, \%$form ) ) {
+    if ( LedgerSMB::IC->restock_assemblies( \%myconfig, \%$form ) ) {
         $form->redirect( $locale->text('Assemblies restocked!') );
     }
     else {

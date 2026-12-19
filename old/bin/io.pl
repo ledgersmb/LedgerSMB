@@ -38,7 +38,7 @@
 #
 #######################################################################
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 
 use LedgerSMB::IIAA;
 use LedgerSMB::OE;
@@ -100,7 +100,7 @@ sub _calc_taxes {
                                       $decimalplaces);
         $linetotal = $form->round_amount( $linetotal * $form->{"qty_$i"},
                                           $moneyplaces);
-        @taxaccounts = Tax::init_taxes(
+        @taxaccounts = LedgerSMB::Tax::init_taxes(
             $form, $form->{"taxaccounts_$i"},
             $form->{'taxaccounts'}
         );
@@ -109,16 +109,16 @@ sub _calc_taxes {
         my $amount;
         if ( $form->{taxincluded} ) {
             $tax += $amount =
-              Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
+              LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
 
             $form->{"sellprice_$i"} -= $amount / $form->{"qty_$i"};
         }
         else {
             $tax //= LedgerSMB::PGNumber->from_db(0);
             $tax += $amount =
-              Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
+              LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
             $fxtax +=
-              Tax::calculate_taxes( \@taxaccounts, $form, $fxlinetotal, 0 )
+              LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $fxlinetotal, 0 )
               if $fxlinetotal;
         }
         for (@taxaccounts) {
@@ -860,9 +860,9 @@ sub invoicetotal {
     }
 
     if ( !$form->{taxincluded} ) {
-        my @taxlist = Tax::init_taxes( $form, $form->{taxaccounts} );
+        my @taxlist = LedgerSMB::Tax::init_taxes( $form, $form->{taxaccounts} );
         $form->{oldinvtotal} +=
-          Tax::calculate_taxes( \@taxlist, $form, $amount, 0 );
+          LedgerSMB::Tax::calculate_taxes( \@taxlist, $form, $amount, 0 );
     }
 
     $form->{oldtotalpaid} = 0;
@@ -1005,7 +1005,7 @@ sub create_form {
     $form->{forex}        = "";
 
     &prepare_order;
-    OE->save( \%myconfig, $form );
+    LedgerSMB::OE->save( \%myconfig, $form );
 
     &display_form(1);
 
@@ -1013,7 +1013,7 @@ sub create_form {
 
 sub e_mail {
     my $old_form = $form;
-    $form = Form->new;
+    $form = LedgerSMB::Form->new;
     $form->{$_} = $old_form->{$_} for (
         qw/ __action type formname script format language_code vc dbh id /,
         grep { /^_/ } keys %$old_form
@@ -1058,7 +1058,7 @@ sub print {
           if ( $form->{format} !~ /(txt|postscript|pdf)/ );
     }
 
-    $old_form = Form->new;
+    $old_form = LedgerSMB::Form->new;
         for ( keys %$form ) { $old_form->{$_} = $form->{$_} }
 
     $form->{rowcount}++;
@@ -1243,7 +1243,7 @@ sub print_form {
 
     # create the form variables
     if ($order) {
-        OE->order_details( \%myconfig, $form );
+        LedgerSMB::OE->order_details( \%myconfig, $form );
     } elsif ($form->{formname} eq 'product_receipt'){
         @{$form->{number}} = map { $form->{"partnumber_$_"} }
             1 .. $form->{rowcount};
@@ -1264,7 +1264,7 @@ sub print_form {
             1 .. $form->{rowcount} - 1;
         $form->{invtotal} = reduce { $a + $b } @{$form->{linetotal}};
     } else {
-        IS->invoice_details( \%myconfig, $form );
+        LedgerSMB::IS->invoice_details( \%myconfig, $form );
     }
     if ( exists $form->{longformat} ) {
         $form->{"${due}date"} = $duedate;
@@ -1492,13 +1492,13 @@ sub print_form {
 
 sub customer_details {
 
-    IS->customer_details( \%myconfig, \%$form );
+    LedgerSMB::IS->customer_details( \%myconfig, \%$form );
 
 }
 
 sub vendor_details {
 
-    IR->vendor_details( \%myconfig, \%$form );
+    LedgerSMB::IR->vendor_details( \%myconfig, \%$form );
 
 }
 
@@ -1827,7 +1827,7 @@ sub createlocations
 
          &validatelocation;
 
-         $form->{shiptolocationid} = IIAA->createlocation($form);
+         $form->{shiptolocationid} = LedgerSMB::IIAA->createlocation($form);
 
 
     }
@@ -1835,7 +1835,7 @@ sub createlocations
     if($form->{shiptoradiocontact} eq 'new')
     {
          &validatecontact;
-         IIAA->createcontact($form);
+         LedgerSMB::IIAA->createcontact($form);
         }
 
     &ship_to unless $continue;

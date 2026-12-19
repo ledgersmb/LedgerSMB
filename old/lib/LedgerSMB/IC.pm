@@ -37,7 +37,7 @@ LedgerSMB::IC - Inventory Control backend
 #
 #======================================================================
 
-package IC;
+package LedgerSMB::IC;
 
 use Log::Any;
 use LedgerSMB::File;

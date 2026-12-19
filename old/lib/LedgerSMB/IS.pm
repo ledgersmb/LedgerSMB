@@ -36,7 +36,7 @@ LedgerSMB::IS - Inventory Invoicing
 #
 #======================================================================
 
-package IS;
+package LedgerSMB::IS;
 use LedgerSMB::Tax;
 use LedgerSMB::PriceMatrix;
 use LedgerSMB::Num2text;
@@ -331,7 +331,7 @@ sub invoice_details {
 
             $tax = 0;
             my @taxrates = ();
-                @taxaccounts = Tax::init_taxes(
+                @taxaccounts = LedgerSMB::Tax::init_taxes(
                     $form,
                     $form->{"taxaccounts_$i"},
                     $form->{"taxaccounts"}
@@ -342,14 +342,14 @@ sub invoice_details {
             if (not $form->{manual_tax}) {
                 if ( $form->{taxincluded} ) {
                     $taxamount =
-                        Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
+                        LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
                     $taxbase = ( $linetotal - $taxamount );
-                    $tax += Tax::extract_taxes( \@taxaccounts, $form, $linetotal );
+                    $tax += LedgerSMB::Tax::extract_taxes( \@taxaccounts, $form, $linetotal );
                 }
                 else {
                     $taxamount =
-                        Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
-                    $tax += Tax::apply_taxes( \@taxaccounts, $form, $linetotal );
+                        LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
+                    $tax += LedgerSMB::Tax::apply_taxes( \@taxaccounts, $form, $linetotal );
                 }
             }
 
@@ -847,7 +847,7 @@ sub post_invoice {
     }
 
 
-    my $taxformfound=IS->taxform_exist($form,$form->{"customer_id"});
+    my $taxformfound=LedgerSMB::IS->taxform_exist($form,$form->{"customer_id"});
 
     my $b_unit_sth = $dbh->prepare(
          "INSERT INTO business_unit_inv (entry_id, class_id, bu_id)
@@ -911,7 +911,7 @@ sub post_invoice {
             $fxdiff += $amount - $linetotal;
             $fxlinediff =  $amount - $fxlinetotal;
             if (!$form->{manual_tax}){
-                @taxaccounts = Tax::init_taxes(
+                @taxaccounts = LedgerSMB::Tax::init_taxes(
                     $form,
                     $form->{"taxaccounts_$i"},
                     $form->{"taxaccounts"}
@@ -922,17 +922,17 @@ sub post_invoice {
 
                 if ( $form->{taxincluded} ) {
                     $tax += $amount =
-                      Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
+                      LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
                     $form->{"sellprice_$i"} -= $amount / $form->{"qty_$i"};
 
                     $fxtax +=
-                      Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
+                      LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 1 );
                 }
                 else {
                     $tax += $amount =
-                      Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
+                      LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
                     $fxtax +=
-                      Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
+                      LedgerSMB::Tax::calculate_taxes( \@taxaccounts, $form, $linetotal, 0 );
                 }
                 for (@taxaccounts) {
                     $form->{acc_trans}{ $form->{id} }{ $_->account }{amount} +=
@@ -1015,7 +1015,7 @@ sub post_invoice {
             }
        my $report=($taxformfound and $form->{"taxformcheck_$i"})?"true":"false";
 
-       IS->update_invoice_tax_form($form,$dbh,$invoice_id,$report);
+       LedgerSMB::IS->update_invoice_tax_form($form,$dbh,$invoice_id,$report);
 
 
             if (defined $form->{approved}) {
@@ -1127,7 +1127,7 @@ sub post_invoice {
 
     if ($form->{manual_tax}){
         $invamount +=
-            IIAA->post_form_manual_tax($myconfig, $form, 1, "receivables");
+            LedgerSMB::IIAA->post_form_manual_tax($myconfig, $form, 1, "receivables");
     }
 
     # record receivable
@@ -1184,7 +1184,7 @@ sub post_invoice {
 
     my $cleared = 0;
 
-    IIAA->process_form_payments($myconfig, $form);
+    LedgerSMB::IIAA->process_form_payments($myconfig, $form);
 
     # set values which could be empty to 0
     $form->{terms}       *= 1;
@@ -1373,7 +1373,7 @@ sub retrieve_invoice {
 
 
         # query for price matrix
-        my $pmh = PriceMatrix::price_matrix_query( $dbh, $form );
+        my $pmh = LedgerSMB::PriceMatrix::price_matrix_query( $dbh, $form );
 
         # taxes
         $query = qq|
@@ -1389,7 +1389,7 @@ sub retrieve_invoice {
         my $c = 0;
         while ( $ref = $sth->fetchrow_hashref(NAME_lc) ) {
             $c++;
-            PriceMatrix::price_matrix( $pmh, $ref, $form->{transdate},
+            LedgerSMB::PriceMatrix::price_matrix( $pmh, $ref, $form->{transdate},
                 $decimalplaces, $form, $myconfig );
             $form->db_parse_numeric(sth=>$sth, hashref => $ref);
             $ref->{qty} *= -1 if $form->{reverse};
@@ -1501,12 +1501,12 @@ sub retrieve_item {
     my $tth = $dbh->prepare($query) || $form->dberror($query);
 
     # price matrix
-    my $pmh = PriceMatrix::price_matrix_query( $dbh, $form );
+    my $pmh = LedgerSMB::PriceMatrix::price_matrix_query( $dbh, $form );
 
     my $transdate = $form->datetonum( $myconfig, $form->{transdate} );
 
     while ( $ref = $sth->fetchrow_hashref(NAME_lc) ) {
-        PriceMatrix::price_matrix( $pmh, $ref, $transdate, $decimalplaces,
+        LedgerSMB::PriceMatrix::price_matrix( $pmh, $ref, $transdate, $decimalplaces,
             $form, $myconfig );
         $form->db_parse_numeric(sth => $sth, hashref => $ref);
 

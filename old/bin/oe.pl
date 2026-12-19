@@ -39,7 +39,7 @@
 #
 #======================================================================
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 
 use List::Util qw(max min);
 use LedgerSMB::OE;
@@ -94,7 +94,7 @@ sub edit {
         delete $form->{workflow_id};
     }
 
-    OE->get_type($form);
+    LedgerSMB::OE->get_type($form);
     if ( $form->{type} =~ /(purchase_order|bin_list)/ ) {
         $form->{title} = $locale->text('Edit Purchase Order');
         $form->{vc}    = 'vendor';
@@ -137,7 +137,7 @@ sub order_links {
     );
 
     # retrieve order/quotation
-    OE->retrieve( \%myconfig, \%$form );
+    LedgerSMB::OE->retrieve( \%myconfig, \%$form );
 
     $form->{oldlanguage_code} = $form->{language_code};
 
@@ -150,7 +150,7 @@ sub order_links {
     $form->{shipto} = 1 if $form->{id};
 
     # get customer / vendor
-    AA->get_name( \%myconfig, \%$form );
+    LedgerSMB::AA->get_name( \%myconfig, \%$form );
 
     if ( $form->{id} ) {
         for (qw(terms taxincluded)) { $form->{$_} = $temp{$_} }
@@ -809,7 +809,7 @@ qq|<textarea data-dojo-type="dijit/form/Textarea" id=intnotes name=intnotes rows
     <td>
 |;
 
-    IIAA->print_wf_history_table($form, 'Order/Quote');
+    LedgerSMB::IIAA->print_wf_history_table($form, 'Order/Quote');
 
     print qq|
     </td>
@@ -862,7 +862,7 @@ qq|<textarea data-dojo-type="dijit/form/Textarea" id=intnotes name=intnotes rows
         }
     }
     if ($form->{id}){
-        OE->get_files($form, $locale);
+        LedgerSMB::OE->get_files($form, $locale);
         print qq|
 <table width="100%">
 <tr class="listtop">
@@ -1021,7 +1021,7 @@ sub update {
     }
     if ($form->{barcode}) {
         $non_empty_rows++;
-        IIAA->process_form_barcode(\%myconfig, $form, $non_empty_rows, $form->{barcode});
+        LedgerSMB::IIAA->process_form_barcode(\%myconfig, $form, $non_empty_rows, $form->{barcode});
     }
 
     my $current_empties = $form->{rowcount} - $non_empty_rows;
@@ -1052,12 +1052,12 @@ sub update {
             if (   $form->{type} eq 'purchase_order'
                 || $form->{type} eq 'request_quotation' )
             {
-                $retrieve_item = "IR::retrieve_item";
+                $retrieve_item = "LedgerSMB::IR::retrieve_item";
             }
             if (   $form->{type} eq 'sales_order'
                 || $form->{type} eq 'sales_quotation' )
             {
-                $retrieve_item = "IS::retrieve_item";
+                $retrieve_item = "LedgerSMB::IS::retrieve_item";
             }
 
             &{"$retrieve_item"}( "", \%myconfig, \%$form );
@@ -1250,7 +1250,7 @@ sub _save {
        $form->finalize_request();
     }
 
-    if ( OE->save( \%myconfig, \%$form ) ) {
+    if ( LedgerSMB::OE->save( \%myconfig, \%$form ) ) {
        # the old workflow is being saved-as. the new workflow has its id
        # set in workflow_id, because the form was saved already...
        my $id  = $form->{old_workflow_id} // $form->{workflow_id};
@@ -1287,7 +1287,7 @@ sub _print_and_save {
     $form->error( $locale->text('Select a Printer!') )
       if $form->{media} eq 'screen';
 
-    $old_form = Form->new;
+    $old_form = LedgerSMB::Form->new;
     $form->{display_form} = "save";
     for ( keys %$form ) { $old_form->{$_} = $form->{$_} }
     $old_form->{rowcount}++;
@@ -1361,7 +1361,7 @@ sub yes {
         $err = $locale->text('Cannot delete quotation!');
     }
 
-    if ( OE->delete( \%myconfig, \%$form ) ) {
+    if ( LedgerSMB::OE->delete( \%myconfig, \%$form ) ) {
         $form->redirect($msg);
     }
     else {
@@ -1410,7 +1410,7 @@ sub invoice {
     # close orders/quotations
     $form->{closed} = 1;
 
-    OE->save( \%myconfig, \%$form );
+    LedgerSMB::OE->save( \%myconfig, \%$form );
     my $wf = $form->{_conn}->workflows->fetch( 'Order/Quote', $form->{workflow_id} );
     my $action;
 
@@ -1448,7 +1448,7 @@ sub invoice {
         $buysell        = 'buy';
         $action         = 'sales_invoice';
     }
-    my $lib = uc($script);
+    my $lib = "LedgerSMB::" . uc($script);
 
     for (qw(id subject message)) { delete $form->{$_} }
     $form->{ $form->{vc} } =~ s/--.*//g;
@@ -1645,7 +1645,7 @@ sub create_backorder {
         delete $form->{$_};
     }
 
-    OE->save( \%myconfig, \%$form );
+    LedgerSMB::OE->save( \%myconfig, \%$form );
 
     # rebuild rows for invoice
     @a     = ();
@@ -1699,7 +1699,7 @@ sub ship_receive {
 
     &prepare_order;
 
-    OE->get_warehouses( \%myconfig, \%$form );
+    LedgerSMB::OE->get_warehouses( \%myconfig, \%$form );
 
     $form->{shippingdate} = $form->current_date( \%myconfig );
     $form->{"$form->{vc}"} =~ s/--.*//;
@@ -2026,7 +2026,7 @@ sub done {
 
     $form->error( $locale->text('Nothing entered!') ) unless $total;
 
-    if ( OE->save_inventory( \%myconfig, \%$form ) ) {
+    if ( LedgerSMB::OE->save_inventory( \%myconfig, \%$form ) ) {
         $form->redirect( $locale->text('Inventory saved!') );
     }
     else {
@@ -2037,7 +2037,7 @@ sub done {
 
 sub search_transfer {
 
-    OE->get_warehouses( \%myconfig, \%$form );
+    LedgerSMB::OE->get_warehouses( \%myconfig, \%$form );
 
     # warehouse
     if ( ! @{ $form->{all_warehouse} } ) {
@@ -2118,7 +2118,7 @@ sub list_transfer {
 
     $form->{sort} = "partnumber" unless $form->{sort};
 
-    OE->get_inventory( \%myconfig, \%$form );
+    LedgerSMB::OE->get_inventory( \%myconfig, \%$form );
 
     # construct href
     $href = "$form->{script}?__action=list_transfer";
@@ -2296,7 +2296,7 @@ qq|<td><input type=hidden name="warehouse_id_$i" value="$ref->{warehouse_id}">$r
 
 sub transfer {
 
-    if ( OE->transfer( \%myconfig, \%$form ) ) {
+    if ( LedgerSMB::OE->transfer( \%myconfig, \%$form ) ) {
         $form->redirect( $locale->text('Inventory transferred!') );
     }
     else {
@@ -2326,7 +2326,7 @@ sub generate_purchase_orders {
 
     $form->{vc} = "vendor";
 
-    OE->get_soparts( \%myconfig, \%$form );
+    LedgerSMB::OE->get_soparts( \%myconfig, \%$form );
 
     # flatten array
     $i = 0;
@@ -2559,7 +2559,7 @@ qq|<td><input name="ndx_$i" id="ndx_$i" class=checkbox type=checkbox data-dojo-t
 
 sub generate_orders {
 
-    if ( OE->generate_orders( \%myconfig, \%$form ) ) {
+    if ( LedgerSMB::OE->generate_orders( \%myconfig, \%$form ) ) {
         $form->redirect;
     }
     else {

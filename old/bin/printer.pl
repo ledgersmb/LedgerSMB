@@ -5,7 +5,7 @@ printer.pl - centralized printing logic used for printing in legacy sl code
 =cut
 
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 
 sub print_options {
 

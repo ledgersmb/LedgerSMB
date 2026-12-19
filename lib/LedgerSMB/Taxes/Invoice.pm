@@ -50,8 +50,8 @@ sub calculate {
         SELECT a.accno FROM account a JOIN eca_tax et ON et.chart_id = a.id
          WHERE et.eca_id = ? ORDER BY a.accno
     }, {}, $invoice->{eca}->{id});
-    # LedgerSMB::Tax declares the legacy package name Tax.
-    my @providers = Tax::init_taxes($form, join ' ', @$accounts); ## no critic (Modules::RequireExplicitInclusion)
+    # LedgerSMB::Tax provides the tax calculation helpers used here.
+    my @providers = LedgerSMB::Tax::init_taxes($form, join ' ', @$accounts); ## no critic (Modules::RequireExplicitInclusion)
     my %eligible;
     my %taxes;
     for my $line ($invoice->{lines}->@*) {
@@ -63,7 +63,7 @@ sub calculate {
             }, {}, $part_id)->@*
         };
         my @line_taxes = grep { $eligible{$part_id}->{$_->account} } @providers;
-        Tax::calculate_taxes(\@line_taxes, $form, $line->{total}, 0); ## no critic (Modules::RequireExplicitInclusion)
+        LedgerSMB::Tax::calculate_taxes(\@line_taxes, $form, $line->{total}, 0); ## no critic (Modules::RequireExplicitInclusion)
         for my $provider (@line_taxes) {
             my $account = $provider->account;
             my $tax = $taxes{$account} //= {

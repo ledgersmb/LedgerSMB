@@ -1,5 +1,5 @@
 
-package Tax;
+package LedgerSMB::Tax;
 
 =head1 NAME
 

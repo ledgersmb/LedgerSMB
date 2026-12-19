@@ -26,13 +26,13 @@ Log::Log4perl->easy_init($OFF);
 $ENV{REQUEST_METHOD} = 'GET';
      # Suppress warnings from LedgerSMB::_process_cookies
 
-my $form = Form->new;
+my $form = LedgerSMB::Form->new;
 $form->{_wire} = $wire;
 my $locale_en = LedgerSMB::Locale->get_handle('en_CA');
 my $locale_es = LedgerSMB::Locale->get_handle('es');
 my %myconfig;
 ok(defined $form);
-isa_ok($form, 'Form');
+isa_ok($form, 'LedgerSMB::Form');
 my $request = Plack::Request->new({ 'lsmb.script' => 'test.pl' });
 my $lsmb = LedgerSMB->new($request, $wire);
 ok(defined $lsmb);

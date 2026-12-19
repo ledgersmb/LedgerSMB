@@ -72,7 +72,7 @@ sub print_invoice {
         total => 100,
         lineitems => [],
     }, 'TaxPrintForm';
-    IS->invoice_details({ numberformat => '1000.00' }, $form);
+    LedgerSMB::IS->invoice_details({ numberformat => '1000.00' }, $form);
     return $form;
 }
 

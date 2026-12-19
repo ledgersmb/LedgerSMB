@@ -26,7 +26,7 @@ replacement is available.
 
 
 
-package AA;
+package LedgerSMB::AA;
 use Log::Any;
 use LedgerSMB::File;
 use LedgerSMB::PGNumber;
@@ -419,7 +419,7 @@ sub post_transaction {
 
     # add individual transactions
 
-    my $taxformfound=AA->taxform_exist($form,$form->{"$form->{vc}_id"});
+    my $taxformfound=LedgerSMB::AA->taxform_exist($form,$form->{"$form->{vc}_id"});
 
 
     my $b_unit_sth = $dbh->prepare(
@@ -465,7 +465,7 @@ sub post_transaction {
             $sth1->execute();
             my $entry_id=$sth1->fetchrow()  || $form->dberror($query);
             my $report=($taxformfound and $ref->{taxformcheck})?"true":"false";
-            AA->update_ac_tax_form($form,$dbh,$entry_id,$report);
+            LedgerSMB::AA->update_ac_tax_form($form,$dbh,$entry_id,$report);
            }
            else
            {
@@ -532,7 +532,7 @@ sub post_transaction {
         $arap = 1;
     }
 
-    IIAA->process_form_payments($myconfig, $form);
+    LedgerSMB::IIAA->process_form_payments($myconfig, $form);
 
     return 1 unless $dbh->errstr;
 }

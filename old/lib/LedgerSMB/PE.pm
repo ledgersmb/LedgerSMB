@@ -51,9 +51,9 @@ Support functions for projects, partsgroups, and parts
 
 =cut
 
-package PE;
+package LedgerSMB::PE;
 
-=item PE::description_translations('', $myconfig, $form);
+=item LedgerSMB::PE::description_translations('', $myconfig, $form);
 
 Populates the list referred to as $form->{translations} with hashes detailing
 non-obsolete goods and services and their translated descriptions.  The main
@@ -62,7 +62,7 @@ attributes id, partnumber, and description.  The translations have the
 attributes id (same as in the main hash), language, translation, and code.
 
 When $form->{id} is set, only adds an entry for the item having that id, but
-also populates $form->{all_language} using PE::get_language.  The attributes
+also populates $form->{all_language} using LedgerSMB::PE::get_language.  The attributes
 partnumber and description are searchable and if set, will limit the results to
 only those that match them.
 
@@ -133,7 +133,7 @@ sub description_translations {
 
 }
 
-=item PE::partsgroup_translations("", $myconfig, $form)
+=item LedgerSMB::PE::partsgroup_translations("", $myconfig, $form)
 
 Populates the list referred to as $form->{translations} with hashrefs containing
 details about partsgroups and their translated names.  A master hash contains
@@ -204,7 +204,7 @@ sub partsgroup_translations {
 
 }
 
-=item PE::get_language("", $dbh, $form)
+=item LedgerSMB::PE::get_language("", $dbh, $form)
 
 Populates the list referred to as $form->{all_language} with hashes containing
 the code and description of all languages registered with the system in the
@@ -226,7 +226,7 @@ sub get_language {
 
 }
 
-=item PE::save_translation("", $myconfig, $form);
+=item LedgerSMB::PE::save_translation("", $myconfig, $form);
 
 Deletes all translations with the trans_id (part id, project id, or partsgroup
 id) of $form->{id} then adds new entries for $form->{id}.  The number of
@@ -273,7 +273,7 @@ sub save_translation {
     }
 }
 
-=item PE::delete_translation("", $myconfig, $form);
+=item LedgerSMB::PE::delete_translation("", $myconfig, $form);
 
 Deletes all translation entries that have the trans_id of $form->{id}.
 
@@ -300,7 +300,7 @@ sub delete_translation {
 
 }
 
-=item PE->timecard_get_currency($form);
+=item LedgerSMB::PE->timecard_get_currency($form);
 
 Sets $form->{currency} to the currency set for the customer who has the id
 $form->{customer_id}.
@@ -319,7 +319,7 @@ sub timecard_get_currency {
     $curr || $form->error('No currency found');
 }
 
-=item PE::project_sales_order("", $myconfig, $form)
+=item LedgerSMB::PE::project_sales_order("", $myconfig, $form)
 
 Executes $form->all_years, $form->all_projects, and $form->all_employees, with
 a limiting transdate of the current date.
@@ -343,7 +343,7 @@ sub project_sales_order {
 
 }
 
-=item PE->get_jcitems($myconfig, $form);
+=item LedgerSMB::PE->get_jcitems($myconfig, $form);
 
 This function is used as part of the sales order generation accessible from the
 projects interface, to generate the list of possible orders.
@@ -541,7 +541,7 @@ sub get_jcitems {
 
 }
 
-=item PE->allocate_projectitems($myconfig, $form);
+=item LedgerSMB::PE->allocate_projectitems($myconfig, $form);
 
 Updates the jcitems table to adjust the allocated quantities of time.  The
 time cards, and allocated time, to update is obtained from the various space

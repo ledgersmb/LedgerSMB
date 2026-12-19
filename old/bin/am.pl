@@ -32,7 +32,7 @@
 #
 #======================================================================
 
-package lsmb_legacy;
+package LedgerSMB::legacy;
 use LedgerSMB::AM;
 use LedgerSMB::Form;
 use LedgerSMB::GL;
@@ -96,7 +96,7 @@ sub form_footer_buttons {
 sub taxes {
 
     # get tax account numbers
-    AM->taxes( \%myconfig, \%$form );
+    LedgerSMB::AM->taxes( \%myconfig, \%$form );
 
     $i = 0;
     foreach my $ref ( @{ $form->{taxrates} } ) {
@@ -186,7 +186,7 @@ sub update {
     $ndx = $#a + 1;
     my $inserted=0;
 
-    AM->taxes( \%myconfig, \%$form );
+    LedgerSMB::AM->taxes( \%myconfig, \%$form );
 
     foreach my $item (@a) {
         ( $accno, $i ) = split /_/, $item;
@@ -252,7 +252,7 @@ sub update {
 
 sub save_taxes {
 
-    if ( AM->save_taxes( \%myconfig, \%$form ) ) {
+    if ( LedgerSMB::AM->save_taxes( \%myconfig, \%$form ) ) {
         $form->redirect( $locale->text('Taxes saved!') );
     }
     else {
@@ -280,7 +280,7 @@ sub recurring_transactions {
 
     $column_header{id} = "";
 
-    AM->recurring_transactions( \%myconfig, \%$form );
+    LedgerSMB::AM->recurring_transactions( \%myconfig, \%$form );
 
     $href = "$form->{script}?__action=recurring_transactions";
     for (qw(direction oldsort path login sessionid)) {
@@ -515,7 +515,7 @@ sub edit_recurring {
 
 sub process_transactions {
     # save variables
-    my $pt = Form->new;
+    my $pt = LedgerSMB::Form->new;
     for ( keys %$form ) { $pt->{$_} = $form->{$_} }
 
     my $defaultprinter = $form->{_wire}->get( 'printers' )->fallback;
@@ -528,7 +528,7 @@ sub process_transactions {
             $id = $pt->{"ndx_$i"};
 
             # process transaction
-            AM->recurring_details( \%myconfig, $pt, $id );
+            LedgerSMB::AM->recurring_details( \%myconfig, $pt, $id );
 
 
             # reset $form
@@ -669,7 +669,7 @@ sub process_transactions {
                                     $form->{invnumber}
                                   )
                             );
-                            $ok = IS->post_invoice( \%myconfig, \%$form );
+                            $ok = LedgerSMB::IS->post_invoice( \%myconfig, \%$form );
                         }
                         else {
                             $form->info(
@@ -679,7 +679,7 @@ sub process_transactions {
                                     $form->{invnumber}
                                   )
                             );
-                            $ok = IR->post_invoice( \%myconfig, \%$form );
+                            $ok = LedgerSMB::IR->post_invoice( \%myconfig, \%$form );
                         }
                     }
                     else {
@@ -702,7 +702,7 @@ sub process_transactions {
                             );
                         }
 
-                        $ok = AA->post_transaction( \%myconfig, \%$form );
+                        $ok = LedgerSMB::AA->post_transaction( \%myconfig, \%$form );
 
                     }
                     $form->info( " ..... " . $locale->text('done') );
@@ -793,7 +793,7 @@ sub process_transactions {
                 #             $flabel, $form->{$ordnumber}
                 #           )
                 #     );
-                #     if ( $ok = OE->save( \%myconfig, \%$form ) ) {
+                #     if ( $ok = LedgerSMB::OE->save( \%myconfig, \%$form ) ) {
                 #         $form->info( " ..... " . $locale->text('done') );
                 #     }
                 #     else {
@@ -807,7 +807,7 @@ sub process_transactions {
             }
             else {
                 # GL transaction
-                GL->transaction( \%myconfig, \%$form );
+                LedgerSMB::GL->transaction( \%myconfig, \%$form );
 
                 $form->{reference} = $pt->{reference};
                 $form->{transdate} = $pt->{nextdate};
@@ -849,7 +849,7 @@ sub process_transactions {
                         $form->{reference}
                       )
                 );
-                $ok = GL->post_transaction( \%myconfig, \%$form, $locale );
+                $ok = LedgerSMB::GL->post_transaction( \%myconfig, \%$form, $locale );
 
                 # posting the transaction above changed the workflow
                 # as stored on disk; update the workflow stored in
@@ -868,7 +868,7 @@ sub process_transactions {
                 $form->info( " ..... " . $locale->text('done') );
             }
 
-            AM->update_recurring( \%myconfig, \%$pt, $id ) if $ok;
+            LedgerSMB::AM->update_recurring( \%myconfig, \%$pt, $id ) if $ok;
 
         }
     }
