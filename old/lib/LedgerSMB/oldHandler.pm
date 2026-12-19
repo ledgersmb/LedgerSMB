@@ -46,7 +46,8 @@
 
 use experimental qw(try isa);
 
-package lsmb_legacy;
+package # hide PAUSE
+  lsmb_legacy;
 
 use LedgerSMB::User;
 use LedgerSMB::Form;

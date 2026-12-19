@@ -36,7 +36,8 @@ LedgerSMB::IS - Inventory Invoicing
 #
 #======================================================================
 
-package IS;
+package # hide PAUSE
+  IS;
 use LedgerSMB::Tax;
 use LedgerSMB::PriceMatrix;
 use LedgerSMB::Num2text;

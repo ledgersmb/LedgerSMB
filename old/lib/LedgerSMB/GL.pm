@@ -37,7 +37,8 @@ LedgerSMB:GL - General Ledger backend code
 #
 #======================================================================
 
-package GL;
+package # hide PAUSE
+  GL;
 
 use LedgerSMB::File;
 

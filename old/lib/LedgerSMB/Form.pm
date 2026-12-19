@@ -54,7 +54,8 @@ Deprecated
 
 =cut
 
-package Form;
+package # hide PAUSE
+  Form;
 
 use v5.36.1;
 use charnames qw(:full);

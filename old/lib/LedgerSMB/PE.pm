@@ -51,7 +51,8 @@ Support functions for projects, partsgroups, and parts
 
 =cut
 
-package PE;
+package # hide PAUSE
+  PE;
 
 =item PE::description_translations('', $myconfig, $form);
 

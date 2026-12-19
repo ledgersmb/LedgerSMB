@@ -37,7 +37,8 @@ LedgerSMB::IR - Inventory received module
 #
 #======================================================================
 
-package IR;
+package # hide PAUSE
+  IR;
 use LedgerSMB::Tax;
 use LedgerSMB::PriceMatrix;
 use LedgerSMB::Setting;

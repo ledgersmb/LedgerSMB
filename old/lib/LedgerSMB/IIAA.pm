@@ -33,7 +33,8 @@ LedgerSMB::IIAA - Common code abstracted out of IS, IR and AA
 #======================================================================
 
 
-package IIAA;
+package # hide PAUSE
+  IIAA;
 
 use Math::BigFloat;
 use warnings;

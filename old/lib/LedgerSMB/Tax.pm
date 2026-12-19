@@ -1,5 +1,6 @@
 
-package Tax;
+package # hide PAUSE
+  Tax;
 
 =head1 NAME
 
