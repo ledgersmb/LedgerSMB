@@ -353,10 +353,10 @@ sub form_header {
     if ( $form->{id} ) {
         $openclosed = qq|
       <tr>
-    <th nowrap align=right><input id="closed-open" id="closed-open" name=closed type=radio data-dojo-type="dijit/form/RadioButton" class=radio value=0 $checkedopen> |
+    <th nowrap align="right"><input id="closed-open" id="closed-open" name="closed" type="radio" data-dojo-type="dijit/form/RadioButton" class="radio" value="0" $checkedopen> |
           . $locale->text('Open')
           . qq|</th>
-    <th nowrap align=left><input id="closed-closed" id="closed-closed" name=closed type=radio data-dojo-type="dijit/form/RadioButton" class=radio value=1 $checkedclosed> |
+    <th nowrap align="left"><input id="closed-closed" id="closed-closed" name="closed" type="radio" data-dojo-type="dijit/form/RadioButton" class="radio" value="1" $checkedclosed> |
           . $locale->text('Closed')
           . qq|</th>
       </tr>
@@ -368,8 +368,8 @@ sub form_header {
 
     $exchangerate = qq|<tr id="exchangerate-row">|;
     $exchangerate .= qq|
-                <th align=right nowrap>| . $locale->text('Currency') . qq|</th>
-        <td><select data-dojo-type="dijit/form/Select" name=currency id=currency>$form->{selectcurrency}</select></td> |
+                <th align="right" nowrap>| . $locale->text('Currency') . qq|</th>
+        <td><select data-dojo-type="dijit/form/Select" name="currency" id="currency">$form->{selectcurrency}</select></td> |
       if $form->{defaultcurrency};
 
     if (   $form->{defaultcurrency}
@@ -377,21 +377,21 @@ sub form_header {
     {
         if ( $form->{forex} ) {
             $exchangerate .=
-                qq|<th align=right>|
+                qq|<th align="right">|
               . $locale->text('Exchange Rate')
               . qq|</th><td>$form->{exchangerate}
-      <input type=hidden name=exchangerate value=$form->{exchangerate}></td>
+      <input type="hidden" name="exchangerate" value="$form->{exchangerate}"></td>
 |;
         }
         else {
             $exchangerate .=
-                qq|<th align=right>|
+                qq|<th align="right">|
               . $locale->text('Exchange Rate')
-              . qq|</th><td><input data-dojo-type="dijit/form/TextBox" id=exchangerate name=exchangerate size=10 value=$form->{exchangerate}></td>|;
+              . qq|</th><td><input data-dojo-type="dijit/form/TextBox" id="exchangerate" name="exchangerate" size="10" value="$form->{exchangerate}"></td>|;
         }
     }
     $exchangerate .= qq|
-<input type=hidden name=forex value=$form->{forex}>
+<input type="hidden" name="forex" value="$form->{forex}">
 </tr>
 |;
 
@@ -400,8 +400,8 @@ sub form_header {
 
     $terms = qq|
                     <tr id="terms-row">
-              <th align=right nowrap>| . $locale->text('Terms') . qq|</th>
-              <td nowrap><input data-dojo-type="dijit/form/TextBox" id=name name=terms size="3" maxlength="3" value=$form->{terms}> |
+              <th align="right" nowrap>| . $locale->text('Terms') . qq|</th>
+              <td nowrap><input data-dojo-type="dijit/form/TextBox" id="name" name="terms" size="3" maxlength="3" value="$form->{terms}"> |
       . $locale->text('days')
       . qq|</td>
                     </tr>
@@ -410,8 +410,8 @@ sub form_header {
     if ( $form->{business} ) {
         $business = qq|
           <tr class="business-row">
-        <th align=right nowrap>| . $locale->text('Business') . qq|</th>
-        <td colspan=3>$form->{business}
+        <th align="right" nowrap>| . $locale->text('Business') . qq|</th>
+        <td colspan="3">$form->{business}
         &nbsp;&nbsp;&nbsp;|;
         $business .= qq|
         <b>| . $locale->text('Trade Discount') . qq|</b>
@@ -426,23 +426,23 @@ sub form_header {
         $form->{transdate} ||= 'today';
         $ordnumber = qq|
           <tr class="ordnumber-row">
-        <th width=70% align=right nowrap>| . $locale->text('Order Number') . qq|</th>
-                <td><input data-dojo-type="dijit/form/TextBox" id=ordnumber name=ordnumber size=20 value="$form->{ordnumber}">
+        <th width="70%" align="right" nowrap>| . $locale->text('Order Number') . qq|</th>
+                <td><input data-dojo-type="dijit/form/TextBox" id="ordnumber" name="ordnumber" size="20" value="$form->{ordnumber}">
                      $sequences
-        <input type=hidden name=quonumber value="$form->{quonumber}"></td>
+        <input type="hidden" name="quonumber" value="$form->{quonumber}"></td>
           </tr>
           <tr class="transdate-row">
-        <th align=right nowrap>| . $locale->text('Order Date') . qq|</th>
-        <td><lsmb-date name=transdate size=11 title="$myconfig{dateformat}" value="$form->{transdate}" id="transdate"></lsmb-date></td>
+        <th align="right" nowrap>| . $locale->text('Order Date') . qq|</th>
+        <td><lsmb-date name="transdate" size="11" title="$myconfig{dateformat}" value="$form->{transdate}" id="transdate"></lsmb-date></td>
           </tr>
           <tr class="reqdate-row">
-        <th align=right nowrap=true>| . $locale->text('Required by') . qq|</th>
-        <td><input class="date" data-dojo-type="lsmb/DateTextBox" name=reqdate size=11 title="$myconfig{dateformat}" value="$form->{reqdate}" id="reqdate"></td>
+        <th align="right" nowrap="true">| . $locale->text('Required by') . qq|</th>
+        <td><input class="date" data-dojo-type="lsmb/DateTextBox" name="reqdate" size="11" title="$myconfig{dateformat}" value="$form->{reqdate}" id="reqdate"></td>
           </tr>
           <tr class="ponunber-row">
-        <th align=right nowrap>| . ($form->{type} =~ /purchase_/ ?
+        <th align="right" nowrap>| . ($form->{type} =~ /purchase_/ ?
                         $locale->text('SO Number') : $locale->text('PO Number')) . qq|</th>
-        <td><input data-dojo-type="dijit/form/TextBox" id=ponumber name=ponumber size=20 value="$form->{ponumber}"></td>
+        <td><input data-dojo-type="dijit/form/TextBox" id="ponumber" name="ponumber" size="20" value="$form->{ponumber}"></td>
           </tr>
 |;
 
@@ -455,12 +455,12 @@ sub form_header {
         <td>
           <table class="creditlimit">
             <tr>
-              <th align=right nowrap>| . $locale->text('Credit Limit') . qq|</th>
+              <th align="right" nowrap>| . $locale->text('Credit Limit') . qq|</th>
               <td>|
           . $form->format_amount( \%myconfig, $form->{creditlimit}, 0, "0" )
           . qq|</td>
-              <td width=10></td>
-              <th align=right nowrap>| . $locale->text('Remaining') . qq|</th>
+              <td width="10"></td>
+              <th align="right" nowrap>| . $locale->text('Remaining') . qq|</th>
               <td class="plus$n" nowrap>|
           . $form->format_amount( \%myconfig, $form->{creditremaining}, 0, "0" )
           . qq|</td>
@@ -476,12 +476,12 @@ sub form_header {
         <td colspan="2">$form->{entity_control_code}</td>
         <th align="right" nowrap>| .
             $locale->text('Account') . qq|</th>
-        <td colspan=3>$form->{meta_number}</td>
+        <td colspan="3">$form->{meta_number}</td>
           </tr>
               <tr class="address_row">
                 <th align="right" nowrap>| .
                         $locale->text('Address'). qq|</th>
-                <td colspan=3>$form->{address}, $form->{city}</td>
+                <td colspan="3">$form->{address}, $form->{city}</td>
               </tr>
         |;
            }
@@ -499,22 +499,22 @@ sub form_header {
         if ( $form->{type} eq 'sales_quotation' ) {
             $ordnumber = qq|
           <tr class="quonumber-row">
-        <th width=70% align=right nowrap>|
+        <th width="70%" align="right" nowrap>|
               . $locale->text('Quotation Number')
               . qq|</th>
-        <td><input data-dojo-type="dijit/form/TextBox" id=quonumber name=quonumber size=20 value="$form->{quonumber}">
+        <td><input data-dojo-type="dijit/form/TextBox" id="quonumber" name="quonumber" size="20" value="$form->{quonumber}">
                     $sequences
-        <input type=hidden name=ordnumber value="$form->{ordnumber}"></td>
+        <input type="hidden" name="ordnumber" value="$form->{ordnumber}"></td>
           </tr>
 |;
         }
         else {
             $ordnumber = qq|
           <tr class="rfqnumber-row">
-        <th width=70% align=right nowrap>| . $locale->text('RFQ Number') . qq|</th>
-        <td><input data-dojo-type="dijit/form/TextBox" id=quonumber name=quonumber size=20 value="$form->{quonumber}">
+        <th width="70%" align="right" nowrap>| . $locale->text('RFQ Number') . qq|</th>
+        <td><input data-dojo-type="dijit/form/TextBox" id="quonumber" name="quonumber" size="20" value="$form->{quonumber}">
                     $sequences
-        <input type=hidden name=ordnumber value="$form->{ordnumber}"></td>
+        <input type="hidden" name="ordnumber" value="$form->{ordnumber}"></td>
           </tr>
 |;
 
@@ -523,19 +523,19 @@ sub form_header {
 
         $ordnumber .= qq|
           <tr class="transdate-row">
-        <th align=right nowrap>| . $locale->text('Quotation Date') . qq|</th>
-        <td><input class="date" data-dojo-type="lsmb/DateTextBox" name=transdate size=11 title="$myconfig{dateformat}" value="$form->{transdate}" id="transdate" data-dojo-props="defaultIsToday:true"></td>
+        <th align="right" nowrap>| . $locale->text('Quotation Date') . qq|</th>
+        <td><input class="date" data-dojo-type="lsmb/DateTextBox" name="transdate" size="11" title="$myconfig{dateformat}" value="$form->{transdate}" id="transdate" data-dojo-props="defaultIsToday:true"></td>
           </tr>
           <tr>
-        <th align=right nowrap=true>$reqlabel</th>
-        <td><input class="date" data-dojo-type="lsmb/DateTextBox" name=reqdate size=11 title="$myconfig{dateformat}" value="$form->{reqdate}" id="reqdate"></td>
+        <th align="right" nowrap="true">$reqlabel</th>
+        <td><input class="date" data-dojo-type="lsmb/DateTextBox" name="reqdate" size="11" title="$myconfig{dateformat}" value="$form->{reqdate}" id="reqdate"></td>
           </tr>
 |;
 
     }
 
     $ordnumber .= qq|
-<input type=hidden name=oldtransdate value=$form->{oldtransdate}>|;
+<input type="hidden" name="oldtransdate" value="$form->{oldtransdate}">|;
 
     if ( $form->{"select$form->{vc}"} ) {
         $vc = qq|<select data-dojo-type="lsmb/FilteringSelect" name="$form->{vc}" id="$form->{vc}"><option></option>$form->{"select$form->{vc}"}</select>|;
@@ -546,7 +546,7 @@ sub form_header {
         } elsif ($form->{vc} eq 'customer'){
             $eclass = 2
         }
-        $vc = qq|<input data-dojo-type="dijit/form/TextBox" id=$form->{vc} name=$form->{vc} value="$form->{$form->{vc}}" size=35>
+        $vc = qq|<input data-dojo-type="dijit/form/TextBox" id="$form->{vc}" name="$form->{vc}" value="$form->{$form->{vc}}" size="35">
              <a id="new-contact" target="_blank"
                  href="#contact.pl?__action=add&entity_class=$eclass">
                  [| . $locale->text('New') . qq|]</a>|;
@@ -561,15 +561,15 @@ sub form_header {
 | if $form->{selectdepartment};
 
     $employee = qq|
-              <input type=hidden name=employee value="$form->{employee}">
+              <input type="hidden" name="employee" value="$form->{employee}">
 |;
 
     if ( $form->{type} eq 'sales_order' ) {
         if ( $form->{selectemployee} ) {
             $employee = qq|
            <tr class="employee-row">
-            <th align=right nowrap>| . $locale->text('Salesperson') . qq|</th>
-        <td><select data-dojo-type="dijit/form/Select" name=employee id=employee>$form->{selectemployee}</select></td>
+            <th align="right" nowrap>| . $locale->text('Salesperson') . qq|</th>
+        <td><select data-dojo-type="dijit/form/Select" name="employee" id="employee">$form->{selectemployee}</select></td>
           </tr>
 |;
         }
@@ -578,8 +578,8 @@ sub form_header {
         if ( $form->{selectemployee} ) {
             $employee = qq|
            <tr class="employee-row">
-            <th align=right nowrap>| . $locale->text('Employee') . qq|</th>
-        <td><select data-dojo-type="dijit/form/Select" name=employee id=employee>$form->{selectemployee}</select></td>
+            <th align="right" nowrap>| . $locale->text('Employee') . qq|</th>
+        <td><select data-dojo-type="dijit/form/Select" name="employee" id="employee">$form->{selectemployee}</select></td>
           </tr>
 |;
         }
@@ -611,38 +611,38 @@ sub form_header {
 
     $form->get_shipto( $form->{shiptolocationid} );
     print qq|
-<table width=100%>
-  <tr class=listtop>
-    <th class=listtop colspan="5">$form->{title}</th>
+<table width="100%">
+  <tr class="listtop">
+    <th class="listtop" colspan="5">$form->{title}</th>
   </tr>
   <tr height="5"></tr>
   <tr>
     <td>
       <table width="100%">
-        <tr valign=top>
+        <tr valign="top">
       <td>
-        <table width=100%>
+        <table width="100%">
           <tr>
-        <th align=right>$vclabel</th>
-        <td colspan=3>$vc
-        <input type=hidden name=$form->{vc}_id value=$form->{"$form->{vc}_id"}>
-        <input type=hidden name="old$form->{vc}" value="$form->{"old$form->{vc}"}"></td>
+        <th align="right">$vclabel</th>
+        <td colspan="3">$vc
+        <input type="hidden" name="$form->{vc}_id" value="$form->{"$form->{vc}_id"}">
+        <input type="hidden" name="old$form->{vc}" value="$form->{"old$form->{vc}"}"></td>
           </tr>
           $creditremaining
           $business
           $department
           $exchangerate
           <tr class="shippingpoint-row">
-        <th align=right nowrap>| . $locale->text('Shipping Point') . qq|</th>
-        <td colspan=3><input data-dojo-type="dijit/form/TextBox" id=shippingpoint name=shippingpoint size=35 value="$form->{shippingpoint}"></td>
+        <th align="right" nowrap>| . $locale->text('Shipping Point') . qq|</th>
+        <td colspan="3"><input data-dojo-type="dijit/form/TextBox" id="shippingpoint" name="shippingpoint" size="35" value="$form->{shippingpoint}"></td>
           </tr>|;
     print qq|
           <tr>
-            <th align=right nowrap>| . $locale->text('Shipping Attn') . qq|</th>
-            <td><input name=shiptoattn id=shiptoattn data-dojo-type="dijit/form/TextBox" value="$form->{shiptoattn}"></td>
+            <th align="right" nowrap>| . $locale->text('Shipping Attn') . qq|</th>
+            <td><input name="shiptoattn" id="shiptoattn" data-dojo-type="dijit/form/TextBox" value="$form->{shiptoattn}"></td>
           </tr>
           <tr>
-            <th align=right nowrap>| . $locale->text('Shipping Address') . qq|</th>
+            <th align="right" nowrap>| . $locale->text('Shipping Address') . qq|</th>
             <td>$form->{shiptoaddress1} <br/>
                 $form->{shiptoaddress2} <br/>
                 $form->{shiptocity}, $form->{shiptostate} <br/>
@@ -653,13 +653,13 @@ sub form_header {
         if $form->{vc} eq 'customer';
     print qq|
           <tr class="shipvia-row">
-        <th align=right>| . $locale->text('Ship via') . qq|</th>
-        <td colspan=3><textarea data-dojo-type="dijit/form/Textarea" id="shipvia" name="shipvia" cols="35"
+        <th align="right">| . $locale->text('Ship via') . qq|</th>
+        <td colspan="3"><textarea data-dojo-type="dijit/form/Textarea" id="shipvia" name="shipvia" cols="35"
                                 rows="3">$form->{shipvia}</textarea></td>
           </tr>
         </table>
       </td>
-      <td align=right>
+      <td align="right">
         <table>
           $openclosed
           $employee
@@ -681,8 +681,8 @@ sub form_header {
 
     for ( split / /, $form->{taxaccounts} ) {
         print qq|
-<input type=hidden name="${_}_rate" value=$form->{"${_}_rate"}>
-<input type=hidden name="${_}_description" value="$form->{"${_}_description"}">
+<input type="hidden" name="${_}_rate" value="$form->{"${_}_rate"}">
+<input type="hidden" name="${_}_description" value="$form->{"${_}_description"}">
 |;
     }
     print "<tr><td>";
@@ -727,9 +727,9 @@ sub form_footer {
     }
     $rows = ( $rows > $introws ) ? $rows : $introws;
     $notes =
-qq|<textarea data-dojo-type="dijit/form/Textarea" id=notes name=notes rows=$rows cols=35 wrap=soft>$form->{notes}</textarea>|;
+qq|<textarea data-dojo-type="dijit/form/Textarea" id="notes" name="notes" rows="$rows" cols="35" wrap="soft">$form->{notes}</textarea>|;
     $intnotes =
-qq|<textarea data-dojo-type="dijit/form/Textarea" id=intnotes name=intnotes rows=$rows cols=35 wrap=soft>$form->{intnotes}</textarea>|;
+qq|<textarea data-dojo-type="dijit/form/Textarea" id="intnotes" name="intnotes" rows="$rows" cols="35" wrap="soft">$form->{intnotes}</textarea>|;
 
     $form->{taxincluded} = ( $form->{taxincluded} ) ? "checked" : "";
 
@@ -738,9 +738,9 @@ qq|<textarea data-dojo-type="dijit/form/Textarea" id=intnotes name=intnotes rows
         $taxincluded = qq|
             <tr height="5"></tr>
             <tr>
-          <td align=right>
-          <input name=taxincluded id=taxincluded class=checkbox type=checkbox data-dojo-type="dijit/form/CheckBox" value=1 $form->{taxincluded}></td>
-          <th align=left>| . $locale->text('Tax Included') . qq|</th>
+          <td align="right">
+          <input name="taxincluded" id="taxincluded" class="checkbox" type="checkbox" data-dojo-type="dijit/form/CheckBox" value="1" $form->{taxincluded}></td>
+          <th align="left">| . $locale->text('Tax Included') . qq|</th>
         </tr>
 |;
     }
@@ -781,39 +781,39 @@ qq|<textarea data-dojo-type="dijit/form/Textarea" id=intnotes name=intnotes rows
     my $display_barcode = $form->get_setting('have_barcodes') ? "initial" : "none";
     print qq|
   <tr style="display:$display_barcode">
-   <td colspan="5"><b><label for="barcode">Barcode</label></b>: <input data-dojo-type="dijit/form/TextBox" id=barcode name=barcode></td>
+   <td colspan="5"><b><label for="barcode">Barcode</label></b>: <input data-dojo-type="dijit/form/TextBox" id="barcode" name="barcode"></td>
   </tr>
   <tr>
     <td>
-      <table width=100%>
-    <tr valign=top>
+      <table width="100%">
+    <tr valign="top">
       <td>
         <table>
           <tr>
-        <th align=left>| . $locale->text('Notes') . qq|</th>
-        <th align=left>| . $locale->text('Internal Notes') . qq|</th>
+        <th align="left">| . $locale->text('Notes') . qq|</th>
+        <th align="left">| . $locale->text('Internal Notes') . qq|</th>
           </tr>
-          <tr valign=top>
+          <tr valign="top">
         <td>$notes</td>
         <td>$intnotes</td>
           </tr>
         </table>
       </td>
-      <td align=right>
+      <td align="right">
         <table>
           $subtotal
           $tax
           <tr>
-        <th align=right>| . $locale->text('Total') . qq|</th>
-        <td align=right>$form->{invtotal}</td>
+        <th align="right">| . $locale->text('Total') . qq|</th>
+        <td align="right">$form->{invtotal}</td>
           </tr>
           $taxincluded
         </table>
       </td>
     </tr>
       </table>
-<input type=hidden name=oldinvtotal value=$form->{oldinvtotal}>
-<input type=hidden name=oldtotalpaid value=$totalpaid>
+<input type="hidden" name="oldinvtotal" value="$form->{oldinvtotal}">
+<input type="hidden" name="oldtotalpaid" value="$totalpaid">
     </td>
   </tr>
   <tr>
@@ -826,7 +826,7 @@ qq|<textarea data-dojo-type="dijit/form/Textarea" id=intnotes name=intnotes rows
     </td>
   </tr>
   <tr>
-    <td><hr size=3 noshade></td>
+    <td><hr size="3" noshade></td>
   </tr>
 </table>
 
@@ -1345,7 +1345,7 @@ sub delete {
     $form->hide_form;
 
     print qq|
-<h2 class=confirm>| . $locale->text('Confirm!') . qq|</h2>
+<h2 class="confirm">| . $locale->text('Confirm!') . qq|</h2>
 
 <h4>$msg $form->{$ordnumber}</h4>
 <p>
@@ -1558,33 +1558,33 @@ sub backorder_exchangerate {
 
     print qq|
 
-<input type=hidden name=exchangeratedate value=$orddate>
-<input type=hidden name=buysell value=$buysell>
+<input type="hidden" name="exchangeratedate" value="$orddate">
+<input type="hidden" name="buysell" value="$buysell">
 
-<table width=100%>
-  <tr><th class=listtop>$form->{title}</th></tr>
+<table width="100%">
+  <tr><th class="listtop">$form->{title}</th></tr>
   <tr height="5"></tr>
   <tr>
     <td>
       <table>
         <tr>
-      <th align=right>| . $locale->text('Currency') . qq|</th>
+      <th align="right">| . $locale->text('Currency') . qq|</th>
       <td>$form->{currency}</td>
     </tr>
     <tr>
-      <th align=right>| . $locale->text('Date') . qq|</th>
+      <th align="right">| . $locale->text('Date') . qq|</th>
       <td>$orddate</td>
     </tr>
         <tr>
-      <th align=right>| . $locale->text('Exchange Rate') . qq|</th>
-      <td><input data-dojo-type="dijit/form/TextBox" id=exchangerate name=exchangerate size=11></td>
+      <th align="right">| . $locale->text('Exchange Rate') . qq|</th>
+      <td><input data-dojo-type="dijit/form/TextBox" id="exchangerate" name="exchangerate" size="11"></td>
         </tr>
       </table>
     </td>
   </tr>
 </table>
 
-<hr size=3 noshade>
+<hr size="3" noshade>
 
 <br>
 
@@ -1782,8 +1782,8 @@ sub display_ship_receive {
 
     $warehouse = qq|
           <tr>
-        <th align=right>| . $locale->text('Warehouse') . qq|</th>
-        <td><select data-dojo-type="dijit/form/Select" name=warehouse id=warehouse>$form->{selectwarehouse}</select></td>
+        <th align="right">| . $locale->text('Warehouse') . qq|</th>
+        <td><select data-dojo-type="dijit/form/Select" name="warehouse" id="warehouse">$form->{selectwarehouse}</select></td>
           </tr>
 | if $form->{selectwarehouse};
 
@@ -1799,67 +1799,67 @@ sub display_ship_receive {
 
 <form method="post" data-dojo-type="lsmb/Form" action="$form->{script}">
 
-<input type=hidden name=display_form value=display_ship_receive>
+<input type="hidden" name="display_form" value="display_ship_receive">
 |;
 
     $form->hide_form(qw(id type media format vc));
 
     print qq|
-<input type=hidden name="old$form->{vc}" value="$form->{"old$form->{vc}"}">
+<input type="hidden" name="old$form->{vc}" value="$form->{"old$form->{vc}"}">
 
-<table width=100%>
-  <tr class=listtop>
-    <th class=listtop>$form->{title}</th>
+<table width="100%">
+  <tr class="listtop">
+    <th class="listtop">$form->{title}</th>
   </tr>
   <tr height="5"></tr>
   <tr>
     <td>
       <table width="100%">
-        <tr valign=top>
+        <tr valign="top">
       <td>
-        <table width=100%>
+        <table width="100%">
           <tr>
-        <th align=right>$vclabel</th>
-        <td colspan=3>$form->{$form->{vc}}
-        <input type=hidden name=$form->{vc} value="$form->{$form->{vc}}">
-        <input type=hidden name="$form->{vc}_id" value=$form->{"$form->{vc}_id"}></td>
+        <th align="right">$vclabel</th>
+        <td colspan="3">$form->{$form->{vc}}
+        <input type="hidden" name="$form->{vc}" value="$form->{$form->{vc}}">
+        <input type="hidden" name="$form->{vc}_id" value="$form->{"$form->{vc}_id"}"></td>
           </tr>
           $department
           <tr>
-        <th align=right>| . $locale->text('Shipping Point') . qq|</th>
-        <td colspan=3>
-        <input data-dojo-type="dijit/form/TextBox" id=shippingpoint name=shippingpoint size=35 value="$form->{shippingpoint}">
+        <th align="right">| . $locale->text('Shipping Point') . qq|</th>
+        <td colspan="3">
+        <input data-dojo-type="dijit/form/TextBox" id="shippingpoint" name="shippingpoint" size="35" value="$form->{shippingpoint}">
           </tr>
           <tr>
-        <th align=right>| . $locale->text('Ship via') . qq|</th>
-        <td colspan=3>
-        <input data-dojo-type="dijit/form/TextBox" id=shipvia name=shipvia size=35 value="$form->{shipvia}">
+        <th align="right">| . $locale->text('Ship via') . qq|</th>
+        <td colspan="3">
+        <input data-dojo-type="dijit/form/TextBox" id="shipvia" name="shipvia" size="35" value="$form->{shipvia}">
           </tr>
           $warehouse
         </table>
       </td>
-      <td align=right>
+      <td align="right">
         <table>
           $employee
           <tr>
-        <th align=right nowrap>| . $locale->text('Order Number') . qq|</th>
+        <th align="right" nowrap>| . $locale->text('Order Number') . qq|</th>
         <td>$form->{ordnumber}
-        <input type=hidden name=ordnumber value="$form->{ordnumber}"></td>
+        <input type="hidden" name="ordnumber" value="$form->{ordnumber}"></td>
           </tr>
           <tr>
-        <th align=right nowrap>| . $locale->text('Order Date') . qq|</th>
+        <th align="right" nowrap>| . $locale->text('Order Date') . qq|</th>
         <td>$form->{transdate}
-        <input type=hidden name=transdate value=$form->{transdate}></td>
+        <input type="hidden" name="transdate" value="$form->{transdate}"></td>
           </tr>
           <tr>
-        <th align=right nowrap>| . ($form->{type} =~ /purchase_/ ?
+        <th align="right" nowrap>| . ($form->{type} =~ /purchase_/ ?
             $locale->text('SO Number') : $locale->text('PO Number')) . qq|</th>
         <td>$form->{ponumber}
-        <input type=hidden name=ponumber value="$form->{ponumber}"></td>
+        <input type="hidden" name="ponumber" value="$form->{ponumber}"></td>
           </tr>
           <tr>
-        <th align=right nowrap>$shipped</th>
-        <td><input class="date" data-dojo-type="lsmb/DateTextBox" name=shippingdate id=shippingdate size=11 value=$form->{shippingdate}></td>
+        <th align="right" nowrap>$shipped</th>
+        <td><input class="date" data-dojo-type="lsmb/DateTextBox" name="shippingdate" id="shippingdate" size="11" value="$form->{shippingdate}"></td>
           </tr>
         </table>
       </td>
@@ -1878,13 +1878,13 @@ sub display_ship_receive {
 
     if ( $form->{type} eq "ship_order" ) {
         $column_data{ship} =
-          qq|<th class=listheading>| . $locale->text('Ship') . qq|</th>|;
+          qq|<th class="listheading">| . $locale->text('Ship') . qq|</th>|;
     }
     if ( $form->{type} eq "receive_order" ) {
         $column_data{ship} =
-          qq|<th class=listheading>| . $locale->text('Recd') . qq|</th>|;
+          qq|<th class="listheading">| . $locale->text('Recd') . qq|</th>|;
         $column_data{sku} =
-          qq|<th class=listheading>| . $locale->text('SKU') . qq|</th>|;
+          qq|<th class="listheading">| . $locale->text('SKU') . qq|</th>|;
         push @column_index, "sku";
     }
     push @column_index, qw(description qty ship unit bin serialnumber);
@@ -1892,27 +1892,27 @@ sub display_ship_receive {
     my $colspan = $#column_index + 1;
 
     $column_data{partnumber} =
-      qq|<th class=listheading nowrap>| . $locale->text('Number') . qq|</th>|;
+      qq|<th class="listheading" nowrap>| . $locale->text('Number') . qq|</th>|;
     $column_data{description} =
-        qq|<th class=listheading nowrap>|
+        qq|<th class="listheading" nowrap>|
       . $locale->text('Description')
       . qq|</th>|;
     $column_data{qty} =
-      qq|<th class=listheading nowrap>| . $locale->text('Qty') . qq|</th>|;
+      qq|<th class="listheading" nowrap>| . $locale->text('Qty') . qq|</th>|;
     $column_data{unit} =
-      qq|<th class=listheading nowrap>| . $locale->text('Unit') . qq|</th>|;
+      qq|<th class="listheading" nowrap>| . $locale->text('Unit') . qq|</th>|;
     $column_data{bin} =
-      qq|<th class=listheading nowrap>| . $locale->text('Bin') . qq|</th>|;
+      qq|<th class="listheading" nowrap>| . $locale->text('Bin') . qq|</th>|;
     $column_data{serialnumber} =
-        qq|<th class=listheading nowrap>|
+        qq|<th class="listheading" nowrap>|
       . $locale->text('Serial No.')
       . qq|</th>|;
 
     print qq|
   <tr>
     <td>
-      <table width=100%>
-    <tr class=listheading>|;
+      <table width="100%">
+    <tr class="listheading">|;
 
     for (@column_index) { print "\n$column_data{$_}" }
 
@@ -1934,29 +1934,29 @@ sub display_ship_receive {
         $description =~ s/\r?\n/<br>/g;
 
         $column_data{partnumber} =
-qq|<td>$form->{"partnumber_$i"}<input type=hidden name="partnumber_$i" value="$form->{"partnumber_$i"}"></td>|;
+qq|<td>$form->{"partnumber_$i"}<input type="hidden" name="partnumber_$i" value="$form->{"partnumber_$i"}"></td>|;
         $column_data{sku} =
-qq|<td>$form->{"sku_$i"}<input type=hidden name="sku_$i" value="$form->{"sku_$i"}"></td>|;
+qq|<td>$form->{"sku_$i"}<input type="hidden" name="sku_$i" value="$form->{"sku_$i"}"></td>|;
         $column_data{description} =
-qq|<td>$description<input type=hidden name="description_$i" value="$form->{"description_$i"}"></td>|;
+qq|<td>$description<input type="hidden" name="description_$i" value="$form->{"description_$i"}"></td>|;
         $column_data{qty} =
-            qq|<td align=right>|
+            qq|<td align="right">|
           . $form->format_amount( \%myconfig, $form->{"qty_$i"} )
-          . qq|<input type=hidden name="qty_$i" value="$form->{"qty_$i"}"></td>|;
+          . qq|<input type="hidden" name="qty_$i" value="$form->{"qty_$i"}"></td>|;
         $column_data{ship} =
-            qq|<td align=right><input data-dojo-type="dijit/form/TextBox" id="ship_$i" name="ship_$i" size=5 value="|
+            qq|<td align="right"><input data-dojo-type="dijit/form/TextBox" id="ship_$i" name="ship_$i" size="5" value="|
           . $form->format_amount( \%myconfig, $form->{"ship_$i"} )
           . qq|"></td>|;
         $column_data{unit} =
-qq|<td>$form->{"unit_$i"}<input type=hidden name="unit_$i" value="$form->{"unit_$i"}"></td>|;
+qq|<td>$form->{"unit_$i"}<input type="hidden" name="unit_$i" value="$form->{"unit_$i"}"></td>|;
         $column_data{bin} =
-qq|<td>$form->{"bin_$i"}<input type=hidden name="bin_$i" value="$form->{"bin_$i"}"></td>|;
+qq|<td>$form->{"bin_$i"}<input type="hidden" name="bin_$i" value="$form->{"bin_$i"}"></td>|;
 
         $column_data{serialnumber} =
-qq|<td><input data-dojo-type="dijit/form/TextBox" id="serialnumber_$i" name="serialnumber_$i" size=15 value="$form->{"serialnumber_$i"}"></td>|;
+qq|<td><input data-dojo-type="dijit/form/TextBox" id="serialnumber_$i" name="serialnumber_$i" size="15" value="$form->{"serialnumber_$i"}"></td>|;
 
         print qq|
-        <tr valign=top>|;
+        <tr valign="top">|;
 
         for (@column_index) { print "\n$column_data{$_}" }
 
@@ -1974,7 +1974,7 @@ qq|<td><input data-dojo-type="dijit/form/TextBox" id="serialnumber_$i" name="ser
     </td>
   </tr>
   <tr>
-    <td><hr size=3 noshade></td>
+    <td><hr size="3" noshade></td>
   </tr>
   <tr>
     <td>
@@ -2075,44 +2075,44 @@ sub search_transfer {
 
 <form method="post" data-dojo-type="lsmb/Form" action="$form->{script}">
 
-<table width=100%>
+<table width="100%">
   <tr>
-    <th class=listtop>$form->{title}</th>
+    <th class="listtop">$form->{title}</th>
   </tr>
   <tr height="5"></tr>
   <tr>
     <td>
       <table>
         <tr>
-          <th align=right nowrap>| . $locale->text('Transfer from') . qq|</th>
-          <td><select data-dojo-type="dijit/form/Select" name=fromwarehouse id=fromwarehouse>$form->{selectwarehouse}</select></td>
+          <th align="right" nowrap>| . $locale->text('Transfer from') . qq|</th>
+          <td><select data-dojo-type="dijit/form/Select" name="fromwarehouse" id="fromwarehouse">$form->{selectwarehouse}</select></td>
         </tr>
         <tr>
-          <th align=right nowrap>| . $locale->text('Transfer to') . qq|</th>
-          <td><select data-dojo-type="dijit/form/Select" name=towarehouse id=towarehouse>$form->{selectwarehouse}</select></td>
+          <th align="right" nowrap>| . $locale->text('Transfer to') . qq|</th>
+          <td><select data-dojo-type="dijit/form/Select" name="towarehouse" id="towarehouse">$form->{selectwarehouse}</select></td>
         </tr>
     <tr>
       <th align="right" nowrap="true">| . $locale->text('Part Number') . qq|</th>
-      <td><input data-dojo-type="dijit/form/TextBox" id=partnumber name=partnumber size=20></td>
+      <td><input data-dojo-type="dijit/form/TextBox" id="partnumber" name="partnumber" size="20"></td>
     </tr>
     <tr>
       <th align="right" nowrap="true">| . $locale->text('Description') . qq|</th>
-      <td><input data-dojo-type="dijit/form/TextBox" id=description name=description size=40></td>
+      <td><input data-dojo-type="dijit/form/TextBox" id="description" name="description" size="40"></td>
     </tr>
     <tr>
-      <th align=right nowrap>| . $locale->text('Group') . qq|</th>
-      <td><select data-dojo-type="dijit/form/Select" name=partsgroup id=partsgroup>$form->{selectpartsgroup}</select></td>
+      <th align="right" nowrap>| . $locale->text('Group') . qq|</th>
+      <td><select data-dojo-type="dijit/form/Select" name="partsgroup" id="partsgroup">$form->{selectpartsgroup}</select></td>
     </tr>
       </table>
     </td>
   </tr>
   <tr>
-    <td><hr size=3 noshade></td>
+    <td><hr size="3" noshade></td>
   </tr>
 </table>
 
 <br>
-<input type=hidden name=nextsub value=list_transfer>
+<input type="hidden" name="nextsub" value="list_transfer">
 
 <button data-dojo-type="dijit/form/Button" class="submit" type="submit" id="action-continue" name="__action" value="continue">|
       . $locale->text('Continue')
@@ -2164,27 +2164,27 @@ sub list_transfer {
       );
 
     $column_header{partnumber} =
-        qq|<th><a class=listheading href=$href&sort=partnumber>|
+        qq|<th><a class="listheading" href="$href&sort=partnumber">|
       . $locale->text('Part Number')
       . qq|</a></th>|;
     $column_header{description} =
-        qq|<th><a class=listheading href=$href&sort=description>|
+        qq|<th><a class="listheading" href="$href&sort=description">|
       . $locale->text('Description')
       . qq|</a></th>|;
     $column_header{partsgroup} =
-        qq|<th><a class=listheading href=$href&sort=partsgroup>|
+        qq|<th><a class="listheading" href="$href&sort=partsgroup">|
       . $locale->text('Group')
       . qq|</a></th>|;
     $column_header{fromwarehouse} =
-        qq|<th><a class=listheading href=$href&sort=warehouse>|
+        qq|<th><a class="listheading" href="$href&sort=warehouse">|
       . $locale->text('From')
       . qq|</a></th>|;
     $column_header{towarehouse} =
-      qq|<th class=listheading>| . $locale->text('To') . qq|</th>|;
+      qq|<th class="listheading">| . $locale->text('To') . qq|</th>|;
     $column_header{qty} =
-      qq|<th class=listheading>| . $locale->text('Qty') . qq|</a></th>|;
+      qq|<th class="listheading">| . $locale->text('Qty') . qq|</a></th>|;
     $column_header{transfer} =
-      qq|<th class=listheading>| . $locale->text('Transfer') . qq|</a></th>|;
+      qq|<th class="listheading">| . $locale->text('Transfer') . qq|</a></th>|;
 
     ( $warehouse, $warehouse_id ) = split /--/, $form->{fromwarehouse};
 
@@ -2222,11 +2222,11 @@ sub list_transfer {
 
 <form method="post" data-dojo-type="lsmb/Form" action="$form->{script}">
 
-<input type=hidden name=warehouse_id value=$warehouse_id>
+<input type="hidden" name="warehouse_id" value="$warehouse_id">
 
-<table width=100%>
+<table width="100%">
   <tr>
-    <th class=listtop>$form->{title}</th>
+    <th class="listtop">$form->{title}</th>
   </tr>
   <tr height="5"></tr>
   <tr>
@@ -2234,8 +2234,8 @@ sub list_transfer {
   </tr>
   <tr>
     <td>
-      <table width=100%>
-    <tr class=listheading>|;
+      <table width="100%">
+    <tr class="listheading">|;
 
     for (@column_index) { print "\n$column_header{$_}" }
 
@@ -2253,22 +2253,22 @@ sub list_transfer {
         $i++;
 
         $column_data{partnumber} =
-qq|<td><input type=hidden name="id_$i" value=$ref->{id}>$ref->{partnumber}</td>|;
+qq|<td><input type="hidden" name="id_$i" value="$ref->{id}">$ref->{partnumber}</td>|;
         $column_data{description} = "<td>$ref->{description}&nbsp;</td>";
         $column_data{partsgroup}  = "<td>$ref->{partsgroup}&nbsp;</td>";
         $column_data{fromwarehouse} =
-qq|<td><input type=hidden name="warehouse_id_$i" value="$ref->{warehouse_id}">$ref->{warehouse}&nbsp;</td>|;
+qq|<td><input type="hidden" name="warehouse_id_$i" value="$ref->{warehouse_id}">$ref->{warehouse}&nbsp;</td>|;
         $column_data{towarehouse} = qq|<td>$warehouse&nbsp;</td>|;
         $column_data{qty} =
-            qq|<td><input type=hidden name="qty_$i" value="$ref->{qty}">|
+            qq|<td><input type="hidden" name="qty_$i" value="$ref->{qty}">|
           . $form->format_amount( \%myconfig, $ref->{qty} )
           . qq|</td>|;
-        $column_data{transfer} = qq|<td><input data-dojo-type="dijit/form/TextBox" id="transfer_$i" name="transfer_$i" size=4></td>|;
+        $column_data{transfer} = qq|<td><input data-dojo-type="dijit/form/TextBox" id="transfer_$i" name="transfer_$i" size="4"></td>|;
 
         $j++;
         $j %= 2;
-        print "
-        <tr class=listrow$j>";
+        print qq|
+        <tr class="listrow$j">|;
 
         for (@column_index) { print "\n$column_data{$_}" }
 
@@ -2284,15 +2284,15 @@ qq|<td><input type=hidden name="warehouse_id_$i" value="$ref->{warehouse_id}">$r
   </tr>
 
   <tr>
-    <td><hr size=3 noshade></td>
+    <td><hr size="3" noshade></td>
   </tr>
 </table>
 
 <br>
 
-<input name=callback type=hidden value="$callback">
+<input name="callback" type="hidden" value="$callback">
 
-<input type=hidden name=rowcount value=$i>
+<input type="hidden" name="rowcount" value="$i">
 |;
 
     $form->{__action} = "transfer";
@@ -2444,24 +2444,24 @@ sub po_orderitems {
       qw(sku description partnumber leadtime fx lastcost curr required qty name);
 
     $column_header{sku} =
-      qq|<th class=listheading>| . $locale->text('SKU') . qq|</th>|;
+      qq|<th class="listheading">| . $locale->text('SKU') . qq|</th>|;
     $column_header{partnumber} =
-      qq|<th class=listheading>| . $locale->text('Part Number') . qq|</th>|;
+      qq|<th class="listheading">| . $locale->text('Part Number') . qq|</th>|;
     $column_header{description} =
-      qq|<th class=listheading>| . $locale->text('Description') . qq|</th>|;
+      qq|<th class="listheading">| . $locale->text('Description') . qq|</th>|;
     $column_header{name} =
-      qq|<th class=listheading>| . $locale->text('Vendor') . qq|</th>|;
+      qq|<th class="listheading">| . $locale->text('Vendor') . qq|</th>|;
     $column_header{qty} =
-      qq|<th class=listheading>| . $locale->text('Order') . qq|</th>|;
+      qq|<th class="listheading">| . $locale->text('Order') . qq|</th>|;
     $column_header{required} =
-      qq|<th class=listheading>| . $locale->text('Req') . qq|</th>|;
+      qq|<th class="listheading">| . $locale->text('Req') . qq|</th>|;
     $column_header{lastcost} =
-      qq|<th class=listheading>| . $locale->text('Cost') . qq|</th>|;
-    $column_header{fx} = qq|<th class=listheading>&nbsp;</th>|;
+      qq|<th class="listheading">| . $locale->text('Cost') . qq|</th>|;
+    $column_header{fx} = qq|<th class="listheading">&nbsp;</th>|;
     $column_header{leadtime} =
-      qq|<th class=listheading>| . $locale->text('Lead') . qq|</th>|;
+      qq|<th class="listheading">| . $locale->text('Lead') . qq|</th>|;
     $column_header{curr} =
-      qq|<th class=listheading>| . $locale->text('Curr') . qq|</th>|;
+      qq|<th class="listheading">| . $locale->text('Curr') . qq|</th>|;
 
     $form->{title} = $locale->text('Generate Purchase Orders');
 
@@ -2472,15 +2472,15 @@ sub po_orderitems {
 
 <form method="post" data-dojo-type="lsmb/Form" action="$form->{script}">
 
-<table width=100%>
+<table width="100%">
   <tr>
-    <th class=listtop>$form->{title}</th>
+    <th class="listtop">$form->{title}</th>
   </tr>
   <tr height="5"></tr>
   <tr>
     <td>
-      <table width=100%>
-    <tr class=listheading>|;
+      <table width="100%">
+    <tr class="listheading">|;
 
     for (@column_index) { print "\n$column_header{$_}" }
 
@@ -2495,11 +2495,11 @@ sub po_orderitems {
         }
 
         for (qw(required leadtime lastcost fx)) {
-            $column_data{$_} = qq|<td align=right>$form->{"${_}_$i"}</td>|;
+            $column_data{$_} = qq|<td align="right">$form->{"${_}_$i"}</td>|;
         }
 
         $column_data{qty} =
-qq|<td align=right><input data-dojo-type="dijit/form/TextBox" id="qty_$i" name="qty_$i" size="6" value="$form->{"qty_$i"}"></td>|;
+qq|<td align="right"><input data-dojo-type="dijit/form/TextBox" id="qty_$i" name="qty_$i" size="6" value="$form->{"qty_$i"}"></td>|;
 
         if ( $form->{"$form->{vc}_id_$i"} ) {
             $name = $form->{"$form->{vc}_$i"};
@@ -2509,7 +2509,7 @@ qq|<td align=right><input data-dojo-type="dijit/form/TextBox" id="qty_$i" name="
         }
         else {
             $column_data{name} =
-qq|<td><input name="ndx_$i" id="ndx_$i" class=checkbox type=checkbox data-dojo-type="dijit/form/CheckBox" value="1"></td>|;
+qq|<td><input name="ndx_$i" id="ndx_$i" class="checkbox" type="checkbox" data-dojo-type="dijit/form/CheckBox" value="1"></td>|;
         }
 
         $form->hide_form( map { "${_}_$i" }
@@ -2521,8 +2521,8 @@ qq|<td><input name="ndx_$i" id="ndx_$i" class=checkbox type=checkbox data-dojo-t
       BLANKROW:
         $j++;
         $j %= 2;
-        print "
-        <tr class=listrow$j>";
+        print qq|
+        <tr class="listrow$j">|;
 
         for (@column_index) { print "\n$column_data{$_}" }
 
@@ -2545,7 +2545,7 @@ qq|<td><input name="ndx_$i" id="ndx_$i" class=checkbox type=checkbox data-dojo-t
   </tr>
 
   <tr>
-    <td><hr size=3 noshade></td>
+    <td><hr size="3" noshade></td>
   </tr>
 </table>
 
@@ -2601,7 +2601,7 @@ sub select_vendor {
 
 <form method="post" data-dojo-type="lsmb/Form" action="$form->{script}">
 
-<b>| . $locale->text('Vendor') . qq|</b> <input data-dojo-type="dijit/form/TextBox" id=vendor name=vendor size=40>
+<b>| . $locale->text('Vendor') . qq|</b> <input data-dojo-type="dijit/form/TextBox" id="vendor" name="vendor" size="40">
 
 |;
 
