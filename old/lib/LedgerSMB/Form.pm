@@ -619,9 +619,7 @@ sub sort_order {
 
     # setup direction
     if ( $self->{direction} ) {
-
         if ( $self->{sort} eq $self->{oldsort} ) {
-
             if ( $self->{direction} eq 'ASC' ) {
                 $self->{direction} = "DESC";
             }
@@ -630,6 +628,9 @@ sub sort_order {
             }
         }
 
+        unless ( $self->{direction} =~ /^(ASC|DESC)$/ ) {
+            $self->{direction} = "ASC";
+        }
     }
     else {
 
