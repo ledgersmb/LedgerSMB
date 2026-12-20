@@ -36,6 +36,9 @@ default:
                   host: ${REMOTE_SERVER_ADDR}
                   driver: Auto
                   browser: ${BROWSER}
+                  # Uncomment the line below if you want to use the LiveView
+                  # feature in the Selenium Hub
+                  # headless: 0
                   extra_capabilities:
                     'goog:chromeOptions':
                       args: []
