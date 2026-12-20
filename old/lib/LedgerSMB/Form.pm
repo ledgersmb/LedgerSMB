@@ -612,7 +612,6 @@ columns returned.
 =cut
 
 sub sort_order {
-
     my ( $self, $columns, $ordinal ) = @_;
 
     $self = "" unless defined $self;
@@ -622,9 +621,7 @@ sub sort_order {
 
     # setup direction
     if ( $self->{direction} ) {
-
         if ( $self->{sort} eq $self->{oldsort} ) {
-
             if ( $self->{direction} eq 'ASC' ) {
                 $self->{direction} = "DESC";
             }
@@ -632,10 +629,11 @@ sub sort_order {
                 $self->{direction} = "ASC";
             }
         }
-
+        unless ( $self->{direction} =~ /^(ASC|DESC)$/ ) {
+            $self->{direction} = "ASC";
+        }
     }
     else {
-
         $self->{direction} = "ASC";
     }
 
