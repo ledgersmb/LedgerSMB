@@ -971,7 +971,7 @@ sub post_invoice {
 
                     $form->update_balance(
                         $dbh, "parts", "onhand",
-                        qq|id = $form->{"id_$i"}|,
+                        'id', $form->{"id_$i"},
                         $form->{"qty_$i"} * -1
                     ); # unless $form->{shipped};
             }
