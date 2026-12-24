@@ -1268,14 +1268,15 @@ sub is_allowed_role {
     return $access;
 }
 
-=item $form->update_balance($dbh, $table, $field, $where, $value);
+=item $form->update_balance($dbh, $table, $field, $where_name, $where_value, $value);
 
 B<WARNING>: This is a dangerous private function.  All apps calling it must be
 careful to avoid SQL injection issues.
 
 If $value is set, sets the value of $field in $table to the sum of the current
 stored value and $value.  In order to not annihilate the values in $table,
-$where must contain a WHERE clause that limits the UPDATE to a single row.
+$where_name names the condition column and $where_value is its required value.
+The condition must limit the UPDATE to a single row.
 
 =cut
 
@@ -1284,23 +1285,24 @@ sub update_balance {
     # This is a dangerous private function.  All apps calling it must
     # be careful to avoid SQL injection issues
 
-    my ( $self, $dbh, $table, $field, $where, $value ) = @_;
+    my ( $self, $dbh, $table, $field, $where_name, $where_value, $value ) = @_;
 
 
     $table = $dbh->quote_identifier($table);
     $field = $dbh->quote_identifier($field);
+    $where_name = $dbh->quote_identifier($where_name);
     # if we have a value, go do it
     if ($value) {
 
         # retrieve balance from table
-        my $query = "SELECT $field FROM $table WHERE $where FOR UPDATE";
-        my ($balance) = $dbh->selectrow_array($query);
-
-        $balance = $dbh->quote($balance + $value);
+        my $query = "SELECT $field FROM $table WHERE $where_name = ? FOR UPDATE";
+        my ($balance) = $dbh->selectrow_array($query, undef, $where_value);
 
         # update balance
-        $query = "UPDATE $table SET $field = $balance WHERE $where";
-        $dbh->do($query) || $self->dberror($query);
+        $query = "UPDATE $table SET $field = ? WHERE $where_name = ?";
+
+        $balance += $value;
+        $dbh->do($query, undef, $balance, $where_value) || $self->dberror($query);
     }
 }
 

@@ -531,7 +531,7 @@ sub delete {
     if ( $form->{type} =~ /_order$/ ) {
         $ml = ( $form->{type} eq 'purchase_order' ) ? -1 : 1;
         while ( my ( $id, $ship, $inv, $assembly ) = $sth->fetchrow_array ) {
-            $form->update_balance( $dbh, "parts", "onhand", "id = $id",
+            $form->update_balance( $dbh, "parts", "onhand", 'id', $id,
                 $ship * $ml )
               if ( $inv || $assembly );
         }
@@ -1544,7 +1544,7 @@ sub save_inventory {
             # instead. --CT
             # $form->update_balance(
             #    $dbh, "parts", "onhand",
-            #    qq|id = $form->{"id_$i"}|,
+            #    'id', $form->{"id_$i"},
             #    $form->{"ship_$i"} * $ml
             # );
 
@@ -1594,7 +1594,7 @@ sub adj_onhand {
             # adjust onhand in parts table
             $form->update_balance(
                 $dbh, "parts", "onhand",
-                qq|id = $ref->{parts_id}|,
+                'id', $ref->{parts_id},
                 $ref->{ship} * $ml
             );
         }
@@ -1639,7 +1639,7 @@ sub adj_inventory {
 
                 $form->update_balance(
                     $dbh, "inventory", "qty",
-                    qq|$oid{$myconfig->{dbdriver}} | . qq|= $inv->{oid}|,
+                    $oid{$myconfig->{dbdriver}}, $inv->{oid},
                     $qty * -1 * $ml
                 );
                 $ship -= $qty;

@@ -562,7 +562,7 @@ sub allocate_projectitems {
     for my $i ( 1 .. $form->{rowcount} ) {
         for ( split / /, $form->{"jcitems_$i"} ) {
             my ( $id, $qty ) = split /:/, $_;
-            $form->update_balance( $dbh, 'jcitems', 'allocated', "id = $id",
+            $form->update_balance( $dbh, 'jcitems', 'allocated', 'id', $id,
                 $qty );
         }
     }
