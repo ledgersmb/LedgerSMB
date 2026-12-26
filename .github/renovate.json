@@ -7,21 +7,13 @@
     },
     "baseBranchPatterns": [
         "master",
-        "1.13",
-        "1.12"
+        "1.13"
     ],
     "cpanfile": {
         "enabled": false
     },
     "minimumReleaseAge": "3 days",
     "packageRules": [
-        {
-            "matchPackageNames": [ "selenium/*" ],
-            "matchBaseBranches": [
-                "1.12"
-            ],
-            "allowedVersions": "<4"
-        },
         {
             "matchManagers": [
                 "github-actions"
@@ -33,7 +25,6 @@
         },
         {
             "matchBaseBranches": [
-                "1.12",
                 "1.13"
             ],
             "matchPackageNames": [ "babel*", "@babel/*" ],
@@ -47,7 +38,6 @@
         },
         {
             "matchBaseBranches": [
-                "1.12",
                 "1.13"
             ],
             "matchPackageNames": [ "eslint", "@eslint/*" ],
@@ -87,7 +77,6 @@
         },
         {
             "matchBaseBranches": [
-                "1.12",
                 "1.13"
             ],
             "matchPackageNames": [ "pinia" ],
@@ -95,7 +84,6 @@
         },
         {
             "matchBaseBranches": [
-                "1.12",
                 "1.13"
             ],
             "matchPackageNames": [ "@pinia/testing" ],
@@ -103,18 +91,10 @@
         },
         {
             "matchBaseBranches": [
-                "1.12",
                 "1.13"
             ],
             "matchPackageNames": [ "msw" ],
             "allowedVersions": "<3"
-        },
-        {
-            "matchBaseBranches": [
-                "1.12"
-            ],
-            "matchPackageNames": [ "openapi-merge-cli" ],
-            "allowedVersions": "<2"
         }
     ],
     "timezone": "Etc/Greenwich",
