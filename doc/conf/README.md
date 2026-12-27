@@ -40,6 +40,7 @@ unless the location is overridden with an environment variable.
 
 ## Other Files
 
+* `texlive-hardening.md`
+Hardening guide for TeX Live and LaTeX template rendering
 * `README.md`
 This readme file of course ;-)
-
