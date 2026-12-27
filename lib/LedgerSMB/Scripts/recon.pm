@@ -17,7 +17,7 @@ interfacing with the Core Logic and database layers.
 use strict;
 use warnings;
 
-use HTTP::Status qw( HTTP_BAD_REQUEST );
+use HTTP::Status qw( HTTP_BAD_REQUEST HTTP_FORBIDDEN );
 use Log::Any qw($log);
 use Workflow::Context;
 
@@ -413,6 +413,13 @@ the uncorrected entries.
 
 sub approve {
     my ($request) = @_;
+    return [ HTTP_FORBIDDEN,
+             [ 'Content-Type' => 'text/plain; charset=utf-8' ],
+             [ q{Access denied} ]
+        ] if ! $request->is_allowed_role(
+            { allowed_roles => ['reconciliation_approve'] }
+        );
+
     if (!$request->close_form){
         return get_results($request);
     }
