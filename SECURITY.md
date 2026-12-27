@@ -30,7 +30,19 @@ Please avoid including actual customer data, financial records, passwords, authe
 
 If you cannot submit a report through the security reporting page, use the contact information published on the official LedgerSMB website to request an alternative reporting method.
 
-## 2. Scope
+## 2. CVE Assignment and Coordination
+
+LedgerSMB works with the **CPAN Security Group (CPANSec)** for the assignment and coordination of Common Vulnerabilities and Exposures (CVE) identifiers.
+
+CPANSec is an officially recognized **CVE Numbering Authority (CNA)** within the CVE Program, with responsibility for vulnerabilities within its defined Perl and CPAN ecosystem scope.
+
+Security researchers, third-party organizations, distributors, and other parties seeking a CVE identifier for a vulnerability affecting LedgerSMB are encouraged to coordinate with the LedgerSMB maintainers.
+
+LedgerSMB requests that third parties coordinate with the project maintainers before publicly disclosing vulnerabilities or requesting CVE identifiers. This coordination helps ensure that vulnerability reports are properly investigated, that affected versions are identified, and that remediation and disclosure can be coordinated.
+
+CPANSec is the designated CVE coordination authority for Perl and CPAN ecosystem vulnerabilities affecting LedgerSMB where those vulnerabilities fall within CPANSec's CNA scope. Vulnerabilities outside that scope may require coordination with another appropriate CNA.
+
+## 3. Scope
 
 This policy covers security vulnerabilities in the official LedgerSMB project, including:
 
@@ -48,7 +60,7 @@ https://github.com/ledgersmb/LedgerSMB
 
 Other repositories and third-party integrations are outside the direct scope of this policy unless explicitly maintained as part of the LedgerSMB project.
 
-## 3. Types of Vulnerabilities
+## 4. Types of Vulnerabilities
 
 The LedgerSMB project is particularly interested in reports involving:
 
@@ -68,7 +80,7 @@ The LedgerSMB project is particularly interested in reports involving:
 
 The project also welcomes reports of security weaknesses that do not fit neatly into these categories.
 
-## 4. Responsible Disclosure
+## 5. Responsible Disclosure
 
 The LedgerSMB project requests that security researchers:
 
@@ -81,7 +93,7 @@ The LedgerSMB project requests that security researchers:
 
 The project recognizes that responsible security research benefits the entire LedgerSMB community and appreciates the cooperation of researchers in protecting its users.
 
-## 5. Vulnerability Handling
+## 6. Vulnerability Handling
 
 Upon receiving a vulnerability report, the LedgerSMB project will make reasonable efforts to:
 
@@ -97,7 +109,7 @@ The project will make reasonable efforts to keep the reporter informed about the
 
 Response and remediation times will depend on the severity, complexity, reproducibility, and resources available to the project. No fixed response or remediation timeframe is guaranteed.
 
-## 6. Security Updates and Disclosure
+## 7. Security Updates and Disclosure
 
 When a vulnerability is confirmed and corrected, the project may publish:
 
@@ -112,7 +124,7 @@ Security fixes may be incorporated into development and maintenance branches as 
 
 Users and administrators are encouraged to monitor official LedgerSMB announcements and security advisories and to apply security updates promptly.
 
-## 7. Supported Versions
+## 8. Supported Versions
 
 Security fixes will generally be prioritized for versions and branches that are actively maintained by the LedgerSMB project.
 
@@ -122,7 +134,7 @@ Unsupported versions, which are versions the project marks as "end-of-life", may
 
 Commercial vendors that support LedgerSMB may offer extended support and/or security fixes for "end-of-life" versions and should be contacted directly.
 
-## 8. Security Considerations for Deployments
+## 9. Security Considerations for Deployments
 
 LedgerSMB administrators are responsible for securing their installations and the underlying infrastructure.
 
@@ -140,13 +152,13 @@ At a minimum, production deployments should:
 
 Additional deployment and configuration guidance is available through the official LedgerSMB documentation.
 
-## 9. Recognition
+## 10. Recognition
 
 The LedgerSMB project appreciates the efforts of security researchers and community members who responsibly report vulnerabilities.
 
 With the reporter's permission, the project may acknowledge their contribution in the relevant security advisory or release information.
 
-## 10. Policy Changes
+## 11. Policy Changes
 
 This security policy may be updated as the LedgerSMB project evolves.
 
