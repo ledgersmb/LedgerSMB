@@ -118,7 +118,9 @@ Security fixes will generally be prioritized for versions and branches that are 
 
 Users should run a currently maintained LedgerSMB release and keep their installations and associated dependencies up to date.
 
-Older or unsupported versions may contain vulnerabilities that have been corrected in later releases. The project cannot guarantee that security fixes will be made available for unsupported versions.
+Unsupported versions, which are versions the project marks as "end-of-life", may contain vulnerabilities that have been corrected in later releases. The project cannot guarantee that security fixes will be made available for unsupported versions.
+
+Commercial vendors that support LedgerSMB may offer extended support and/or security fixes for "end-of-life" versions and should be contacted directly.
 
 ## 8. Security Considerations for Deployments
 
