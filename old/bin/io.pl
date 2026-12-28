@@ -1058,13 +1058,14 @@ sub print {
     if ( $form->{media} !~ /(screen|email)/ ) {
         $form->error( $locale->text('Select txt, postscript or PDF!') )
           if ( $form->{format} !~ /(txt|postscript|pdf)/ );
+
+        $old_form = LedgerSMB::Form->new;
+        for ( keys %$form ) { $old_form->{$_} = $form->{$_} }
+        $old_form->{rowcount}++;
     }
 
-    $old_form = Form->new;
-        for ( keys %$form ) { $old_form->{$_} = $form->{$_} }
-
     $form->{rowcount}++;
-    &print_form;
+    &print_form($old_form);
 }
 
 my %copy_settings = (
@@ -1470,7 +1471,7 @@ sub print_form {
                                             method => $form->{media});
 
     # if we got back here restore the previous form
-    if ( %$old_form ) {
+    if ( $old_form && %$old_form ) {
 
         $old_form->{"${inv}number"} = $form->{"${inv}number"};
 
@@ -1489,6 +1490,8 @@ sub print_form {
                   $form->parse_amount( \%myconfig, $form->{"${_}_$i"} );
             }
         }
+
+        delete @{$form}{qw(acc_trans invoice_details order_details)};
 
         edit();
     }
