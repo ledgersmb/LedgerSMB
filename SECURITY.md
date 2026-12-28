@@ -156,7 +156,7 @@ Additional deployment and configuration guidance is available through the offici
 
 The LedgerSMB project appreciates the efforts of security researchers and community members who responsibly report vulnerabilities.
 
-With the reporter's permission, the project may acknowledge their contribution in the relevant security advisory or release information.
+Unless the reporter requests otherwise, the project intends to acknowledge the reporter for all initial, non duplicate, complete contributions and any significant additional contributions in the relevant security advisory or release information.
 
 ## 11. Policy Changes
 
