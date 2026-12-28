@@ -648,7 +648,7 @@ jobs:
         if: github.event.repository.name == 'LedgerSMB' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && steps.pr_trigger.outputs.MUST_TRIGGER
         env:
           GH_TOKEN: ${{ secrets.KICK_DEV_IMG_BUILD_TOKEN }}
-          TARGET_REPO: ${{ github.repository_owner }}/ledgersmb-dev-docker
+          TARGET_REPO: ${{ github.repository_owner }}-devel/ledgersmb-dev-docker
           REF: ${{ github.ref }}
           SHA: ${{ github.sha }}
         run: |
