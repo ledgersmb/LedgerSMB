@@ -404,7 +404,7 @@ jobs:
 
           - perl: "5.40"
             postgres: "16"
-            BROWSER: "chrome"
+            BROWSER: "firefox"
             DB_TESTING: 1
             JOB_COUNT: 5
 
@@ -417,7 +417,7 @@ jobs:
 
           - perl: "5.44"
             postgres: "17"
-            BROWSER: "firefox"
+            BROWSER: "chrome"
             JOB_COUNT: 3
             COVERAGE: 1
 
