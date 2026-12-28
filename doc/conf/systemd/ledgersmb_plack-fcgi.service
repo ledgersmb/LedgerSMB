@@ -15,6 +15,11 @@ WorkingDirectory=WORKING_DIR
 #Environment=PERL5LIB=/path/to/local-lib/lib/perl5
 Environment=PLACK_ENV=deployment
 
+# Restrict TeX Live template rendering (see doc/conf/texlive-hardening.md)
+Environment=shell_escape=f
+Environment=openin_any=p
+Environment=openout_any=p
+
 # Be sure to set a user and group below
 # which don't have write access to the directories
 # holding the LedgerSMB sources
