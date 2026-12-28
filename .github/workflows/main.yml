@@ -645,10 +645,24 @@ jobs:
           fi
 
       - name: Repository Dispatch to the Development image
-        uses: peter-evans/repository-dispatch@v4
-        with:
-          token: ${{ secrets.KICK_DEV_IMG_BUILD_TOKEN }}
-          repository: ${{ github.repository_owner }}-devel/ledgersmb-dev-docker
-          event-type: master-updated
-          client-payload: '{"ref": "${{ github.ref }}", "sha": "${{ github.sha }}"}'
-        if: steps.pr_trigger.outputs.MUST_TRIGGER
+        if: github.event.repository.name == 'LedgerSMB' && steps.pr_trigger.outputs.MUST_TRIGGER
+        env:
+          GH_TOKEN: ${{ secrets.KICK_DEV_IMG_BUILD_TOKEN }}
+          TARGET_REPO: ${{ github.repository_owner }}/ledgersmb-dev-docker
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+        run: |
+          jq -n \
+            --arg event_type "master-updated" \
+            --arg ref "$REF" \
+            --arg sha "$SHA" \
+            '{event_type: $event_type, client_payload: {ref: $ref, sha: $sha}}' |
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --url "https://api.github.com/repos/$TARGET_REPO/dispatches" \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --header "Content-Type: application/json" \
+            --data-binary @-
+
