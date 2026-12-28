@@ -144,7 +144,7 @@ jobs:
         include:
           - perl: "5.38"
             JOB_COUNT: 5
-            COVERAGE: 1
+            COVERAGE: ${{ vars.COVERAGE_ENABLED }}
 
           - perl: "5.36"
             JOB_COUNT: 5
@@ -267,7 +267,7 @@ jobs:
           - postgres: "15"
             perl: "5.38"
             JOB_COUNT: 5
-            COVERAGE: 1
+            COVERAGE: ${{ vars.COVERAGE_ENABLED }}
 
     env:
       LSMB_BASE_URL: http://lsmb:5000
@@ -397,7 +397,7 @@ jobs:
           - perl: "5.38"
             postgres: "14"
             BROWSER: "chrome"
-            COVERAGE: 1
+            COVERAGE: ${{ vars.COVERAGE_ENABLED }}
             JOB_COUNT: 3
 
           - perl: "5.36"
@@ -572,6 +572,7 @@ jobs:
         if: always()
 
   close-parallel-coverage:
+    if: ${{ vars.COVERAGE_ENABLED }}
     runs-on: ubuntu-latest
     needs: [ test-pure-perl, test-remainder, test-webservices ]
     steps:
