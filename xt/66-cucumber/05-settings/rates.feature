@@ -27,10 +27,11 @@ Scenario: Add an exchange rate
   When I navigate the menu and select the item at "System > Currency > Edit rates"
   Then I should see the Edit rates screen
    And I expect the report to contain 2 rows
-  When I select "EUR" from the drop down "Currency"
-   And I select "Default rate" from the drop down "Rate type"
+# this looks in reverse order. It is: to make testing stable(r)
+  When I enter "1.2" into "Rate"
    And I enter "2020-02-01" into "Valid from"
-   And I enter "1.2" into "Rate"
+   And I select "Default rate" from the drop down "Rate type"
+   And I select "EUR" from the drop down "Currency"
    And I update the form
   Then I should see the Edit rates screen
    And I expect the report to contain 3 rows
@@ -43,10 +44,11 @@ Scenario: Update an exchange rate
   Then I should see the Edit rates screen
    And I should see the title "Available exchange rates"
    And I expect the report to contain 2 rows
-  When I select "EUR" from the drop down "Currency"
-   And I select "Default rate" from the drop down "Rate type"
+# this looks in reverse order. It is: to make testing stable(r)
+  When I enter "1.2" into "Rate"
    And I enter "2020-01-01" into "Valid from"
-   And I enter "1.2" into "Rate"
+   And I select "Default rate" from the drop down "Rate type"
+   And I select "EUR" from the drop down "Currency"
    And I update the form
   Then I should see the Edit rates screen
    And I expect the report to contain 2 rows
