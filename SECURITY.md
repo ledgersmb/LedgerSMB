@@ -109,7 +109,47 @@ The project will make reasonable efforts to keep the reporter informed about the
 
 Response and remediation times will depend on the severity, complexity, reproducibility, and resources available to the project. No fixed response or remediation timeframe is guaranteed.
 
-## 7. Security Updates and Disclosure
+## 7. Rejected Security Vulnerability Reports
+
+Not every report submitted as a security vulnerability necessarily represents an actual security vulnerability in LedgerSMB.
+
+The LedgerSMB security team reserves the right to reject reports that, following reasonable investigation, are determined to be invalid, inapplicable, or otherwise do not constitute an actionable security vulnerability.
+
+Reasons for rejection may include, but are not limited to:
+
+- The reported behavior does not exist in the LedgerSMB source code.
+- The report is based on an incorrect understanding of LedgerSMB functionality or architecture.
+- The reported condition cannot be reached or exploited under the circumstances described.
+- The reported behavior does not result in a demonstrable security impact.
+- The behavior is intentional and does not violate an established security requirement.
+- The report concerns functionality or versions outside the scope of the LedgerSMB project.
+- The report duplicates an already documented vulnerability.
+
+A report that lacks sufficient information to establish the existence or absence of a vulnerability will not automatically be rejected. The reporter may be asked to provide additional information, including reproduction steps, proof of concept, or further technical details.
+
+### Rejection Decisions
+
+All rejection decisions must be supported by a documented technical assessment explaining why the reported condition does not constitute an actionable security vulnerability.
+
+Reports that are rejected will normally be published in sanitized form after the investigation and disposition have been finalized.
+
+The reporter will be notified of the decision and provided with an explanation of the technical grounds for rejection.
+
+### Challenging a Rejection
+
+A reporter who disagrees with a rejection may request reconsideration by providing additional technical evidence or explaining why the original assessment is incorrect.
+
+LedgerSMB will reconsider the report when substantive new information is provided.
+
+Where a disagreement cannot be resolved, LedgerSMB may request assistance from the CPAN Security Group (CPANSec) for an independent assessment.
+
+### CVE Coordination
+
+The rejection of a vulnerability report by LedgerSMB does not, by itself, determine the disposition of a CVE record or prevent a reporter from pursuing the matter through the applicable CVE Program processes.
+
+Any CVE record already published must be handled in accordance with the CVE Program's applicable correction, rejection, and dispute-resolution procedures.
+
+## 8. Security Updates and Disclosure
 
 When a vulnerability is confirmed and corrected, the project may publish:
 
@@ -124,7 +164,7 @@ Security fixes may be incorporated into development and maintenance branches as 
 
 Users and administrators are encouraged to monitor official LedgerSMB announcements and security advisories and to apply security updates promptly.
 
-## 8. Supported Versions
+## 9. Supported Versions
 
 Security fixes will generally be prioritized for versions and branches that are actively maintained by the LedgerSMB project.
 
@@ -134,7 +174,7 @@ Unsupported versions, which are versions the project marks as "end-of-life", may
 
 Commercial vendors that support LedgerSMB may offer extended support and/or security fixes for "end-of-life" versions and should be contacted directly.
 
-## 9. Security Considerations for Deployments
+## 10. Security Considerations for Deployments
 
 LedgerSMB administrators are responsible for securing their installations and the underlying infrastructure.
 
@@ -152,13 +192,13 @@ At a minimum, production deployments should:
 
 Additional deployment and configuration guidance is available through the official LedgerSMB documentation.
 
-## 10. Recognition
+## 11. Recognition
 
 The LedgerSMB project appreciates the efforts of security researchers and community members who responsibly report vulnerabilities.
 
 Unless the reporter requests otherwise, the project intends to acknowledge the reporter for all initial, non duplicate, complete contributions and any significant additional contributions in the relevant security advisory or release information.
 
-## 11. Policy Changes
+## 12. Policy Changes
 
 This security policy may be updated as the LedgerSMB project evolves.
 
