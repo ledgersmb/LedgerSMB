@@ -172,9 +172,9 @@ sub save {
 
     if ( $form->{id} ) {
 
-        $query = qq|SELECT id FROM oe WHERE id = $form->{id}|;
+        $query = qq|SELECT id FROM oe WHERE id = ?|;
 
-        if ( $dbh->selectrow_array($query) ) {
+        if ( $dbh->selectrow_array($query, {}, $form->{id}) ) {
 
             $query = qq|DELETE FROM orderitems WHERE trans_id = ?|;
             $sth   = $dbh->prepare($query);
