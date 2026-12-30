@@ -1040,6 +1040,7 @@ SELECT lsmb__grant_perms('reconciliation_approve', 'file_reconciliation', ptype)
 
 SELECT lsmb__grant_exec('reconciliation_approve', 'reconciliation__reject_set(in_report_id int)');
 SELECT lsmb__grant_exec('reconciliation_approve', 'reconciliation__delete_unapproved(in_report_id int)');
+SELECT lsmb__grant_exec('reconciliation_approve', 'reconciliation__report_approve(in_report_id int)');
 -- Granting execute permission to public because everyone has an ability to
 -- delete their own reconciliation reports provided they have not been
 -- submitted.  --CT

@@ -351,6 +351,9 @@ CREATE OR REPLACE FUNCTION reconciliation__report_approve (in_report_id INT) ret
 
 $$ language 'plpgsql' security definer;
 
+REVOKE EXECUTE ON FUNCTION reconciliation__report_approve(in_report_id INT)
+FROM PUBLIC;
+
 COMMENT ON  FUNCTION reconciliation__report_approve (in_report_id INT) IS
 $$Marks the report approved and marks all cleared transactions in it cleared.$$;
 
