@@ -198,6 +198,8 @@ The LedgerSMB project appreciates the efforts of security researchers and commun
 
 Unless the reporter requests otherwise, the project intends to acknowledge the reporter for all initial, non duplicate, complete contributions and any significant additional contributions in the relevant security advisory or release information.
 
+The largely un-funded, free and open source LedgerSMB project does not have the resources to fund or pay for any vulnerability research, rewards or solutions. We expect security researchers and other providers to fund their own efforts in the spirit of the free and open source community.
+
 ## 12. Policy Changes
 
 This security policy may be updated as the LedgerSMB project evolves.
