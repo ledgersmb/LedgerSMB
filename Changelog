@@ -3,15 +3,19 @@
 Changelog for 1.13 Series
 Released 2025-10-04
 
-Changelog for 1.13.10 (to be released)
-- Fix HTTP 500 error when printing in old-code screens (#10071)
-- Fix Cash-to-Receipt layout in demo LaTeX template (#9981)
-- Fix HTML attribute quoting (#10043)
-- Harden old-code transaction searches against future SQL injection (#10051)
-- Fix eligible-bugs link on Home screen (#9969)
-- Fix Transifex link on Home screen (#9966)
-- Harden systemd units and document TeX Live restrictions (#10060)
-- Avoid legacy modules outside LedgerSMB namespace (#10037)
+Changelog for 1.13.10
+* CVE-2026-156261: Cross-site request forgery bypass in setup.pl
+* CVE-2026-155943: SQL injection in translation interface sort order
+* CVE-2026-162514: SQL injection in OE::save()
+* CVE-2026-160644: Bank reconciliation approval role bypass
+* Fix HTTP 500 error when printing in old-code screens (#10071)
+* Fix Cash-to-Receipt layout in demo LaTeX template (#9981)
+* Fix HTML attribute quoting (#10043)
+* Harden old-code transaction searches against future SQL injection (#10051)
+* Fix eligible-bugs link on Home screen (#9969)
+* Fix Transifex link on Home screen (#9966)
+* Harden systemd units and document TeX Live restrictions (#10060)
+* Avoid legacy modules outside LedgerSMB namespace (#10037)
 
 
 Changelog for 1.13.9
