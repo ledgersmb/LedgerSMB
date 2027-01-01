@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LedgerSMB 1.13.10-dev\n"
 "Report-Msgid-Bugs-To: devel@lists.ledgersmb.org\n"
-"POT-Creation-Date: 2026-11-05 22:14+0000\n"
+"POT-Creation-Date: 2027-01-01 21:39+0000\n"
 "Last-Translator: Mikael Arhelger <mikaelarhelger@gmail.com>, 2025\n"
 "Language-Team: German (Switzerland) (https://app.transifex.com/ledgersmb/"
 "teams/58325/de_CH/)\n"
@@ -177,7 +177,7 @@ msgid "Abandonment"
 msgstr "Verzicht"
 
 #: lib/LedgerSMB.pm:537 lib/LedgerSMB.pm:538
-#: lib/LedgerSMB/Scripts/configuration.pm:363
+#: lib/LedgerSMB/Scripts/configuration.pm:364
 msgid "Access Denied"
 msgstr "Zugriff verweigert"
 
@@ -188,7 +188,7 @@ msgstr "Zugriff verweigert: Falscher Benutzername oder Passwort"
 #: lib/LedgerSMB/Report/Invoices/Outstanding.pm:226
 #: lib/LedgerSMB/Report/Reconciliation/Summary.pm:135
 #: lib/LedgerSMB/Report/Reconciliation/Summary.pm:184
-#: lib/LedgerSMB/Scripts/report_aging.pm:149 old/bin/aa.pl:733 old/bin/aa.pl:814
+#: lib/LedgerSMB/Scripts/report_aging.pm:150 old/bin/aa.pl:733 old/bin/aa.pl:814
 #: old/bin/aa.pl:988 old/bin/ic.pl:1094 old/bin/ir.pl:409 old/bin/ir.pl:816
 #: old/bin/is.pl:467 old/bin/is.pl:931 old/bin/oe.pl:478
 #: t/data/04-complex_template.html:27 templates/demo/invoice.html:193
@@ -234,7 +234,7 @@ msgstr "Kontoname"
 #: lib/LedgerSMB/Report/Taxform/Details.pm:89
 #: lib/LedgerSMB/Report/Taxform/Summary.pm:89
 #: lib/LedgerSMB/Report/Trial_Balance.pm:146
-#: lib/LedgerSMB/Scripts/payment.pm:180 old/bin/ic.pl:1654 old/bin/ic.pl:997
+#: lib/LedgerSMB/Scripts/payment.pm:181 old/bin/ic.pl:1654 old/bin/ic.pl:997
 #: t/data/04-complex_template.html:558 UI/accounts/edit.html:39
 #: UI/accounts/edit.html:128 UI/Contact/divs/bank_act.html:26
 #: UI/Contact/divs/bank_act.html:75 UI/payments/use_overpayment2.html:121
@@ -243,7 +243,7 @@ msgstr "Kontoname"
 msgid "Account Number"
 msgstr "Kontonummer"
 
-#: lib/LedgerSMB/Scripts/payment.pm:185
+#: lib/LedgerSMB/Scripts/payment.pm:186
 msgid "Account Title"
 msgstr "Kontobezeichnung"
 
@@ -253,7 +253,7 @@ msgstr "Kontobezeichnung"
 msgid "Account Type"
 msgstr "Kontotyp"
 
-#: old/bin/gl.pl:665 old/lib/LedgerSMB/GL.pm:233
+#: old/bin/gl.pl:665 old/lib/LedgerSMB/GL.pm:234
 msgid "Account [_1] not found"
 msgstr "Konto [_1] nicht gefunden"
 
@@ -311,7 +311,7 @@ msgstr "Rückstellung"
 msgid "Accrual Basis:"
 msgstr "Periodenabgrenzung:"
 
-#: lib/LedgerSMB/Scripts/asset.pm:1008
+#: lib/LedgerSMB/Scripts/asset.pm:1009
 msgid "Accum. Depreciation"
 msgstr "Summierte Abschreibungen"
 
@@ -334,7 +334,7 @@ msgstr "Aktiv"
 msgid "Active On"
 msgstr "Aktiv auf"
 
-#: lib/LedgerSMB/Scripts/admin.pm:141
+#: lib/LedgerSMB/Scripts/admin.pm:142
 msgid "Active Sessions"
 msgstr "Aktive Sitzungen"
 
@@ -365,11 +365,11 @@ msgstr "Ausgangsbuchung erfassen"
 msgid "Add Assembly"
 msgstr "Erzeugnis erfassen"
 
-#: lib/LedgerSMB/Scripts/asset.pm:213
+#: lib/LedgerSMB/Scripts/asset.pm:214
 msgid "Add Asset"
 msgstr "Anlage hinzufügen"
 
-#: lib/LedgerSMB/Scripts/asset.pm:65
+#: lib/LedgerSMB/Scripts/asset.pm:66
 msgid "Add Asset Class"
 msgstr "Anlagenklasse hinzufügen"
 
@@ -486,7 +486,7 @@ msgstr "Steuererklärung hinzufügen"
 msgid "Add Timecard"
 msgstr "Zeitkarte hinzufügen"
 
-#: old/bin/io.pl:1753
+#: old/bin/io.pl:1756
 msgid "Add To List"
 msgstr "Zur Liste hinzufügen"
 
@@ -539,7 +539,7 @@ msgstr "Hinzufügen/Aktualisieren"
 msgid "Added"
 msgstr "Hinzugefügt"
 
-#: lib/LedgerSMB/Scripts/business_unit.pm:179
+#: lib/LedgerSMB/Scripts/business_unit.pm:180
 msgid "Added id [_1]"
 msgstr "id [_1] hinzugefügt"
 
@@ -547,7 +547,7 @@ msgstr "id [_1] hinzugefügt"
 msgid "Adding"
 msgstr "Hinzufügen"
 
-#: old/bin/aa.pl:738 old/bin/arap.pl:169 old/bin/ic.pl:1657 old/bin/io.pl:1576
+#: old/bin/aa.pl:738 old/bin/arap.pl:169 old/bin/ic.pl:1657 old/bin/io.pl:1579
 #: old/bin/ir.pl:419 old/bin/is.pl:477 old/bin/oe.pl:483 old/bin/pe.pl:449
 #: UI/Contact/divs/address.html:85 UI/Contact/divs/address.html:124
 #: UI/Contact/divs/address.html:127 UI/Reports/filters/contact_search.html:50
@@ -580,7 +580,7 @@ msgstr "Anp"
 msgid "Adjusted"
 msgstr "Justiert"
 
-#: lib/LedgerSMB/Scripts/asset.pm:1014
+#: lib/LedgerSMB/Scripts/asset.pm:1015
 msgid "Adjusted Basis"
 msgstr "Angepasste Basis"
 
@@ -682,7 +682,7 @@ msgid "Amount Budgeted"
 msgstr "budgetierter Betrag"
 
 #: lib/LedgerSMB/Report/Invoices/Outstanding.pm:255
-#: lib/LedgerSMB/Scripts/payment.pm:948 lib/LedgerSMB/Scripts/payment.pm:953
+#: lib/LedgerSMB/Scripts/payment.pm:949 lib/LedgerSMB/Scripts/payment.pm:954
 #: templates/demo/check_base.tex:67
 #: UI/Reports/filters/invoice_outstanding.html:240
 #: UI/Reports/filters/invoice_search.html:387
@@ -745,15 +745,15 @@ msgstr "Jede"
 msgid "Applied"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/payment.pm:1384
+#: lib/LedgerSMB/Scripts/payment.pm:1385
 msgid "Applied discount"
 msgstr "Discount angerechnet"
 
-#: lib/LedgerSMB/Scripts/payment.pm:2050
+#: lib/LedgerSMB/Scripts/payment.pm:2051
 msgid "Applied discount by an overpayment"
 msgstr "Angewandter Nachlass aus Ãœberzahlung"
 
-#: lib/LedgerSMB/Scripts/payment.pm:946
+#: lib/LedgerSMB/Scripts/payment.pm:947
 msgid "Apply Disc"
 msgstr "Discount anrechnen"
 
@@ -763,9 +763,9 @@ msgstr "Freigabestatus"
 
 #: lib/LedgerSMB/Report/Inventory/Adj_Details.pm:125
 #: lib/LedgerSMB/Report/Unapproved/Drafts.pm:228
-#: lib/LedgerSMB/Scripts/asset.pm:1041 lib/LedgerSMB/Scripts/asset.pm:719
-#: lib/LedgerSMB/Scripts/asset.pm:834 lib/LedgerSMB/Scripts/asset.pm:935
-#: lib/LedgerSMB/Scripts/budgets.pm:112 UI/reconciliation/report.html:442
+#: lib/LedgerSMB/Scripts/asset.pm:1042 lib/LedgerSMB/Scripts/asset.pm:720
+#: lib/LedgerSMB/Scripts/asset.pm:835 lib/LedgerSMB/Scripts/asset.pm:936
+#: lib/LedgerSMB/Scripts/budgets.pm:113 UI/reconciliation/report.html:442
 msgid "Approve"
 msgstr "Genehmigen"
 
@@ -782,7 +782,7 @@ msgstr "Genehmigt"
 msgid "Approved By"
 msgstr "Genehmigt von"
 
-#: lib/LedgerSMB/Scripts/asset.pm:676
+#: lib/LedgerSMB/Scripts/asset.pm:677
 msgid "Approved at"
 msgstr "Genehmigt am"
 
@@ -802,12 +802,12 @@ msgstr "Apr"
 msgid "April"
 msgstr "April"
 
-#: lib/LedgerSMB/Scripts/asset.pm:769 lib/LedgerSMB/Scripts/asset.pm:883
-#: lib/LedgerSMB/Scripts/asset.pm:991
+#: lib/LedgerSMB/Scripts/asset.pm:770 lib/LedgerSMB/Scripts/asset.pm:884
+#: lib/LedgerSMB/Scripts/asset.pm:992
 msgid "Aquired Value"
 msgstr "Kaufwert"
 
-#: lib/LedgerSMB/Scripts/asset.pm:907
+#: lib/LedgerSMB/Scripts/asset.pm:908
 msgid "Aquired Value Remaining"
 msgstr "Verbleibender Kaufwert"
 
@@ -846,7 +846,7 @@ msgstr "Aktiva/Mittelverwendung"
 msgid "Asset Account"
 msgstr "Anlagen Konto"
 
-#: lib/LedgerSMB/Scripts/asset.pm:665 UI/asset/begin_approval.html:14
+#: lib/LedgerSMB/Scripts/asset.pm:666 UI/asset/begin_approval.html:14
 #: UI/asset/begin_report.html:13
 msgid "Asset Class"
 msgstr "Anlagenklassen"
@@ -863,11 +863,11 @@ msgstr "Anlagenklasse:"
 msgid "Asset Classes"
 msgstr "Anlageklassen"
 
-#: lib/LedgerSMB/Scripts/asset.pm:548
+#: lib/LedgerSMB/Scripts/asset.pm:549
 msgid "Asset Depreciation Report"
 msgstr "Anlagenabschreibungsbericht"
 
-#: lib/LedgerSMB/Scripts/asset.pm:550
+#: lib/LedgerSMB/Scripts/asset.pm:551
 msgid "Asset Disposal Report"
 msgstr "Bericht zum Anlagenabgang"
 
@@ -875,11 +875,11 @@ msgstr "Bericht zum Anlagenabgang"
 msgid "Asset Listing"
 msgstr "Anlageklassauflistung"
 
-#: lib/LedgerSMB/Scripts/asset.pm:567
+#: lib/LedgerSMB/Scripts/asset.pm:568
 msgid "Asset Partial Disposal Report"
 msgstr "Bericht zum Abgang geteilter Anlagen"
 
-#: lib/LedgerSMB/Scripts/asset.pm:512
+#: lib/LedgerSMB/Scripts/asset.pm:513
 msgid "Asset Tag"
 msgstr "Anlagenkennzeichnung"
 
@@ -1007,7 +1007,7 @@ msgstr "Verfügbare Datenbanken"
 msgid "Available Users"
 msgstr "Verfügbare Benutzer"
 
-#: lib/LedgerSMB/Scripts/currency.pm:221
+#: lib/LedgerSMB/Scripts/currency.pm:222
 msgid "Available exchange rates"
 msgstr "Verfügbare Wechselkurse"
 
@@ -1093,11 +1093,11 @@ msgstr ""
 msgid "Bar Code"
 msgstr "Barcode"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:131
+#: lib/LedgerSMB/Scripts/configuration.pm:132
 msgid "Barcode entry on invoices"
 msgstr "Strichcode-Eingabe auf Rechnung"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:56
+#: lib/LedgerSMB/Scripts/configuration.pm:57
 msgid "Base Currency"
 msgstr "Basiswährung"
 
@@ -1134,7 +1134,7 @@ msgstr "Postenbeschreibung"
 msgid "Batch ID"
 msgstr "Posten Nr"
 
-#: old/lib/LedgerSMB/GL.pm:145
+#: old/lib/LedgerSMB/GL.pm:146
 msgid "Batch ID Missing"
 msgstr "Posten Nr. fehlt"
 
@@ -1147,7 +1147,7 @@ msgid "Batch Name"
 msgstr "Stapelname"
 
 #: lib/LedgerSMB/Report/Unapproved/Batch_Overview.pm:142
-#: lib/LedgerSMB/Scripts/configuration.pm:109 UI/create_batch.html:10
+#: lib/LedgerSMB/Scripts/configuration.pm:110 UI/create_batch.html:10
 #: UI/create_batch.html:69
 msgid "Batch Number"
 msgstr "Stapelnummer"
@@ -1185,7 +1185,7 @@ msgstr "Billion"
 msgid "Bin"
 msgstr "Lagerort"
 
-#: old/bin/am.pl:1004 old/bin/io.pl:1147 old/bin/oe.pl:265 old/bin/oe.pl:277
+#: old/bin/am.pl:1004 old/bin/io.pl:1148 old/bin/oe.pl:265 old/bin/oe.pl:277
 #: old/bin/printer.pl:106 old/bin/printer.pl:92 templates/demo/bin_list.html:16
 #: templates/demo/bin_list.html:32 templates/demo/bin_list.tex:89
 msgid "Bin List"
@@ -1232,7 +1232,7 @@ msgstr "Budgets"
 msgid "Business"
 msgstr "Branche"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:42
+#: lib/LedgerSMB/Scripts/configuration.pm:43
 msgid "Business Number"
 msgstr "Firmennummer"
 
@@ -1249,7 +1249,7 @@ msgstr "Gewerbe:"
 msgid "Business Unit List"
 msgstr "Geschäftsbereichsliste"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:120
+#: lib/LedgerSMB/Scripts/configuration.pm:121
 msgid "Business Unit Number"
 msgstr "Geschäftsbereichsnummer"
 
@@ -1277,12 +1277,12 @@ msgstr "CSV"
 msgid "Calculate Taxes"
 msgstr "Steuern berechnen"
 
-#: old/lib/LedgerSMB/GL.pm:206
+#: old/lib/LedgerSMB/GL.pm:207
 msgid "Can't post credits and debits on one line."
 msgstr "Guthaben und Lastschriften können nicht in einer Zeile gebucht werden."
 
-#: lib/LedgerSMB/Scripts/report_aging.pm:165 lib/LedgerSMB/Scripts/setup.pm:189
-#: lib/LedgerSMB/Scripts/setup.pm:255 old/bin/io.pl:1757
+#: lib/LedgerSMB/Scripts/report_aging.pm:166 lib/LedgerSMB/Scripts/setup.pm:190
+#: lib/LedgerSMB/Scripts/setup.pm:256 old/bin/io.pl:1760
 #: UI/templates/widget.html:150 UI/templates/widget.html:166
 #: UI/src/components/PartsGroupTreeNode.vue:342
 #: UI/src/components/ConfigTableRow.vue:170
@@ -1293,7 +1293,7 @@ msgstr "Abbrechen"
 msgid "Cancel the <b>whole migration</b>"
 msgstr "Die <b>gesamte Migration</b> abbrechen"
 
-#: lib/LedgerSMB/Scripts/setup.pm:323
+#: lib/LedgerSMB/Scripts/setup.pm:324
 msgid "Cancel?"
 msgstr "Abbrechen?"
 
@@ -1446,7 +1446,7 @@ msgstr "Prüfen (Basis)"
 msgid "Check Inventory"
 msgstr "Inventar prüfen"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:135
+#: lib/LedgerSMB/Scripts/configuration.pm:136
 msgid "Check Prefix"
 msgstr "Vorzeichen prüfen"
 
@@ -1466,7 +1466,7 @@ msgstr "Firma auswählen"
 msgid "Chord"
 msgstr "Akkord"
 
-#: old/bin/arap.pl:171 old/bin/io.pl:1579 t/data/04-complex_template.html:386
+#: old/bin/arap.pl:171 old/bin/io.pl:1582 t/data/04-complex_template.html:386
 #: UI/Contact/divs/address.html:86 UI/Contact/divs/address.html:146
 #: UI/Reports/filters/contact_search.html:55
 #: UI/Reports/filters/purchase_history.html:75
@@ -1481,7 +1481,7 @@ msgstr "Stadt:"
 msgid "Class"
 msgstr "Klasse"
 
-#: lib/LedgerSMB/Scripts/recon.pm:486
+#: lib/LedgerSMB/Scripts/recon.pm:493
 msgid "Clear date"
 msgstr "Abstimmungsdatum"
 
@@ -1541,15 +1541,15 @@ msgstr "Sprachcode"
 msgid "Cold Lead"
 msgstr "Potenzieller Kunde"
 
-#: lib/LedgerSMB/Scripts/order.pm:121 locale/menu.xml:332
+#: lib/LedgerSMB/Scripts/order.pm:122 locale/menu.xml:332
 msgid "Combine"
 msgstr "Kombinieren"
 
-#: lib/LedgerSMB/Scripts/order.pm:76
+#: lib/LedgerSMB/Scripts/order.pm:77
 msgid "Combine Purchase Orders"
 msgstr "Einkaufsbestellungen kombinieren"
 
-#: lib/LedgerSMB/Scripts/order.pm:68
+#: lib/LedgerSMB/Scripts/order.pm:69
 msgid "Combine Sales Orders"
 msgstr "Verkaufsaufträge kombinieren"
 
@@ -1570,39 +1570,39 @@ msgstr ""
 #: lib/LedgerSMB/Report/Taxform/Details.pm:81
 #: lib/LedgerSMB/Report/Taxform/Summary.pm:81
 #: lib/LedgerSMB/Scripts/contact.pm:202 templates/demo/display_report.html:157
-#: templates/demo/display_report.tex:123 UI/Contact/contact.html:12
+#: templates/demo/display_report.tex:150 UI/Contact/contact.html:12
 #: UI/Contact/divs/company.html:2 UI/Reports/aging_report.html:12
 #: UI/Reports/display_report.html:19 UI/Reports/filters/taxforms.html:62
 #: UI/src/views/LoginPage.vue:92 UI/src/views/LsmbMain.vue:251
 msgid "Company"
 msgstr "Firmenname"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:39
+#: lib/LedgerSMB/Scripts/configuration.pm:40
 msgid "Company Address"
 msgstr "Firmenadresse"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:41
+#: lib/LedgerSMB/Scripts/configuration.pm:42
 msgid "Company Fax"
 msgstr "Firmenfax"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:34
+#: lib/LedgerSMB/Scripts/configuration.pm:35
 msgid "Company Information"
 msgstr "Firmeninformationen"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:54
+#: lib/LedgerSMB/Scripts/configuration.pm:55
 msgid "Company License Number"
 msgstr "Lizenznummer der Firma"
 
 #: lib/LedgerSMB/Report/Invoices/Payments.pm:141
-#: lib/LedgerSMB/Scripts/configuration.pm:36
+#: lib/LedgerSMB/Scripts/configuration.pm:37
 msgid "Company Name"
 msgstr "Firmenname"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:40
+#: lib/LedgerSMB/Scripts/configuration.pm:41
 msgid "Company Phone"
 msgstr "Firmentelefon"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:52
+#: lib/LedgerSMB/Scripts/configuration.pm:53
 msgid "Company Sales Tax ID"
 msgstr "Firmensteuernummer"
 
@@ -1614,7 +1614,7 @@ msgstr "Vergleichsdaten"
 msgid "Comparison Periods"
 msgstr "Vergleichsperiode"
 
-#: lib/LedgerSMB/Scripts/report_aging.pm:174
+#: lib/LedgerSMB/Scripts/report_aging.pm:175
 msgid "Complete"
 msgstr "Vollständig"
 
@@ -1668,7 +1668,7 @@ msgstr ""
 msgid "Consistency check results"
 msgstr ""
 
-#: old/bin/io.pl:1672 templates/demo/bin_list.html:77
+#: old/bin/io.pl:1675 templates/demo/bin_list.html:77
 #: templates/demo/packing_list.html:68 templates/demo/packing_list.tex:103
 #: templates/demo/pick_list.html:68 templates/demo/pick_list.tex:96
 #: templates/demo/product_receipt.html:76 templates/demo/product_receipt.tex:122
@@ -1712,8 +1712,8 @@ msgstr "Kontakte"
 msgid "Content"
 msgstr "Inhalt"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1594 lib/LedgerSMB/Scripts/payment.pm:777
-#: lib/LedgerSMB/Scripts/payment.pm:840 old/bin/arap.pl:263 old/bin/ic.pl:1746
+#: lib/LedgerSMB/Scripts/payment.pm:1595 lib/LedgerSMB/Scripts/payment.pm:778
+#: lib/LedgerSMB/Scripts/payment.pm:841 old/bin/arap.pl:263 old/bin/ic.pl:1746
 #: old/bin/ic.pl:2027 old/bin/ic.pl:2176 old/bin/ic.pl:931 old/bin/oe.pl:1592
 #: old/bin/oe.pl:2118 old/bin/oe.pl:2615 old/bin/pe.pl:114 old/bin/pe.pl:530
 #: old/bin/pe.pl:695 old/bin/pe.pl:962 UI/asset/begin_approval.html:75
@@ -1780,7 +1780,7 @@ msgstr "Zu einem neuen Namen kopieren"
 msgid "Cost"
 msgstr "Kosten"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:99
+#: lib/LedgerSMB/Scripts/configuration.pm:100
 msgid "Cost of Goods Sold"
 msgstr "Kosten der verkauften GÃ¼ter"
 
@@ -1820,7 +1820,7 @@ msgstr "Kontrahentcode"
 
 #: lib/LedgerSMB/Report/Listings/Country.pm:62
 #: lib/LedgerSMB/Report/Payroll/Deduction_Types.pm:34
-#: lib/LedgerSMB/Report/Payroll/Income_Types.pm:34 old/bin/io.pl:1588
+#: lib/LedgerSMB/Report/Payroll/Income_Types.pm:34 old/bin/io.pl:1591
 #: t/data/04-complex_template.html:389 UI/Contact/divs/address.html:89
 #: UI/Contact/divs/address.html:175 UI/Contact/divs/company.html:80
 #: UI/Contact/divs/employee.html:101 UI/Contact/divs/person.html:106
@@ -1851,7 +1851,7 @@ msgstr "Konto erstellen"
 msgid "Create Batch"
 msgstr "Batch erstellen"
 
-#: lib/LedgerSMB/Scripts/setup.pm:304
+#: lib/LedgerSMB/Scripts/setup.pm:305
 msgid "Create Database?"
 msgstr "Datenbank erstellen?"
 
@@ -1921,7 +1921,7 @@ msgid "Credit Note"
 msgstr "Gutschrift"
 
 #: lib/LedgerSMB/Report/GL.pm:133 lib/LedgerSMB/Report/Trial_Balance.pm:176
-#: lib/LedgerSMB/Scripts/payment.pm:207 UI/reconciliation/report.html:171
+#: lib/LedgerSMB/Scripts/payment.pm:208 UI/reconciliation/report.html:171
 #: UI/reconciliation/report.html:173 UI/Reports/co/filter_cd.html:90
 msgid "Credits"
 msgstr "Haben"
@@ -1937,7 +1937,7 @@ msgstr "Währung"
 #: lib/LedgerSMB/Report/Contact/Purchase.pm:79
 #: lib/LedgerSMB/Report/Contact/Search.pm:83
 #: lib/LedgerSMB/Report/Inventory/Search.pm:315
-#: lib/LedgerSMB/Report/Orders.pm:230 lib/LedgerSMB/Scripts/currency.pm:244
+#: lib/LedgerSMB/Report/Orders.pm:230 lib/LedgerSMB/Scripts/currency.pm:245
 #: old/bin/aa.pl:553 old/bin/ir.pl:294 old/bin/is.pl:315 old/bin/oe.pl:1571
 #: old/bin/oe.pl:371 templates/demo/printPayment.html:68
 #: templates/demo/statement.html:72 templates/demo/statement.tex:58
@@ -1963,12 +1963,12 @@ msgstr "Währung"
 msgid "Current"
 msgstr "Aktuell"
 
-#: old/bin/io.pl:1677
+#: old/bin/io.pl:1680
 msgid "Current Attn"
 msgstr ""
 
 #: lib/LedgerSMB/Report/Balance_Sheet.pm:267 lib/LedgerSMB/Report/PNL.pm:219
-#: lib/LedgerSMB/Scripts/configuration.pm:90
+#: lib/LedgerSMB/Scripts/configuration.pm:91
 msgid "Current earnings"
 msgstr "Aktuelles Ergebnis"
 
@@ -2011,7 +2011,7 @@ msgstr "Kundenname"
 
 #: lib/LedgerSMB/Report/Invoices/Payments.pm:116
 #: lib/LedgerSMB/Report/Invoices/Payments.pm:179
-#: lib/LedgerSMB/Scripts/configuration.pm:123 old/bin/io.pl:1529
+#: lib/LedgerSMB/Scripts/configuration.pm:124 old/bin/io.pl:1532
 #: UI/payments/payments_filter.html:38
 #: UI/Reports/filters/invoice_outstanding.html:10
 #: UI/Reports/filters/invoice_search.html:11
@@ -2036,7 +2036,7 @@ msgstr "Kunde ist nicht in der Datenbank!"
 msgid "Customer/Vendor Accounts"
 msgstr "Kunden/Lieferant Konto"
 
-#: lib/LedgerSMB/Scripts/asset.pm:1003
+#: lib/LedgerSMB/Scripts/asset.pm:1004
 msgid "D M"
 msgstr "T M"
 
@@ -2060,11 +2060,11 @@ msgstr "Daten aus Ihrem Kontoauszug."
 msgid "Data from your ledger"
 msgstr "Daten aus dem Hauptbuch"
 
-#: lib/LedgerSMB/Scripts/payment.pm:418 old/bin/aa.pl:1471
+#: lib/LedgerSMB/Scripts/payment.pm:419 old/bin/aa.pl:1471
 msgid "Data not saved.  Please try again."
 msgstr "Daten nicht gespeichert.  Bitte erneut versuchen."
 
-#: lib/LedgerSMB/Scripts/recon.pm:152
+#: lib/LedgerSMB/Scripts/recon.pm:153
 msgid "Data not saved.  Please update again."
 msgstr "Daten nicht gespeichert.  Bitte aktualisieren Sie erneut."
 
@@ -2106,11 +2106,11 @@ msgstr "Datenbank Administrator Anmeldedaten"
 msgid "Database component"
 msgstr "Datenbankkomponente"
 
-#: lib/LedgerSMB/Scripts/setup.pm:303
+#: lib/LedgerSMB/Scripts/setup.pm:304
 msgid "Database does not exist."
 msgstr "Datenbank existiert nicht."
 
-#: lib/LedgerSMB/Scripts/setup.pm:1163
+#: lib/LedgerSMB/Scripts/setup.pm:1164
 msgid "Database exists."
 msgstr "Datenbank existiert."
 
@@ -2127,8 +2127,8 @@ msgstr "Datenbank-Version Abweichung"
 #: lib/LedgerSMB/Report/Unapproved/Batch_Detail.pm:114
 #: lib/LedgerSMB/Report/Unapproved/Batch_Overview.pm:137
 #: lib/LedgerSMB/Report/Unapproved/Drafts.pm:94
-#: lib/LedgerSMB/Scripts/asset.pm:654 lib/LedgerSMB/Scripts/payment.pm:190
-#: lib/LedgerSMB/Scripts/payment.pm:942 old/bin/aa.pl:984 old/bin/ir.pl:812
+#: lib/LedgerSMB/Scripts/asset.pm:655 lib/LedgerSMB/Scripts/payment.pm:191
+#: lib/LedgerSMB/Scripts/payment.pm:943 old/bin/aa.pl:984 old/bin/ir.pl:812
 #: old/bin/is.pl:927 old/bin/oe.pl:1575 old/bin/pe.pl:804
 #: templates/demo/ap_transaction.html:60 templates/demo/ap_transaction.html:151
 #: templates/demo/ap_transaction.tex:76 templates/demo/ap_transaction.tex:127
@@ -2253,7 +2253,7 @@ msgid "Debit Note"
 msgstr "Lastschrift"
 
 #: lib/LedgerSMB/Report/GL.pm:127 lib/LedgerSMB/Report/Trial_Balance.pm:170
-#: lib/LedgerSMB/Scripts/payment.pm:201 UI/reconciliation/report.html:170
+#: lib/LedgerSMB/Scripts/payment.pm:202 UI/reconciliation/report.html:170
 #: UI/reconciliation/report.html:172 UI/Reports/co/filter_cd.html:82
 msgid "Debits"
 msgstr "Soll"
@@ -2266,7 +2266,7 @@ msgstr "Dez"
 msgid "December"
 msgstr "Dezember"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:140
+#: lib/LedgerSMB/Scripts/configuration.pm:141
 msgid "Decimal Places for Money"
 msgstr "Dezimalstellen für Geld"
 
@@ -2295,7 +2295,7 @@ msgstr "Debitorenkonto"
 msgid "Default AR"
 msgstr "Kreditorenkonto"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:86
+#: lib/LedgerSMB/Scripts/configuration.pm:87
 msgid "Default Accounts"
 msgstr "Standard Konten"
 
@@ -2303,27 +2303,27 @@ msgstr "Standard Konten"
 msgid "Default Country"
 msgstr "Standard Land"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:48
+#: lib/LedgerSMB/Scripts/configuration.pm:49
 msgid "Default Email BCC"
 msgstr "Standard Email BCC"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:46
+#: lib/LedgerSMB/Scripts/configuration.pm:47
 msgid "Default Email CC"
 msgstr "Standard Email CC"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:50
+#: lib/LedgerSMB/Scripts/configuration.pm:51
 msgid "Default Email From"
 msgstr "Default Email Vorlage"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:44
+#: lib/LedgerSMB/Scripts/configuration.pm:45
 msgid "Default Email To"
 msgstr "Standard Email an"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:61
+#: lib/LedgerSMB/Scripts/configuration.pm:62
 msgid "Default Format"
 msgstr "Standardformat"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:64
+#: lib/LedgerSMB/Scripts/configuration.pm:65
 msgid "Default Paper Size"
 msgstr "Standard Papiergröße"
 
@@ -2339,11 +2339,11 @@ msgstr "Standardsumme"
 msgid "Defaults"
 msgstr "Einstellungen"
 
-#: lib/LedgerSMB/Scripts/currency.pm:76
+#: lib/LedgerSMB/Scripts/currency.pm:77
 msgid "Defined currencies"
 msgstr "Definierte Währungen"
 
-#: lib/LedgerSMB/Scripts/currency.pm:166
+#: lib/LedgerSMB/Scripts/currency.pm:167
 msgid "Defined exchange rate types"
 msgstr "Definierte Wechselkurstypen"
 
@@ -2408,16 +2408,16 @@ msgstr "Lieferung"
 msgid "Delivery Date"
 msgstr "Lieferdatum"
 
-#: lib/LedgerSMB/Scripts/asset.pm:786
+#: lib/LedgerSMB/Scripts/asset.pm:787
 msgid "Dep. Basis"
 msgstr "Abschreibungsbasis"
 
-#: lib/LedgerSMB/Scripts/asset.pm:775
+#: lib/LedgerSMB/Scripts/asset.pm:776
 msgid "Dep. Method"
 msgstr "Abschreibungsmethode"
 
-#: lib/LedgerSMB/Scripts/asset.pm:763 lib/LedgerSMB/Scripts/asset.pm:877
-#: lib/LedgerSMB/Scripts/asset.pm:985
+#: lib/LedgerSMB/Scripts/asset.pm:764 lib/LedgerSMB/Scripts/asset.pm:878
+#: lib/LedgerSMB/Scripts/asset.pm:986
 msgid "Dep. Starts"
 msgstr "Abschreibungsbeginn"
 
@@ -2425,11 +2425,11 @@ msgstr "Abschreibungsbeginn"
 msgid "Dep. Through"
 msgstr "Abschreiben bis"
 
-#: lib/LedgerSMB/Scripts/asset.pm:810
+#: lib/LedgerSMB/Scripts/asset.pm:811
 msgid "Dep. YTD"
 msgstr "Abschreibungen YTD"
 
-#: lib/LedgerSMB/Scripts/asset.pm:804
+#: lib/LedgerSMB/Scripts/asset.pm:805
 msgid "Dep. this run"
 msgstr "Abschreibungen in dieser Periode"
 
@@ -2451,7 +2451,7 @@ msgstr "Abschreibung"
 msgid "Depreciate Through"
 msgstr "Abschreiben bis"
 
-#: lib/LedgerSMB/Scripts/asset.pm:702 UI/accounts/edit.html:517
+#: lib/LedgerSMB/Scripts/asset.pm:703 UI/accounts/edit.html:517
 #: locale/menu.xml:654
 msgid "Depreciation"
 msgstr "Abschreibung"
@@ -2501,11 +2501,11 @@ msgstr "Abschreibungsbeginn"
 #: lib/LedgerSMB/Report/Unapproved/Batch_Overview.pm:148
 #: lib/LedgerSMB/Report/Unapproved/Batch_Overview.pm:191
 #: lib/LedgerSMB/Report/Unapproved/Drafts.pm:110
-#: lib/LedgerSMB/Scripts/asset.pm:517 lib/LedgerSMB/Scripts/asset.pm:872
-#: lib/LedgerSMB/Scripts/asset.pm:980 lib/LedgerSMB/Scripts/currency.pm:140
-#: lib/LedgerSMB/Scripts/currency.pm:50 lib/LedgerSMB/Scripts/file.pm:137
+#: lib/LedgerSMB/Scripts/asset.pm:518 lib/LedgerSMB/Scripts/asset.pm:873
+#: lib/LedgerSMB/Scripts/asset.pm:981 lib/LedgerSMB/Scripts/currency.pm:141
+#: lib/LedgerSMB/Scripts/currency.pm:51 lib/LedgerSMB/Scripts/file.pm:138
 #: old/bin/aa.pl:755 old/bin/aa.pl:815 old/bin/am.pl:303 old/bin/ic.pl:1244
-#: old/bin/ic.pl:2001 old/bin/ic.pl:2068 old/bin/ic.pl:724 old/bin/io.pl:1669
+#: old/bin/ic.pl:2001 old/bin/ic.pl:2068 old/bin/ic.pl:724 old/bin/io.pl:1672
 #: old/bin/io.pl:242 old/bin/ir.pl:436 old/bin/is.pl:504 old/bin/oe.pl:1898
 #: old/bin/oe.pl:2099 old/bin/oe.pl:2172 old/bin/oe.pl:2206 old/bin/oe.pl:2451
 #: old/bin/pe.pl:141 old/bin/pe.pl:170 old/bin/pe.pl:814 old/bin/pe.pl:95
@@ -2568,7 +2568,7 @@ msgstr "Einzelheiten"
 msgid "Details"
 msgstr "Details"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:69
+#: lib/LedgerSMB/Scripts/configuration.pm:70
 msgid "Disable Back Button"
 msgstr "Deaktivieren Rücktaste"
 
@@ -2582,7 +2582,7 @@ msgstr "Rbt."
 msgid "Disc %"
 msgstr "Rbt. %"
 
-#: lib/LedgerSMB/Scripts/payment.pm:945 old/bin/ic.pl:1096
+#: lib/LedgerSMB/Scripts/payment.pm:946 old/bin/ic.pl:1096
 #: UI/accounts/edit.html:377 UI/accounts/edit.html:427
 #: UI/Contact/divs/credit.html:184 UI/Contact/divs/credit.html:185
 #: UI/payments/payments_detail.html:334
@@ -2599,23 +2599,23 @@ msgstr "Rabatt (%)"
 msgid "Discount:"
 msgstr "Rabatt:"
 
-#: lib/LedgerSMB/Scripts/asset.pm:895
+#: lib/LedgerSMB/Scripts/asset.pm:896
 msgid "Disp. Aquired Value"
 msgstr "Durch Abgänge erzielte Werte"
 
-#: lib/LedgerSMB/Scripts/asset.pm:703 locale/menu.xml:643 locale/menu.xml:659
+#: lib/LedgerSMB/Scripts/asset.pm:704 locale/menu.xml:643 locale/menu.xml:659
 msgid "Disposal"
 msgstr "Abgabe"
 
-#: lib/LedgerSMB/Scripts/asset.pm:997
+#: lib/LedgerSMB/Scripts/asset.pm:998
 msgid "Disposal Date"
 msgstr "Zeitpunkt der Veräusserung"
 
-#: lib/LedgerSMB/Scripts/asset.pm:554
+#: lib/LedgerSMB/Scripts/asset.pm:555
 msgid "Disposal Method"
 msgstr "Veräusserungsmethode"
 
-#: lib/LedgerSMB/Scripts/asset.pm:1048
+#: lib/LedgerSMB/Scripts/asset.pm:1049
 msgid "Disposal Report [_1] on date [_2]"
 msgstr "Bericht zu geteilten Abgängen [_1] am Datum [_2]"
 
@@ -2623,7 +2623,7 @@ msgstr "Bericht zu geteilten Abgängen [_1] am Datum [_2]"
 msgid "Division by 0 error"
 msgstr "Division durch 0 Fehler"
 
-#: old/bin/io.pl:1859
+#: old/bin/io.pl:1862
 msgid "Do not keep field empty [_1]"
 msgstr "Feld nicht leer lassen [_1]"
 
@@ -2631,7 +2631,7 @@ msgstr "Feld nicht leer lassen [_1]"
 msgid "Document Type"
 msgstr "Dokumententyp"
 
-#: lib/LedgerSMB/Scripts/setup.pm:537
+#: lib/LedgerSMB/Scripts/setup.pm:538
 msgid "Don't know what to do with backup"
 msgstr "Unklar was mit Sicherungskopie geschehen soll"
 
@@ -2722,7 +2722,7 @@ msgstr "E-Mail"
 msgid "E-mail address missing!"
 msgstr "E-Mail-Adresse fehlt!"
 
-#: lib/LedgerSMB/Scripts/report_aging.pm:206
+#: lib/LedgerSMB/Scripts/report_aging.pm:207
 msgid "E-mail aging reminder status"
 msgstr "E-Mail Mahnstatus"
 
@@ -2752,7 +2752,7 @@ msgstr "Ausgangsbuchung bearbeiten"
 msgid "Edit Assembly"
 msgstr "Zusammenbau bearbeiten"
 
-#: lib/LedgerSMB/Scripts/asset.pm:63
+#: lib/LedgerSMB/Scripts/asset.pm:64
 msgid "Edit Asset Class"
 msgstr "Anlagenklasse bearbeiten"
 
@@ -2902,7 +2902,7 @@ msgstr "E-Mail"
 msgid "Employee"
 msgstr "Verkäufer"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:121 t/data/04-complex_template.html:92
+#: lib/LedgerSMB/Scripts/configuration.pm:122 t/data/04-complex_template.html:92
 #: UI/Contact/divs/employee.html:105 UI/setup/new_user.html:128
 msgid "Employee Number"
 msgstr "Mitarbeiternummer"
@@ -2919,7 +2919,7 @@ msgstr ""
 "Der Name des Mitarbeiters entspricht nicht den Mindestanforderungen (z. B. "
 "nicht leer, alphanumerisch)"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:156
+#: lib/LedgerSMB/Scripts/configuration.pm:157
 msgid "Employee wage screen"
 msgstr ""
 
@@ -3018,7 +3018,7 @@ msgstr "Bearbeitet von"
 msgid "Entered For"
 msgstr "Bearbeitet für"
 
-#: lib/LedgerSMB/Scripts/asset.pm:670
+#: lib/LedgerSMB/Scripts/asset.pm:671
 msgid "Entered at"
 msgstr "Eingegeben am"
 
@@ -3027,7 +3027,7 @@ msgid "Entered at: [_1]"
 msgstr "Eingegeben am: [_1]"
 
 #: lib/LedgerSMB/Scripts/contact.pm:315
-#: lib/LedgerSMB/Scripts/report_aging.pm:144 UI/Contact/divs/notes.html:44
+#: lib/LedgerSMB/Scripts/report_aging.pm:145 UI/Contact/divs/notes.html:44
 #: sql/Pg-database.sql:728
 msgid "Entity"
 msgstr "Entität"
@@ -3052,7 +3052,7 @@ msgstr "Entitätscode Kreditkonto"
 msgid "Entity Name"
 msgstr "Entitätsname"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:122
+#: lib/LedgerSMB/Scripts/configuration.pm:123
 msgid "Entity number"
 msgstr ""
 
@@ -3086,11 +3086,11 @@ msgstr "Eigenkapital (temporär)"
 msgid "Equity to Liabilities"
 msgstr "Eigenkapital zu Verbindlichkeiten"
 
-#: lib/LedgerSMB/Scripts/setup.pm:485
+#: lib/LedgerSMB/Scripts/setup.pm:486
 msgid "Error creating backup file"
 msgstr "Fehler beim erstellen der Sicherungsdatei"
 
-#: lib/LedgerSMB/Scripts/vouchers.pm:113
+#: lib/LedgerSMB/Scripts/vouchers.pm:114
 msgid "Error creating batch.  Please try again."
 msgstr "Fehler bei erstellen von Posten.  Bitte versuchen Sie es erneut."
 
@@ -3107,7 +3107,7 @@ msgid "Error: Cannot include summary account in other dropdown menus"
 msgstr ""
 "Fehler: Saldenzusammenfassung konnte nicht ins Aufklappmenü eingefügt werden"
 
-#: lib/LedgerSMB/Scripts/asset.pm:780
+#: lib/LedgerSMB/Scripts/asset.pm:781
 msgid "Est. Life"
 msgstr "Geschätzte Lebensdauer"
 
@@ -3120,7 +3120,7 @@ msgid "Exch"
 msgstr "Wkurs."
 
 #: lib/LedgerSMB/Report/Contact/History.pm:117
-#: lib/LedgerSMB/Scripts/payment.pm:952 old/bin/aa.pl:560 old/bin/ir.pl:303
+#: lib/LedgerSMB/Scripts/payment.pm:953 old/bin/aa.pl:560 old/bin/ir.pl:303
 #: old/bin/is.pl:324 old/bin/oe.pl:1579 old/bin/oe.pl:381 old/bin/oe.pl:389
 #: UI/payments/payment2.html:134 UI/payments/payments_detail.html:148
 #: UI/payments/payments_detail.html:157 UI/payments/use_overpayment2.html:98
@@ -3132,7 +3132,7 @@ msgstr "Wechselkurs"
 msgid "Exchange rate for payment missing!"
 msgstr "Wechselkurs für Bezahlung fehlt!"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1280
+#: lib/LedgerSMB/Scripts/payment.pm:1281
 msgid "Exchange rate hasn't been defined!"
 msgstr "Wechselkurs wurde nicht definiert!"
 
@@ -3166,7 +3166,7 @@ msgstr "Aufwand/Anlagen"
 msgid "Expenses"
 msgstr "Aufwendungen"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:153
+#: lib/LedgerSMB/Scripts/configuration.pm:154
 msgid "Experimental features"
 msgstr "Experimentelle Eigenschaften"
 
@@ -3274,7 +3274,7 @@ msgstr "fünfzig"
 msgid "File"
 msgstr "Datei"
 
-#: lib/LedgerSMB/Scripts/asset.pm:1284
+#: lib/LedgerSMB/Scripts/asset.pm:1285
 msgid "File Imported"
 msgstr "Datei importiert"
 
@@ -3288,7 +3288,7 @@ msgstr "Dateiname"
 msgid "File Type"
 msgstr "Dateityp"
 
-#: lib/LedgerSMB/Scripts/file.pm:136 old/bin/aa.pl:1183 old/bin/aa.pl:1202
+#: lib/LedgerSMB/Scripts/file.pm:137 old/bin/aa.pl:1183 old/bin/aa.pl:1202
 #: old/bin/ic.pl:854 old/bin/ic.pl:873 old/bin/ir.pl:972 old/bin/ir.pl:991
 #: old/bin/is.pl:1080 old/bin/is.pl:1099 old/bin/oe.pl:882 old/bin/oe.pl:901
 #: UI/Contact/divs/files.html:9 UI/lib/attachments.html:8
@@ -3360,11 +3360,11 @@ msgstr "Anlagevermögen"
 msgid "For"
 msgstr "für"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:102
+#: lib/LedgerSMB/Scripts/configuration.pm:103
 msgid "Foreign Exchange Gain"
 msgstr "Wechselkurserträge"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:105
+#: lib/LedgerSMB/Scripts/configuration.pm:106
 msgid "Foreign Exchange Loss"
 msgstr "Wechselkursverluste"
 
@@ -3443,7 +3443,7 @@ msgstr "Von Datum"
 msgid "Full"
 msgstr "Voll"
 
-#: lib/LedgerSMB/Scripts/setup.pm:1301
+#: lib/LedgerSMB/Scripts/setup.pm:1302
 msgid "Full Permissions"
 msgstr "Volle Rechte"
 
@@ -3469,7 +3469,7 @@ msgstr "GIFI-Konten nicht in der „gifi“-Tabelle"
 msgid "GL"
 msgstr "Hauptbuch"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:110
+#: lib/LedgerSMB/Scripts/configuration.pm:111
 msgid "GL Reference Number"
 msgstr "Hauptbuchreferenz"
 
@@ -3481,7 +3481,7 @@ msgstr ""
 msgid "Gain"
 msgstr "Gewinn"
 
-#: lib/LedgerSMB/Scripts/asset.pm:1026
+#: lib/LedgerSMB/Scripts/asset.pm:1027
 msgid "Gain (Loss)"
 msgstr "Gewinn (Verlust)"
 
@@ -3489,11 +3489,11 @@ msgstr "Gewinn (Verlust)"
 msgid "Gain Account"
 msgstr "Gewinnkonto"
 
-#: lib/LedgerSMB/Scripts/asset.pm:914
+#: lib/LedgerSMB/Scripts/asset.pm:915
 msgid "Gain/Loss"
 msgstr "Gewinn/Verlust"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:83
+#: lib/LedgerSMB/Scripts/configuration.pm:84
 msgid "Gapless AR"
 msgstr "Lückenlose Debitorenbuchhaltung"
 
@@ -3509,7 +3509,7 @@ msgstr "Hauptbuch Bericht"
 msgid "General Ledger Reports"
 msgstr "Hauptbuch Berichte"
 
-#: lib/LedgerSMB/Scripts/order.pm:129 UI/Reports/aging_report.html:83
+#: lib/LedgerSMB/Scripts/order.pm:130 UI/Reports/aging_report.html:83
 #: locale/menu.xml:320 locale/menu.xml:567
 msgid "Generate"
 msgstr "Erzeugen"
@@ -3526,7 +3526,7 @@ msgstr "Aufträge erstellen"
 msgid "Generate Purchase Orders"
 msgstr "Bestellungen erstellen"
 
-#: lib/LedgerSMB/Scripts/order.pm:66
+#: lib/LedgerSMB/Scripts/order.pm:67
 msgid "Generate Purchase Orders from Sales Orders"
 msgstr "Verkaufsauftrag aus Kaufauftrag erstellen"
 
@@ -3534,7 +3534,7 @@ msgstr "Verkaufsauftrag aus Kaufauftrag erstellen"
 msgid "Generate Sales Orders"
 msgstr "Einkaufsbestellungen erstellen"
 
-#: lib/LedgerSMB/Scripts/order.pm:79
+#: lib/LedgerSMB/Scripts/order.pm:80
 msgid "Generate Sales Orders from Purchase Orders"
 msgstr "Verkaufsaufträge aus Kaufaufträgen generieren"
 
@@ -3631,7 +3631,7 @@ msgstr "hundert"
 #: lib/LedgerSMB/Report/Unapproved/Batch_Detail.pm:104
 #: lib/LedgerSMB/Report/Unapproved/Batch_Overview.pm:132
 #: lib/LedgerSMB/Report/Unapproved/Drafts.pm:89
-#: lib/LedgerSMB/Scripts/asset.pm:648 lib/LedgerSMB/Scripts/report_aging.pm:138
+#: lib/LedgerSMB/Scripts/asset.pm:649 lib/LedgerSMB/Scripts/report_aging.pm:139
 #: old/bin/am.pl:302 templates/demo/timecard.html:44
 #: templates/demo/timecard.tex:39 UI/business_units/list_classes.html:8
 #: UI/Reports/filters/gl.html:191
@@ -3654,7 +3654,7 @@ msgstr "Jahresenden ignorieren"
 msgid "Image"
 msgstr "Bild"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:142
+#: lib/LedgerSMB/Scripts/configuration.pm:143
 msgid "Images in Templates"
 msgstr "Bilder in Vorlagen"
 
@@ -3735,7 +3735,7 @@ msgid "Including partnumber"
 msgstr "Einschliesslich Artikelnummer"
 
 #: lib/LedgerSMB/Report/Balance_Sheet.pm:229 lib/LedgerSMB/Report/COA.pm:170
-#: lib/LedgerSMB/Report/PNL.pm:194 lib/LedgerSMB/Scripts/configuration.pm:96
+#: lib/LedgerSMB/Report/PNL.pm:194 lib/LedgerSMB/Scripts/configuration.pm:97
 #: old/bin/ic.pl:497 old/bin/ic.pl:630 UI/accounts/edit.html:164
 #: UI/accounts/edit.html:337 UI/accounts/edit.html:439 UI/accounts/edit.html:478
 #: UI/Reports/filters/gl.html:167
@@ -3802,7 +3802,7 @@ msgstr "Interne Notizen"
 msgid "Invalid Reporting Basis"
 msgstr "Ungültige Berichtsgrundlage"
 
-#: lib/LedgerSMB/Scripts/setup.pm:481
+#: lib/LedgerSMB/Scripts/setup.pm:482
 msgid "Invalid backup request"
 msgstr "Ungültige Sicherungsanfrage"
 
@@ -3810,16 +3810,16 @@ msgstr "Ungültige Sicherungsanfrage"
 msgid "Invalid date/time entered"
 msgstr "Ungültiges Datum/Zeit eingegeben"
 
-#: lib/LedgerSMB/Scripts/setup.pm:1205 lib/LedgerSMB/Scripts/setup.pm:1212
+#: lib/LedgerSMB/Scripts/setup.pm:1206 lib/LedgerSMB/Scripts/setup.pm:1213
 msgid "Invalid request"
 msgstr "Anfrage ungültig"
 
-#: lib/LedgerSMB/Scripts/recon.pm:353
+#: lib/LedgerSMB/Scripts/recon.pm:354
 msgid "Invalid statement balance.  Hint: Try entering a number"
 msgstr ""
 "Ungültige Saldenaufstellung.  Hinweis: Versuchen Sie eine Zahl einzugeben"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:93 old/bin/ic.pl:493
+#: lib/LedgerSMB/Scripts/configuration.pm:94 old/bin/ic.pl:493
 #: UI/accounts/edit.html:217 locale/menu.xml:263 locale/menu.xml:538
 msgid "Inventory"
 msgstr "Inventar"
@@ -3869,7 +3869,7 @@ msgstr "Inventar übertragen"
 #: lib/LedgerSMB/Report/Inventory/Search.pm:303
 #: lib/LedgerSMB/Report/Invoices/Outstanding.pm:176
 #: lib/LedgerSMB/Report/Invoices/Transactions.pm:268
-#: lib/LedgerSMB/Scripts/payment.pm:941 old/bin/am.pl:996 old/bin/io.pl:1087
+#: lib/LedgerSMB/Scripts/payment.pm:942 old/bin/am.pl:996 old/bin/io.pl:1088
 #: old/bin/is.pl:1406 old/bin/is.pl:271 old/bin/printer.pl:48
 #: templates/demo/invoice.html:20 templates/demo/invoice.html:36
 #: templates/demo/invoice.tex:142 templates/demo/printPayment.html:44
@@ -3904,7 +3904,7 @@ msgstr "Rechnungserstellt"
 msgid "Invoice Date"
 msgstr "Rechnungsdatum"
 
-#: old/bin/aa.pl:1485 old/bin/io.pl:1200 old/bin/ir.pl:1252 old/bin/is.pl:1367
+#: old/bin/aa.pl:1485 old/bin/io.pl:1201 old/bin/ir.pl:1252 old/bin/is.pl:1367
 msgid "Invoice Date missing!"
 msgstr "Rechnungsdatum fehlt!"
 
@@ -3930,7 +3930,7 @@ msgstr "Rechnungsnr."
 msgid "Invoice Number"
 msgstr "Rechnungsnummer"
 
-#: old/bin/io.pl:1210
+#: old/bin/io.pl:1211
 msgid "Invoice Number missing!"
 msgstr "Rechnungsnummer fehlt!"
 
@@ -4134,51 +4134,51 @@ msgstr "Vorlaufzeit"
 msgid "Ledger sum"
 msgstr "Ledger-Summe"
 
-#: lib/LedgerSMB/Scripts/setup.pm:234
+#: lib/LedgerSMB/Scripts/setup.pm:235
 msgid "LedgerSMB 1.10 db found."
 msgstr "LedgerSMB 1.10 db gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:239
+#: lib/LedgerSMB/Scripts/setup.pm:240
 msgid "LedgerSMB 1.11 db found."
 msgstr "LedgerSMB 1.11 Datenbank gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:244
+#: lib/LedgerSMB/Scripts/setup.pm:245
 msgid "LedgerSMB 1.12 db found."
 msgstr "LedgerSMB 1.12 Datenbank gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:249
+#: lib/LedgerSMB/Scripts/setup.pm:250
 msgid "LedgerSMB 1.13 db found."
 msgstr "LedgerSMB 1.13 Datenbank gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:193
+#: lib/LedgerSMB/Scripts/setup.pm:194
 msgid "LedgerSMB 1.2 db found."
 msgstr "LedgerSMB 1.2 db gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:198
+#: lib/LedgerSMB/Scripts/setup.pm:199
 msgid "LedgerSMB 1.3 db found."
 msgstr "LedgerSMB 1.3 db gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:203
+#: lib/LedgerSMB/Scripts/setup.pm:204
 msgid "LedgerSMB 1.4 db found."
 msgstr "LedgerSMB 1.4 db gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:209
+#: lib/LedgerSMB/Scripts/setup.pm:210
 msgid "LedgerSMB 1.5 db found."
 msgstr "LedgerSMB 1.5 db gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:214
+#: lib/LedgerSMB/Scripts/setup.pm:215
 msgid "LedgerSMB 1.6 db found."
 msgstr "LedgerSMB 1.6 db gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:219
+#: lib/LedgerSMB/Scripts/setup.pm:220
 msgid "LedgerSMB 1.7 db found."
 msgstr "LedgerSMB 1.7 db gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:224
+#: lib/LedgerSMB/Scripts/setup.pm:225
 msgid "LedgerSMB 1.8 db found."
 msgstr "LedgerSMB 1.8 db gefunden."
 
-#: lib/LedgerSMB/Scripts/setup.pm:229
+#: lib/LedgerSMB/Scripts/setup.pm:230
 msgid "LedgerSMB 1.9 db found."
 msgstr "LedgerSMB 1.9 db gefunden."
 
@@ -4263,15 +4263,15 @@ msgstr "Passiva/Mittelherkunft"
 msgid "License Number"
 msgstr "Lizenznummer"
 
-#: old/bin/io.pl:1593
+#: old/bin/io.pl:1596
 msgid "Line 1"
 msgstr "Linie 1"
 
-#: old/bin/io.pl:1596
+#: old/bin/io.pl:1599
 msgid "Line 2"
 msgstr "Linie 2"
 
-#: old/bin/io.pl:1600
+#: old/bin/io.pl:1603
 msgid "Line 3"
 msgstr "Linie 3"
 
@@ -4342,7 +4342,7 @@ msgstr "Standort"
 msgid "Locations"
 msgstr "Standorte"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:80
+#: lib/LedgerSMB/Scripts/configuration.pm:81
 msgid "Lock Item Description"
 msgstr "Artikelbeschreibung sperren"
 
@@ -4362,7 +4362,7 @@ msgstr "Anmelden... Bitte warten Sie."
 msgid "Login"
 msgstr "Benutzername"
 
-#: lib/LedgerSMB/Scripts/setup.pm:1165
+#: lib/LedgerSMB/Scripts/setup.pm:1166
 msgid "Login?"
 msgstr "Einloggen?"
 
@@ -4420,7 +4420,7 @@ msgstr ""
 "Stellen Sie sicher, dass jeder Name nur aus alphanumerischen Zeichen (und "
 "Unterstrichen) besteht und mindestens ein Zeichen lang ist."
 
-#: lib/LedgerSMB/Scripts/setup.pm:1300
+#: lib/LedgerSMB/Scripts/setup.pm:1301
 msgid "Manage Users"
 msgstr "Benutzer verwalten"
 
@@ -4458,11 +4458,11 @@ msgstr "März"
 msgid "Markup"
 msgstr "Marge"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:138
+#: lib/LedgerSMB/Scripts/configuration.pm:139
 msgid "Max Invoices per Check Stub"
 msgstr "Maximale Rechnungen per Scheckavis"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:136
+#: lib/LedgerSMB/Scripts/configuration.pm:137
 msgid "Max per dropdown"
 msgstr "Max per AufklappmenÃ¼"
 
@@ -4471,7 +4471,7 @@ msgstr "Max per AufklappmenÃ¼"
 msgid "May"
 msgstr "Mai"
 
-#: lib/LedgerSMB/Report/GL.pm:160 lib/LedgerSMB/Scripts/payment.pm:947
+#: lib/LedgerSMB/Report/GL.pm:160 lib/LedgerSMB/Scripts/payment.pm:948
 #: old/bin/aa.pl:990 old/bin/ir.pl:603 old/bin/ir.pl:818 old/bin/is.pl:715
 #: old/bin/is.pl:933 templates/demo/ap_transaction.html:154
 #: templates/demo/ap_transaction.tex:127 UI/journal/journal_entry.html:158
@@ -4515,7 +4515,7 @@ msgstr "million"
 msgid "Mime Type"
 msgstr "Mime-Typ"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:145
+#: lib/LedgerSMB/Scripts/configuration.pm:146
 msgid "Min Empty Lines"
 msgstr "Min. leere Zeilen"
 
@@ -4528,7 +4528,7 @@ msgstr "Mindestmenge"
 msgid "Min Taxable"
 msgstr "Min. steuerpflichtig"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:126
+#: lib/LedgerSMB/Scripts/configuration.pm:127
 msgid "Misc Settings"
 msgstr "Sonstige Einstellungen"
 
@@ -4661,8 +4661,8 @@ msgstr "Nächstes Datum"
 msgid "Next Number"
 msgstr "Nächste Nummer"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:107
-#: lib/LedgerSMB/Scripts/configuration.pm:339
+#: lib/LedgerSMB/Scripts/configuration.pm:108
+#: lib/LedgerSMB/Scripts/configuration.pm:340
 msgid "Next in Sequence"
 msgstr "Nächster in der Reihe"
 
@@ -4702,7 +4702,7 @@ msgstr "Keine Null Beträge"
 msgid "No Null employeenumber"
 msgstr "Keine Null Mitarbeiternummer"
 
-#: lib/LedgerSMB/Scripts/setup.pm:1302
+#: lib/LedgerSMB/Scripts/setup.pm:1303
 msgid "No changes"
 msgstr "Keine Änderungen"
 
@@ -4720,7 +4720,7 @@ msgstr ""
 msgid "No duplicate meta_numbers"
 msgstr "Keine doppelten meta_numbers"
 
-#: lib/LedgerSMB/Scripts/file.pm:190
+#: lib/LedgerSMB/Scripts/file.pm:191
 msgid "No file uploaded"
 msgstr "Keine Datei hochgeladen"
 
@@ -4728,7 +4728,7 @@ msgstr "Keine Datei hochgeladen"
 msgid "No open Projects!"
 msgstr "Keine offene Projekte!"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1438
+#: lib/LedgerSMB/Scripts/payment.pm:1439
 msgid "No overpayment account selected.  Was one set up?"
 msgstr "Kein Überzahlungskonto gewählt.  Wurde ein solches erstellt?"
 
@@ -4736,7 +4736,7 @@ msgstr "Kein Überzahlungskonto gewählt.  Wurde ein solches erstellt?"
 msgid "No ref key set and no override provided"
 msgstr "Kein Referenzschlüssel festgelegt und keine Überschreibung vorgesehen"
 
-#: lib/LedgerSMB/Scripts/reports.pm:97
+#: lib/LedgerSMB/Scripts/reports.pm:98
 msgid "No report specified"
 msgstr "Kein Bericht festgelegt"
 
@@ -4744,7 +4744,7 @@ msgstr "Kein Bericht festgelegt"
 msgid "No schema upgrade scripts run"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/taxform.pm:124
+#: lib/LedgerSMB/Scripts/taxform.pm:125
 msgid "No tax form selected"
 msgstr "Kein Steuerformular ausgewählt"
 
@@ -4922,7 +4922,7 @@ msgstr "LU"
 msgid "OVERPAYMENT / ADVANCE PAYMENT / PREPAYMENT"
 msgstr ""
 
-#: lib/LedgerSMB/Report/COA.pm:119 lib/LedgerSMB/Scripts/budgets.pm:127
+#: lib/LedgerSMB/Report/COA.pm:119 lib/LedgerSMB/Scripts/budgets.pm:128
 #: old/bin/ic.pl:681 UI/accounts/edit.html:302
 #: UI/Reports/filters/search_goods.html:32
 msgid "Obsolete"
@@ -5044,7 +5044,7 @@ msgstr "Sortieren nach"
 msgid "Order Date"
 msgstr "Bestelldatum"
 
-#: old/bin/io.pl:1202 old/bin/oe.pl:1183 old/bin/oe.pl:1394
+#: old/bin/io.pl:1203 old/bin/oe.pl:1183 old/bin/oe.pl:1394
 msgid "Order Date missing!"
 msgstr "Bestelldatum fehlt!"
 
@@ -5065,7 +5065,7 @@ msgstr ""
 msgid "Order Number"
 msgstr "Bestellnummer"
 
-#: old/bin/io.pl:1212 old/bin/oe.pl:1393
+#: old/bin/io.pl:1213 old/bin/oe.pl:1393
 msgid "Order Number missing!"
 msgstr "Bestellnummer fehlt!"
 
@@ -5098,7 +5098,7 @@ msgstr "Bestellungen erstellt!"
 msgid "Other Actions"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/recon.pm:498
+#: lib/LedgerSMB/Scripts/recon.pm:505
 msgid "Our Balance"
 msgstr "Unser Saldo"
 
@@ -5177,18 +5177,18 @@ msgstr "BUCHEN"
 msgid "POST AND PRINT"
 msgstr "BUCHEN UND DRUCKEN"
 
-#: old/bin/am.pl:999 old/bin/io.pl:1106 old/bin/is.pl:273 old/bin/oe.pl:258
+#: old/bin/am.pl:999 old/bin/io.pl:1107 old/bin/is.pl:273 old/bin/oe.pl:258
 #: old/bin/oe.pl:272 old/bin/printer.pl:101 old/bin/printer.pl:83
 #: templates/demo/packing_list.html:16 templates/demo/packing_list.html:33
 #: templates/demo/packing_list.tex:96
 msgid "Packing List"
 msgstr "Packliste"
 
-#: old/bin/io.pl:1201
+#: old/bin/io.pl:1202
 msgid "Packing List Date missing!"
 msgstr "Verpackungslisten-Datum fehlt!"
 
-#: old/bin/io.pl:1211
+#: old/bin/io.pl:1212
 msgid "Packing List Number missing!"
 msgstr "Verpackungslistennummer fehlt!"
 
@@ -5200,7 +5200,7 @@ msgstr "Packliste"
 #: lib/LedgerSMB/Report/Invoices/Outstanding.pm:250
 #: lib/LedgerSMB/Report/Invoices/Transactions.pm:292
 #: lib/LedgerSMB/Report/Listings/Overpayments.pm:144
-#: lib/LedgerSMB/Scripts/payment.pm:944 templates/demo/invoice.html:148
+#: lib/LedgerSMB/Scripts/payment.pm:945 templates/demo/invoice.html:148
 #: templates/demo/invoice.tex:201 UI/payments/payments_detail.html:333
 #: UI/Reports/filters/invoice_outstanding.html:227
 #: UI/Reports/filters/invoice_search.html:374
@@ -5231,7 +5231,7 @@ msgstr "Teilegruppe"
 #: lib/LedgerSMB/Report/Invoices/COGS.pm:101
 #: lib/LedgerSMB/Report/Invoices/COGS.pm:162
 #: lib/LedgerSMB/Report/PNL/Product.pm:77
-#: lib/LedgerSMB/Scripts/configuration.pm:119 old/bin/oe.pl:2095
+#: lib/LedgerSMB/Scripts/configuration.pm:120 old/bin/oe.pl:2095
 #: old/bin/oe.pl:2168 old/bin/oe.pl:2202 old/bin/oe.pl:2449 old/bin/pe.pl:809
 #: UI/Reports/filters/cogs_lines.html:8
 #: UI/Reports/filters/inventory_activity.html:8
@@ -5257,7 +5257,7 @@ msgstr "Teildetails"
 msgid "Partial"
 msgstr "Teilweise"
 
-#: lib/LedgerSMB/Scripts/asset.pm:919
+#: lib/LedgerSMB/Scripts/asset.pm:920
 msgid "Partial Disposal Report [_1] on date [_2]"
 msgstr "Bericht zu geteilten AbgÃ¤ngen [_1] am Datum [_2]"
 
@@ -5296,7 +5296,7 @@ msgstr "Teilegruppen"
 msgid "Password"
 msgstr "Passwort"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:72
+#: lib/LedgerSMB/Scripts/configuration.pm:73
 msgid "Password Duration (days)"
 msgstr ""
 
@@ -5308,7 +5308,7 @@ msgstr "PasswÃ¶rter mÃ¼ssen Ã¼bereinstimmen."
 msgid "Pay From"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/payment.pm:175 UI/Contact/divs/credit.html:116
+#: lib/LedgerSMB/Scripts/payment.pm:176 UI/Contact/divs/credit.html:116
 #: UI/Contact/divs/credit.html:117 UI/payments/payments_filter.html:91
 msgid "Pay To"
 msgstr "Zahlen an"
@@ -5321,7 +5321,7 @@ msgstr "Zahlen im Auftrag von"
 msgid "Payables"
 msgstr "Verbindlichkeiten"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1175 t/data/04-complex_template.html:282
+#: lib/LedgerSMB/Scripts/payment.pm:1176 t/data/04-complex_template.html:282
 #: UI/accounts/edit.html:347 UI/accounts/edit.html:399
 #: UI/Contact/divs/credit.html:226 UI/Contact/divs/credit.html:227
 #: UI/payments/payments_detail.html:224 UI/templates/widget.html:59
@@ -5357,7 +5357,7 @@ msgstr "Zahlungsziel"
 msgid "Payment Type"
 msgstr "Zahlungsart"
 
-#: lib/LedgerSMB/Scripts/payment.pm:288
+#: lib/LedgerSMB/Scripts/payment.pm:289
 msgid "Payment batch"
 msgstr ""
 
@@ -5392,15 +5392,15 @@ msgstr ""
 msgid "Pending approval"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/asset.pm:570
+#: lib/LedgerSMB/Scripts/asset.pm:571
 msgid "Percent"
 msgstr "Prozent"
 
-#: lib/LedgerSMB/Scripts/asset.pm:889
+#: lib/LedgerSMB/Scripts/asset.pm:890
 msgid "Percent Disposed"
 msgstr "VerÃ¤usserungen in Prozent"
 
-#: lib/LedgerSMB/Scripts/asset.pm:901
+#: lib/LedgerSMB/Scripts/asset.pm:902
 msgid "Percent Remaining"
 msgstr "Prozent verbleibend"
 
@@ -5435,7 +5435,7 @@ msgstr "Tel."
 msgid "Physical"
 msgstr ""
 
-#: old/bin/am.pl:1000 old/bin/io.pl:1129 old/bin/is.pl:272 old/bin/oe.pl:257
+#: old/bin/am.pl:1000 old/bin/io.pl:1130 old/bin/is.pl:272 old/bin/oe.pl:257
 #: old/bin/oe.pl:271 old/bin/printer.pl:79 old/bin/printer.pl:97
 #: templates/demo/pick_list.html:16 templates/demo/pick_list.html:32
 #: templates/demo/pick_list.tex:89
@@ -5536,7 +5536,7 @@ msgstr ""
 msgid "Please select a vendor with unused overpayments"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/timecard.pm:142
+#: lib/LedgerSMB/Scripts/timecard.pm:143
 msgid "Please submit a start/end time or a qty"
 msgstr ""
 
@@ -5563,7 +5563,7 @@ msgstr "Buchen"
 msgid "Post Batch"
 msgstr "Posten buchen"
 
-#: lib/LedgerSMB/Scripts/recon.pm:494 UI/create_batch.html:75
+#: lib/LedgerSMB/Scripts/recon.pm:501 UI/create_batch.html:75
 msgid "Post Date"
 msgstr "Datum einfÃ¼gen"
 
@@ -5720,15 +5720,15 @@ msgstr "Drucken von Transaktion [_1]"
 msgid "Printing Work Order [_1]"
 msgstr "Drucken von Arbeitsauftrags [_1]"
 
-#: lib/LedgerSMB/Scripts/asset.pm:798
+#: lib/LedgerSMB/Scripts/asset.pm:799
 msgid "Prior Dep."
 msgstr "GetÃ¤tigte Abschreibungen"
 
-#: lib/LedgerSMB/Scripts/asset.pm:792
+#: lib/LedgerSMB/Scripts/asset.pm:793
 msgid "Prior Through"
 msgstr "Bis"
 
-#: lib/LedgerSMB/Scripts/asset.pm:1020 lib/LedgerSMB/Scripts/asset.pm:560
+#: lib/LedgerSMB/Scripts/asset.pm:1021 lib/LedgerSMB/Scripts/asset.pm:561
 msgid "Proceeds"
 msgstr "ErtrÃ¤ge"
 
@@ -5779,7 +5779,7 @@ msgid "Projects"
 msgstr "Projekte"
 
 #: lib/LedgerSMB/Report/Listings/Asset.pm:128
-#: lib/LedgerSMB/Report/Listings/Asset.pm:95 lib/LedgerSMB/Scripts/asset.pm:522
+#: lib/LedgerSMB/Report/Listings/Asset.pm:95 lib/LedgerSMB/Scripts/asset.pm:523
 msgid "Purchase Date"
 msgstr "Kaufdatum"
 
@@ -5792,7 +5792,7 @@ msgstr "Kaufdatum:"
 msgid "Purchase History"
 msgstr "Kaufhistorie"
 
-#: old/bin/am.pl:1003 old/bin/am.pl:758 old/bin/io.pl:1140 old/bin/ir.pl:922
+#: old/bin/am.pl:1003 old/bin/am.pl:758 old/bin/io.pl:1141 old/bin/ir.pl:922
 #: old/bin/oe.pl:1219 old/bin/oe.pl:264 old/bin/printer.pl:88
 #: t/data/04-complex_template.html:343 templates/demo/purchase_order.html:16
 #: templates/demo/purchase_order.html:32 templates/demo/purchase_order.tex:116
@@ -5800,7 +5800,7 @@ msgstr "Kaufhistorie"
 msgid "Purchase Order"
 msgstr "Einkaufsbestellung"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:117
+#: lib/LedgerSMB/Scripts/configuration.pm:118
 msgid "Purchase Order Number"
 msgstr "Einkaufsbestellnummer"
 
@@ -5811,7 +5811,7 @@ msgid "Purchase Orders"
 msgstr "Einkaufsbestellungen"
 
 #: lib/LedgerSMB/Report/Listings/Asset.pm:129
-#: lib/LedgerSMB/Report/Listings/Asset.pm:98 lib/LedgerSMB/Scripts/asset.pm:527
+#: lib/LedgerSMB/Report/Listings/Asset.pm:98 lib/LedgerSMB/Scripts/asset.pm:528
 msgid "Purchase Value"
 msgstr "Kaufwert"
 
@@ -5862,7 +5862,7 @@ msgid "Quarter"
 msgstr "Quartal"
 
 #: lib/LedgerSMB/Report/Inventory/Search.pm:311
-#: lib/LedgerSMB/Report/Orders.pm:242 old/bin/io.pl:1154 old/bin/io.pl:1161
+#: lib/LedgerSMB/Report/Orders.pm:242 old/bin/io.pl:1155 old/bin/io.pl:1162
 #: old/bin/oe.pl:1230 old/bin/oe.pl:244 old/bin/printer.pl:61
 #: t/data/04-complex_template.html:352 templates/demo/sales_quotation.html:16
 #: templates/demo/sales_quotation.html:33 templates/demo/sales_quotation.tex:85
@@ -5878,7 +5878,7 @@ msgstr "Kostenvoranschlag #"
 msgid "Quotation Date"
 msgstr "Offertendatum"
 
-#: old/bin/io.pl:1203 old/bin/oe.pl:1186 old/bin/oe.pl:1400
+#: old/bin/io.pl:1204 old/bin/oe.pl:1186 old/bin/oe.pl:1400
 msgid "Quotation Date missing!"
 msgstr "Offertendatum fehlt!"
 
@@ -5886,7 +5886,7 @@ msgstr "Offertendatum fehlt!"
 msgid "Quotation Number"
 msgstr "Offertenummer"
 
-#: old/bin/io.pl:1213 old/bin/oe.pl:1399
+#: old/bin/io.pl:1214 old/bin/oe.pl:1399
 msgid "Quotation Number missing!"
 msgstr "Offertenummer fehlt!"
 
@@ -5915,7 +5915,7 @@ msgstr "Offertanfrage"
 msgid "RFQ #"
 msgstr "RFQ #"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:118 old/bin/oe.pl:514
+#: lib/LedgerSMB/Scripts/configuration.pm:119 old/bin/oe.pl:514
 msgid "RFQ Number"
 msgstr "Einkaufsoffertennummer"
 
@@ -5929,7 +5929,7 @@ msgstr "Offerteanfragen"
 msgid "ROP"
 msgstr "Lagerbestand Untergrenze"
 
-#: lib/LedgerSMB/Scripts/currency.pm:260 old/bin/ir.pl:600 old/bin/is.pl:712
+#: lib/LedgerSMB/Scripts/currency.pm:261 old/bin/ir.pl:600 old/bin/is.pl:712
 #: templates/demo/timecard.html:107 templates/demo/timecard.tex:60
 #: UI/Configuration/rate.html:49
 msgid "Rate"
@@ -5939,7 +5939,7 @@ msgstr "%"
 msgid "Rate (%)"
 msgstr "Satz (%)"
 
-#: lib/LedgerSMB/Scripts/currency.pm:248
+#: lib/LedgerSMB/Scripts/currency.pm:249
 msgid "Rate Type"
 msgstr "Satztyp"
 
@@ -5951,11 +5951,11 @@ msgstr "Satztyp"
 msgid "Read receipt"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/setup.pm:210 lib/LedgerSMB/Scripts/setup.pm:215
-#: lib/LedgerSMB/Scripts/setup.pm:220 lib/LedgerSMB/Scripts/setup.pm:225
-#: lib/LedgerSMB/Scripts/setup.pm:230 lib/LedgerSMB/Scripts/setup.pm:235
-#: lib/LedgerSMB/Scripts/setup.pm:240 lib/LedgerSMB/Scripts/setup.pm:245
-#: lib/LedgerSMB/Scripts/setup.pm:250
+#: lib/LedgerSMB/Scripts/setup.pm:211 lib/LedgerSMB/Scripts/setup.pm:216
+#: lib/LedgerSMB/Scripts/setup.pm:221 lib/LedgerSMB/Scripts/setup.pm:226
+#: lib/LedgerSMB/Scripts/setup.pm:231 lib/LedgerSMB/Scripts/setup.pm:236
+#: lib/LedgerSMB/Scripts/setup.pm:241 lib/LedgerSMB/Scripts/setup.pm:246
+#: lib/LedgerSMB/Scripts/setup.pm:251
 msgid "Rebuild/Upgrade?"
 msgstr ""
 
@@ -5985,7 +5985,7 @@ msgstr "Quittungen"
 msgid "Receivables"
 msgstr "Forderungen"
 
-#: lib/LedgerSMB/Scripts/order.pm:81 locale/menu.xml:351
+#: lib/LedgerSMB/Scripts/order.pm:82 locale/menu.xml:351
 msgid "Receive"
 msgstr "Einlagern"
 
@@ -5993,7 +5993,7 @@ msgstr "Einlagern"
 msgid "Receive Merchandise"
 msgstr "Artikeln einlagern"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1009
+#: lib/LedgerSMB/Scripts/payment.pm:1010
 msgid "Received"
 msgstr ""
 
@@ -6047,7 +6047,7 @@ msgstr "Wiederkehrende Buchungen"
 msgid "Reference"
 msgstr "Referenz"
 
-#: old/bin/io.pl:1214
+#: old/bin/io.pl:1215
 msgid "Reference Number Missing"
 msgstr "Referenznummer fehlt"
 
@@ -6068,7 +6068,7 @@ msgstr "Registrierung [_1]"
 msgid "Regular"
 msgstr "Regulär"
 
-#: lib/LedgerSMB/Scripts/budgets.pm:118 UI/reconciliation/report.html:451
+#: lib/LedgerSMB/Scripts/budgets.pm:119 UI/reconciliation/report.html:451
 msgid "Reject"
 msgstr "Verwerfen"
 
@@ -6117,12 +6117,12 @@ msgstr "Bericht genehmigt"
 msgid "Report Generated By:"
 msgstr ""
 
-#: templates/demo/display_report.html:153 templates/demo/display_report.tex:122
+#: templates/demo/display_report.html:153 templates/demo/display_report.tex:149
 #: UI/Reports/aging_report.html:9 UI/Reports/display_report.html:16
 msgid "Report Name"
 msgstr "Berichtsname"
 
-#: lib/LedgerSMB/Scripts/asset.pm:732
+#: lib/LedgerSMB/Scripts/asset.pm:733
 msgid "Report Results"
 msgstr "Berichtsergebnisse"
 
@@ -6134,7 +6134,7 @@ msgstr "Bericht eingereicht"
 msgid "Report Type"
 msgstr "Berichtstyp"
 
-#: lib/LedgerSMB/Scripts/asset.pm:823
+#: lib/LedgerSMB/Scripts/asset.pm:824
 msgid "Report [_1] on date [_2]"
 msgstr "Bericht [_1] am [_2]"
 
@@ -6311,11 +6311,11 @@ msgstr "Lagerhaltungseinheit"
 msgid "SO Number"
 msgstr "Kundenauftragsnummer"
 
-#: lib/LedgerSMB/Scripts/setup.pm:180
+#: lib/LedgerSMB/Scripts/setup.pm:181
 msgid "SQL-Ledger 3.0 database detected."
 msgstr "SQL-Ledger Datenbank 3.0 erkannt."
 
-#: lib/LedgerSMB/Scripts/setup.pm:156
+#: lib/LedgerSMB/Scripts/setup.pm:157
 msgid "SQL-Ledger database detected."
 msgstr "SQL-Ledger Datenbank erkannt."
 
@@ -6340,11 +6340,11 @@ msgstr "Warenverkauf"
 msgid "Sales Invoice"
 msgstr "Ausgangsrechnung"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:112
+#: lib/LedgerSMB/Scripts/configuration.pm:113
 msgid "Sales Invoice/AR Transaction Number"
 msgstr "Verkaufsrechnung-/Buchungsnummer"
 
-#: old/bin/am.pl:1001 old/bin/am.pl:752 old/bin/io.pl:1092 old/bin/is.pl:1032
+#: old/bin/am.pl:1001 old/bin/am.pl:752 old/bin/io.pl:1093 old/bin/is.pl:1032
 #: old/bin/oe.pl:1213 old/bin/oe.pl:255 old/bin/printer.pl:71
 #: t/data/04-complex_template.html:343 templates/demo/sales_order.html:16
 #: templates/demo/sales_order.html:33 templates/demo/sales_order.tex:115
@@ -6352,7 +6352,7 @@ msgstr "Verkaufsrechnung-/Buchungsnummer"
 msgid "Sales Order"
 msgstr "Auftragsbestätigung"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:113
+#: lib/LedgerSMB/Scripts/configuration.pm:114
 msgid "Sales Order Number"
 msgstr "Auftragsbestätigungsnummer"
 
@@ -6363,7 +6363,7 @@ msgstr "Auftragsbestätigungsnummer"
 msgid "Sales Orders"
 msgstr "Auftragsbestätigungen"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:114
+#: lib/LedgerSMB/Scripts/configuration.pm:115
 msgid "Sales Quotation Number"
 msgstr "Offertennummer"
 
@@ -6408,7 +6408,7 @@ msgstr "Restwert:"
 msgid "Sat"
 msgstr "Sat"
 
-#: lib/LedgerSMB/Scripts/asset.pm:540 lib/LedgerSMB/Scripts/budgets.pm:103
+#: lib/LedgerSMB/Scripts/asset.pm:541 lib/LedgerSMB/Scripts/budgets.pm:104
 #: old/bin/am.pl:65 old/bin/am.pl:73 old/bin/am.pl:84 old/bin/ic.pl:811
 #: old/bin/ic.pl:818 old/bin/pe.pl:391 t/data/04-complex_template.html:131
 #: t/data/04-complex_template.html:310 t/data/04-complex_template.html:620
@@ -6436,7 +6436,7 @@ msgstr "Speichern"
 msgid "Save As New"
 msgstr "Als Neu speichern"
 
-#: lib/LedgerSMB/Scripts/payment.pm:273
+#: lib/LedgerSMB/Scripts/payment.pm:274
 msgid "Save Batch"
 msgstr "Posten speichern"
 
@@ -6498,7 +6498,7 @@ msgstr ""
 msgid "Saved Translations"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/business_unit.pm:193
+#: lib/LedgerSMB/Scripts/business_unit.pm:194
 msgid "Saved id [_1]"
 msgstr "Gespeicherte ID [_1]"
 
@@ -6543,7 +6543,7 @@ msgstr "Buchungstermine"
 msgid "Scheduled"
 msgstr "geplant"
 
-#: lib/LedgerSMB/Scripts/payment.pm:701 lib/LedgerSMB/Template/UI.pm:127
+#: lib/LedgerSMB/Scripts/payment.pm:702 lib/LedgerSMB/Template/UI.pm:127
 #: old/bin/printer.pl:136 UI/lib/utilities.html:44
 msgid "Screen"
 msgstr "Bildschirm"
@@ -6625,11 +6625,11 @@ msgstr "Zahlungen suchen"
 msgid "Search Price Groups"
 msgstr "Preisgruppen suchen"
 
-#: lib/LedgerSMB/Scripts/order.pm:74
+#: lib/LedgerSMB/Scripts/order.pm:75
 msgid "Search Purchase Orders"
 msgstr "Einkaufsbestellungen suchen"
 
-#: lib/LedgerSMB/Scripts/order.pm:85
+#: lib/LedgerSMB/Scripts/order.pm:86
 msgid "Search Quotations"
 msgstr "Angebote suchen"
 
@@ -6641,11 +6641,11 @@ msgstr "Quittungen suchen"
 msgid "Search Reconciliation Reports"
 msgstr "Abstimmungsberichte suchen"
 
-#: lib/LedgerSMB/Scripts/order.pm:89
+#: lib/LedgerSMB/Scripts/order.pm:90
 msgid "Search Requests for Quotation"
 msgstr "Angebotsanfragen durchsuchen"
 
-#: lib/LedgerSMB/Scripts/order.pm:63
+#: lib/LedgerSMB/Scripts/order.pm:64
 msgid "Search Sales Orders"
 msgstr "Verkaufsaufträge suchen"
 
@@ -6657,11 +6657,11 @@ msgstr "Nach nicht genehmigten Transaktionen suchen"
 msgid "Search menu"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/asset.pm:605
+#: lib/LedgerSMB/Scripts/asset.pm:606
 msgid "Search reports"
 msgstr "Berichte suchen"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:66
+#: lib/LedgerSMB/Scripts/configuration.pm:67
 msgid "Security Settings"
 msgstr "Sicherheitseinstellungen"
 
@@ -6785,7 +6785,7 @@ msgstr "Senden von Arbeitsauftrag [_1]"
 msgid "Sep"
 msgstr "Sep"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:77
+#: lib/LedgerSMB/Scripts/configuration.pm:78
 msgid "Separate Duties"
 msgstr "Aufgaben teilen"
 
@@ -6835,7 +6835,7 @@ msgstr "Dienstleistungscode"
 msgid "Services"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/configuration.pm:75
+#: lib/LedgerSMB/Scripts/configuration.pm:76
 msgid "Session Timeout (e.g. \"90 minutes\")"
 msgstr ""
 
@@ -6867,7 +6867,7 @@ msgstr "siebzehn"
 msgid "Seventy"
 msgstr "siebzig"
 
-#: lib/LedgerSMB/Scripts/order.pm:70 old/bin/io.pl:177 old/bin/oe.pl:1881
+#: lib/LedgerSMB/Scripts/order.pm:71 old/bin/io.pl:177 old/bin/oe.pl:1881
 #: templates/demo/packing_list.html:96 templates/demo/packing_list.tex:131
 #: templates/demo/pick_list.html:94 templates/demo/pick_list.tex:116
 #: locale/menu.xml:346
@@ -6904,7 +6904,7 @@ msgstr "Lieferadresse:"
 msgid "Ship Via"
 msgstr "Versand durch"
 
-#: old/bin/aa.pl:1109 old/bin/io.pl:1515 old/bin/is.pl:1028 old/bin/oe.pl:2003
+#: old/bin/aa.pl:1109 old/bin/io.pl:1518 old/bin/is.pl:1028 old/bin/oe.pl:2003
 msgid "Ship to"
 msgstr "Lieferung an"
 
@@ -6924,11 +6924,11 @@ msgstr "Versandart"
 msgid "Shipping"
 msgstr "Versand"
 
-#: old/bin/io.pl:1571 old/bin/is.pl:518 old/bin/oe.pl:645
+#: old/bin/io.pl:1574 old/bin/is.pl:518 old/bin/oe.pl:645
 msgid "Shipping Address"
 msgstr ""
 
-#: old/bin/io.pl:1662 old/bin/is.pl:514 old/bin/oe.pl:641
+#: old/bin/io.pl:1665 old/bin/is.pl:514 old/bin/oe.pl:641
 msgid "Shipping Attn"
 msgstr ""
 
@@ -6976,7 +6976,7 @@ msgstr "Kurz"
 msgid "Short name"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/configuration.pm:129
+#: lib/LedgerSMB/Scripts/configuration.pm:130
 msgid "Show Credit Limit"
 msgstr "Kreditlimit anzeigen"
 
@@ -7020,7 +7020,7 @@ msgstr "Einige"
 #: lib/LedgerSMB/Report/GL.pm:243
 #: lib/LedgerSMB/Report/Inventory/Adj_Details.pm:81
 #: lib/LedgerSMB/Report/Invoices/Payments.pm:135
-#: lib/LedgerSMB/Scripts/payment.pm:196 lib/LedgerSMB/Scripts/recon.pm:490
+#: lib/LedgerSMB/Scripts/payment.pm:197 lib/LedgerSMB/Scripts/recon.pm:497
 #: old/bin/aa.pl:989 old/bin/ir.pl:817 old/bin/is.pl:932
 #: templates/demo/ap_transaction.html:153 templates/demo/ap_transaction.tex:127
 #: templates/demo/ar_transaction.html:150 templates/demo/ar_transaction.tex:144
@@ -7115,7 +7115,7 @@ msgstr "Anfangsdatum"
 msgid "Starting Date:"
 msgstr "Anfangsdatum:"
 
-#: old/bin/aa.pl:795 old/bin/io.pl:1582 old/bin/ir.pl:475 old/bin/is.pl:567
+#: old/bin/aa.pl:795 old/bin/io.pl:1585 old/bin/ir.pl:475 old/bin/is.pl:567
 msgid "State"
 msgstr "Zustand"
 
@@ -7152,8 +7152,8 @@ msgstr ""
 msgid "Statement Date To"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/report_aging.pm:154
-#: lib/LedgerSMB/Scripts/report_aging.pm:201
+#: lib/LedgerSMB/Scripts/report_aging.pm:155
+#: lib/LedgerSMB/Scripts/report_aging.pm:202
 #: UI/Reports/filters/search_goods.html:25
 msgid "Status"
 msgstr "Status"
@@ -7204,7 +7204,7 @@ msgstr "Eingereichen"
 msgid "Submitted"
 msgstr "Eingereicht"
 
-#: old/bin/io.pl:1240 old/bin/ir.pl:685 old/bin/is.pl:784 old/bin/oe.pl:771
+#: old/bin/io.pl:1241 old/bin/ir.pl:685 old/bin/is.pl:784 old/bin/oe.pl:771
 #: templates/demo/ap_transaction.html:107 templates/demo/ar_transaction.html:105
 #: templates/demo/invoice.html:134 templates/demo/invoice.tex:189
 #: templates/demo/product_receipt.html:122
@@ -7267,8 +7267,8 @@ msgstr "TOTAL"
 
 #: lib/LedgerSMB/Report/Assets/Net_Book_Value.pm:75
 #: lib/LedgerSMB/Report/Listings/Asset.pm:126
-#: lib/LedgerSMB/Report/Listings/Asset.pm:88 lib/LedgerSMB/Scripts/asset.pm:758
-#: lib/LedgerSMB/Scripts/asset.pm:867 lib/LedgerSMB/Scripts/asset.pm:975
+#: lib/LedgerSMB/Report/Listings/Asset.pm:88 lib/LedgerSMB/Scripts/asset.pm:759
+#: lib/LedgerSMB/Scripts/asset.pm:868 lib/LedgerSMB/Scripts/asset.pm:976
 msgid "Tag"
 msgstr "Kennzeichen"
 
@@ -7495,7 +7495,7 @@ msgid ""
 "                  contribute to the project are:"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/recon.pm:502
+#: lib/LedgerSMB/Scripts/recon.pm:509
 msgid "Their Balance"
 msgstr "Deren Saldo"
 
@@ -7560,11 +7560,11 @@ msgstr ""
 msgid "This document has been approved by"
 msgstr "Dieses Dokument wurde genehmigt von"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1298
+#: lib/LedgerSMB/Scripts/payment.pm:1299
 msgid "This gl movement, is a consecuence of a payment transaction"
 msgstr "Dieser Hauptbucheintrag ist die Folge einer Zahlung"
 
-#: lib/LedgerSMB/Scripts/payment.pm:2035
+#: lib/LedgerSMB/Scripts/payment.pm:2036
 msgid "This gl movement, is the result of a overpayment transaction"
 msgstr "Dieser Hauptbucheintrag ist die Folge einer Ãœberzahlung"
 
@@ -7618,7 +7618,7 @@ msgstr "Bis zum Datum"
 msgid "Thu"
 msgstr "Don"
 
-#: old/lib/LedgerSMB/IIAA.pm:332 UI/setup/complete.html:41
+#: old/lib/LedgerSMB/IIAA.pm:333 UI/setup/complete.html:41
 #: UI/setup/db-patches-log.html:18
 msgid "Time"
 msgstr ""
@@ -7723,7 +7723,7 @@ msgstr "An E-mail"
 msgid "To my browser"
 msgstr "Zu meinem Browser"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1001
+#: lib/LedgerSMB/Scripts/payment.pm:1002
 msgid "To pay"
 msgstr "Zu zahlen"
 
@@ -7744,7 +7744,7 @@ msgstr "Alle Kontrollkästchen zum Entfernen umschalten"
 #: lib/LedgerSMB/Report/Invoices/Transactions.pm:288
 #: lib/LedgerSMB/Report/Taxform/Details.pm:105
 #: lib/LedgerSMB/Report/Taxform/Summary.pm:114
-#: lib/LedgerSMB/Scripts/asset.pm:682 lib/LedgerSMB/Scripts/payment.pm:943
+#: lib/LedgerSMB/Scripts/asset.pm:683 lib/LedgerSMB/Scripts/payment.pm:944
 #: old/bin/ir.pl:762 old/bin/is.pl:876 old/bin/oe.pl:807
 #: templates/demo/ap_transaction.html:104 templates/demo/ap_transaction.html:119
 #: templates/demo/ar_transaction.html:102 templates/demo/ar_transaction.html:117
@@ -7769,7 +7769,7 @@ msgstr "Alle Kontrollkästchen zum Entfernen umschalten"
 msgid "Total"
 msgstr "Total"
 
-#: lib/LedgerSMB/Scripts/asset.pm:816
+#: lib/LedgerSMB/Scripts/asset.pm:817
 msgid "Total Accum. Dep."
 msgstr "Summe Gesamtabschreibungen"
 
@@ -7929,7 +7929,7 @@ msgstr "zwei"
 #: lib/LedgerSMB/Report/Inventory/History.pm:149
 #: lib/LedgerSMB/Report/Unapproved/Batch_Overview.pm:128
 #: lib/LedgerSMB/Report/Unapproved/Drafts.pm:85
-#: lib/LedgerSMB/Scripts/asset.pm:660 old/bin/io.pl:1666
+#: lib/LedgerSMB/Scripts/asset.pm:661 old/bin/io.pl:1669
 #: t/data/04-complex_template.html:384 UI/Contact/divs/address.html:84
 #: UI/Contact/divs/address.html:122 UI/Contact/divs/contact_info.html:29
 #: UI/Contact/divs/credit.html:29 UI/Contact/divs/wage.html:7
@@ -8021,7 +8021,7 @@ msgstr ""
 msgid "Unknown charttype; should be H(eader)/A(ccount)"
 msgstr "Unbekannter Diagrammtyp; sollte H(eader)/A(ccount) sein"
 
-#: lib/LedgerSMB/Scripts/setup.pm:321
+#: lib/LedgerSMB/Scripts/setup.pm:322
 msgid "Unknown database found."
 msgstr "Unbekannte Datenbank gefunden."
 
@@ -8041,7 +8041,7 @@ msgstr "Stapel freischalten"
 msgid "Unneeded Reconciliations"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/setup.pm:254
+#: lib/LedgerSMB/Scripts/setup.pm:255
 msgid "Unsupported LedgerSMB version detected."
 msgstr "Nicht unterstützte LedgerSMB Version erkannt."
 
@@ -8049,7 +8049,7 @@ msgstr "Nicht unterstützte LedgerSMB Version erkannt."
 msgid "Unsupported Number"
 msgstr "Nicht unterstützte Nummer"
 
-#: lib/LedgerSMB/Scripts/setup.pm:187
+#: lib/LedgerSMB/Scripts/setup.pm:188
 msgid "Unsupported SQL-Ledger version detected."
 msgstr "Nicht unterstützte SQL-Ledger Version."
 
@@ -8081,7 +8081,7 @@ msgstr ""
 msgid "Up"
 msgstr ""
 
-#: lib/LedgerSMB/Scripts/budgets.pm:97 old/bin/aa.pl:1105 old/bin/ic.pl:810
+#: lib/LedgerSMB/Scripts/budgets.pm:98 old/bin/aa.pl:1105 old/bin/ic.pl:810
 #: old/bin/ic.pl:817 old/bin/ir.pl:918 old/bin/is.pl:1024 old/bin/oe.pl:2000
 #: old/bin/pe.pl:390 UI/am-taxes.html:71 UI/Contact/divs/credit.html:85
 #: UI/payments/payment2.html:518 UI/payments/payments_detail.html:477
@@ -8130,7 +8130,7 @@ msgstr "hochgeladen bei"
 msgid "Uploaded By"
 msgstr "hochgeladen von"
 
-#: lib/LedgerSMB/Scripts/currency.pm:400
+#: lib/LedgerSMB/Scripts/currency.pm:401
 msgid "Uploaded rates"
 msgstr "Hochgeladene Raten"
 
@@ -8160,15 +8160,15 @@ msgstr "Nutzen von Forderungen Überzahlung"
 msgid "Use Overpayment"
 msgstr "Überzahlung nutzen"
 
-#: old/bin/io.pl:1749
+#: old/bin/io.pl:1752
 msgid "Use Shipto"
 msgstr "Verwenden Sie die Lieferadresse"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1913
+#: lib/LedgerSMB/Scripts/payment.pm:1914
 msgid "Use overpayment/prepayment"
 msgstr "Ãœberzahlung/Anzahlung nutzen"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:147
+#: lib/LedgerSMB/Scripts/configuration.pm:148
 msgid "Use web service for current exchange rates"
 msgstr "Nutzen Sie den Webservice für aktuelle Wechselkurse"
 
@@ -8182,7 +8182,7 @@ msgstr "Gebraucht"
 msgid "User"
 msgstr "Datenbankbenutzer"
 
-#: lib/LedgerSMB/Scripts/setup.pm:1380
+#: lib/LedgerSMB/Scripts/setup.pm:1381
 msgid "User already exists. Import?"
 msgstr "Benutzer besteht bereits. Importieren?"
 
@@ -8203,7 +8203,7 @@ msgstr "Benutzername"
 msgid "Users"
 msgstr "Benutzer"
 
-#: lib/LedgerSMB/Scripts/currency.pm:254 UI/Contact/pricelist.csv:34
+#: lib/LedgerSMB/Scripts/currency.pm:255 UI/Contact/pricelist.csv:34
 #: UI/Contact/pricelist.html:46 UI/Contact/pricelist.tex:46
 msgid "Valid From"
 msgstr "Gültig von"
@@ -8272,7 +8272,7 @@ msgstr "Alle Belege für Lieferant"
 msgid "Vendor Invoice"
 msgstr "Einkaufsrechnung"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:116
+#: lib/LedgerSMB/Scripts/configuration.pm:117
 msgid "Vendor Invoice/AP Transaction Number"
 msgstr "Einkaufsrechnungs-/Buchungsnummer"
 
@@ -8283,7 +8283,7 @@ msgstr "Lieferantenname"
 
 #: lib/LedgerSMB/Report/Invoices/Payments.pm:114
 #: lib/LedgerSMB/Report/Invoices/Payments.pm:177
-#: lib/LedgerSMB/Scripts/configuration.pm:124 old/bin/io.pl:1530
+#: lib/LedgerSMB/Scripts/configuration.pm:125 old/bin/io.pl:1533
 #: UI/asset/edit_asset.html:193 UI/asset/search_asset.html:165
 #: UI/payments/payments_filter.html:35
 #: UI/Reports/filters/invoice_outstanding.html:6
@@ -8411,7 +8411,7 @@ msgstr "Wochen"
 msgid "Weight"
 msgstr "Gewicht"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:58
+#: lib/LedgerSMB/Scripts/configuration.pm:59
 msgid "Weight Unit"
 msgstr "Gewichtseinheit"
 
@@ -8443,11 +8443,11 @@ msgstr "Wohin sollen wir die Datensicherung schicken?"
 msgid "Whole Month Straight Line"
 msgstr "Ganzer Monat geradlinig"
 
-#: lib/LedgerSMB/Scripts/configuration.pm:134
+#: lib/LedgerSMB/Scripts/configuration.pm:135
 msgid "Widgit Themes"
 msgstr "Widgit Themen"
 
-#: old/bin/am.pl:1002 old/bin/io.pl:1099 old/bin/oe.pl:256 old/bin/printer.pl:75
+#: old/bin/am.pl:1002 old/bin/io.pl:1100 old/bin/oe.pl:256 old/bin/printer.pl:75
 #: templates/demo/work_order.html:16 templates/demo/work_order.html:32
 #: templates/demo/work_order.tex:124
 msgid "Work Order"
@@ -8457,11 +8457,11 @@ msgstr "Arbeitsblatt"
 msgid "Work order"
 msgstr "Arbeitsauftrag"
 
-#: lib/LedgerSMB/Scripts/setup.pm:158
+#: lib/LedgerSMB/Scripts/setup.pm:159
 msgid "Would you like to migrate the database?"
 msgstr "Wollen Sie die Datenbank migrieren?"
 
-#: lib/LedgerSMB/Scripts/setup.pm:161
+#: lib/LedgerSMB/Scripts/setup.pm:162
 msgid "Would you like to upgrade the database?"
 msgstr "Wollen Sie die Datenbank auf den neusten Stand bringen?"
 
@@ -8534,7 +8534,7 @@ msgstr "Postleitzahl:"
 msgid "Zip/Postal Code"
 msgstr "Postleitzahl"
 
-#: old/bin/io.pl:1585
+#: old/bin/io.pl:1588
 msgid "Zipcode"
 msgstr ""
 
@@ -8578,7 +8578,7 @@ msgstr "[_1]: Kunde nicht in der Kartei!"
 msgid "[_1]: Vendor not on file!"
 msgstr "[_1]: Lieferant nicht in der Kartei!"
 
-#: old/lib/LedgerSMB/oldHandler.pm:163
+#: old/lib/LedgerSMB/oldHandler.pm:164
 msgid "__action not defined!"
 msgstr ""
 
@@ -8608,12 +8608,12 @@ msgstr "Tage"
 msgid "debits"
 msgstr "Belastungen"
 
-#: lib/LedgerSMB/Scripts/currency.pm:64
+#: lib/LedgerSMB/Scripts/currency.pm:65
 msgid "default"
 msgstr "default"
 
-#: lib/LedgerSMB/Scripts/admin.pm:136 lib/LedgerSMB/Scripts/currency.pm:162
-#: lib/LedgerSMB/Scripts/currency.pm:274 lib/LedgerSMB/Scripts/currency.pm:72
+#: lib/LedgerSMB/Scripts/admin.pm:137 lib/LedgerSMB/Scripts/currency.pm:163
+#: lib/LedgerSMB/Scripts/currency.pm:275 lib/LedgerSMB/Scripts/currency.pm:73
 msgid "delete"
 msgstr "löschen"
 
@@ -8646,7 +8646,7 @@ msgstr "importieren"
 msgid "in months"
 msgstr "in Monaten"
 
-#: lib/LedgerSMB/Scripts/currency.pm:159 lib/LedgerSMB/Scripts/currency.pm:69
+#: lib/LedgerSMB/Scripts/currency.pm:160 lib/LedgerSMB/Scripts/currency.pm:70
 msgid "in use"
 msgstr "in Gebrauch"
 
@@ -8658,19 +8658,19 @@ msgstr "in Jahren"
 msgid "invoicing"
 msgstr "fakturieren"
 
-#: lib/LedgerSMB/Scripts/payment.pm:2063
+#: lib/LedgerSMB/Scripts/payment.pm:2064
 msgid "is bigger than the amount available"
 msgstr "ist größer als der verfügbare Betrag"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1764
+#: lib/LedgerSMB/Scripts/payment.pm:1765
 msgid "is lesser than 0"
 msgstr "ist kleiner als 0"
 
-#: lib/LedgerSMB/Scripts/payment.pm:1758
+#: lib/LedgerSMB/Scripts/payment.pm:1759
 msgid "is lesser than the amount to be paid"
 msgstr "ist weniger als der zu zahlende Betrag"
 
-#: lib/LedgerSMB/Scripts/payment.pm:2020
+#: lib/LedgerSMB/Scripts/payment.pm:2021
 msgid "is null"
 msgstr "ist null"
 
@@ -8682,7 +8682,7 @@ msgstr "Lagerhaltung"
 msgid "label"
 msgstr "Label"
 
-#: UI/src/views/Home.vue:58 UI/src/views/Home.vue:43
+#: UI/src/views/Home.vue:43 UI/src/views/Home.vue:58
 msgid "mailing lists"
 msgstr "Mailinglisten"
 
@@ -8706,7 +8706,7 @@ msgstr "Produktion"
 msgid "shipping &amp; receiving"
 msgstr "Versand &amp; Empfang"
 
-#: lib/LedgerSMB/Scripts/currency.pm:154
+#: lib/LedgerSMB/Scripts/currency.pm:155
 msgid "system type"
 msgstr "Systemtyp"
 
@@ -8734,6 +8734,6 @@ msgstr "Verfolgung von unbezahlten Rechnungen"
 msgid "unexpected error!"
 msgstr "unerwarteter Fehler!"
 
-#: lib/LedgerSMB/Scripts/payment.pm:2072 lib/LedgerSMB/Scripts/payment.pm:2091
+#: lib/LedgerSMB/Scripts/payment.pm:2073 lib/LedgerSMB/Scripts/payment.pm:2092
 msgid "use of an overpayment"
 msgstr "Nutzen einer Ãœberzahlung"
