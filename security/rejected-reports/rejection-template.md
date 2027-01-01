@@ -1,6 +1,6 @@
 # LedgerSMB Security Rejection Notice
 
-**Finding ID:** [LSMB-SEC-YYYY-NNNN] 
+**Finding ID:** LSMB-SEC-[YYYY-NNNN] 
 
 **External Reference:** [External report identifier, if applicable]
 
