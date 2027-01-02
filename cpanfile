@@ -223,6 +223,7 @@ on 'test' => sub {
     requires 'Capture::Tiny';
     requires 'Carp::Always';
     requires 'DBD::Mock', '1.58';
+    requires 'Test::Needs';
     requires 'Test2::Mock';
     requires 'Test2::Plugin::BailOnFail';
     requires 'Test2::V0';
