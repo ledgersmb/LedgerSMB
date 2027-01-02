@@ -5,6 +5,7 @@ use warnings;
 
 use File::Find;
 
+use Test::Needs;
 use Test2::V0;
 use Test2::Tools::Spec;
 
@@ -32,12 +33,11 @@ sub module_loads {
     $tested{$module} = 1;
 
     tests "Loading of $module" => { iso => 1, async => (! $ENV{COVERAGE}) }, sub {
-        for (@required_modules) {
-            eval "require $_"
-                or skip_all "Test missing required module '$_'";
-        }
-
-        ok eval("require $module"), $@;
+        # Contain skip events so they don't terminate the isolated test's parent.
+        subtest 'Dependencies and module load' => sub {
+            test_needs @required_modules;
+            ok eval("require $module"), $@;
+        };
     };
 }
 
