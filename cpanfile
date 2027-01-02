@@ -157,7 +157,7 @@ requires 'Session::Storage::Secure';
 requires 'String::Random';
 requires 'Sublike::Extended', '0.29';
 requires 'Syntax::Operator::Equ', '0.11';
-requires 'Template', '2.14';
+requires 'Template', '3.107';
 requires 'Template::Parser';
 requires 'Template::Provider';
 requires 'Text::CSV';
